@@ -18,6 +18,7 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V3_KEY = 'minimalist_selfpreneur_m
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V4_KEY = 'minimalist_selfpreneur_evergreen_v4';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY = 'minimalist_selfpreneur_covers_v5';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY = 'minimalist_selfpreneur_ch6_ch7_v6';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY = 'minimalist_selfpreneur_cases_qr_v7';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
 export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v5.png';
@@ -80,6 +81,27 @@ export const MINIMALIST_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt
 
 async function attachBook1Ctas(chapterId: string, content: string): Promise<string> {
     let result = content.trimEnd();
+
+    if (chapterId === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id) {
+        if (!result.includes('onepersonceo.com/go/cases')) {
+            const casesPreset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === 'cases');
+            const casesUrl = casesPreset?.url || 'https://onepersonceo.com/go/cases';
+            const casesQr = await QRCode.toDataURL(casesUrl, { width: 220, margin: 1 });
+            const casesBox = buildExecutiveCtaHtml({
+                eyebrow: casesPreset?.eyebrow || 'GLOBAL CASE STUDIES · ONEPERSONCEO',
+                title: casesPreset?.title || 'อ่านคลังเคสจริง “ธุรกิจคนเดียวทั่วโลก” ที่สร้างด้วย Minimalism & AI',
+                description:
+                    casesPreset?.description ||
+                    'ถอดรหัสผู้ประกอบการคนเดียวตัวจริงจากทั่วโลก อัปเดตกรณีศึกษาใหม่ทุกวันที่ onepersonceo.com เพื่อเป็นไอเดียต่อยอดธุรกิจของคุณ',
+                bonusLabel: casesPreset?.bonusLabel || 'อัปเดตเคสใหม่ทุกวันฟรีที่ onepersonceo.com',
+                buttonLabel: casesPreset?.buttonLabel || 'เปิดอ่านเคสทั่วโลกทั้งหมด →',
+                url: casesUrl,
+                qrDataUrl: casesQr,
+                variant: 'dark',
+            });
+            result = `${result}\n\n${casesBox}`;
+        }
+    }
 
     if (chapterId === 'ms-ch6-conclusion') {
         if (!result.includes('onepersonceo.com/go/b1-kit')) {
@@ -216,10 +238,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v6',
+            reason: 'already_applied_v7',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -272,6 +294,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
     }
 
     const v4AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V4_KEY]);
+    const v6AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY]);
     const allChapters = getOrderedBook1Chapters();
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
@@ -282,6 +305,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         const isNewExtraChapter =
             seedChap.id === MINIMALIST_CH6_AI_LEVERAGE.id ||
             seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
+        const isCh7 = seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
         const isConclusion = seedChap.id === 'ms-ch6-conclusion';
         const isCh5 = seedChap.id === 'ms-ch5-ai-power';
 
@@ -303,7 +327,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
-        } else if (!v4AlreadyRan || isNewExtraChapter) {
+        } else if (!v4AlreadyRan || (!v6AlreadyRan && isNewExtraChapter)) {
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 const contentWithCtas = await attachBook1Ctas(seedChap.id, seedChap.content);
@@ -322,6 +346,23 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 upgradedChapterCount++;
             } catch {
                 // skip corrupted file safely
+            }
+        } else if (isCh7) {
+            // Surgical append of /go/cases QR CTA box at the end of Ch 7 without touching user edits
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                const withCases = await attachBook1Ctas(seedChap.id, existing.content || '');
+                if (withCases.trim() !== (existing.content || '').trim()) {
+                    const updated: Chapter = {
+                        ...existing,
+                        content: sanitizeBookContent(withCases),
+                        updatedAt: now,
+                    };
+                    await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
+                    upgradedChapterCount++;
+                }
+            } catch {
+                // skip safely
             }
         } else if (isCh5) {
             // Surgical segue update only — preserves any custom user edits in Ch 5
@@ -386,6 +427,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V3_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V4_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -394,7 +436,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,

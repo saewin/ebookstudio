@@ -24,11 +24,11 @@ import {
 import { PROFIT_ENGINE_BOOK_MIGRATION_V3_KEY, runProfitEngineBookSeedMigration } from './profitEngineBookSeed';
 import { CEO20_BOOK_MIGRATION_V3_KEY, runCeo20BookSeedMigration } from './ceo20BookSeed';
 import {
-    MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY,
+    MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
 } from './minimalistSelfpreneurBookSeed';
 import {
-    PROMPT_MARKETING_MIGRATION_V4_KEY,
+    PROMPT_MARKETING_MIGRATION_V5_KEY,
     runPromptMarketingBookSeedMigration,
 } from './promptMarketingBookSeed';
 import { MARKETPLACE_BRAND_SANITIZE_V1_KEY, runMarketplaceBrandSanitizationMigration } from './marketplaceMigration';
@@ -639,7 +639,7 @@ async function ensureMinimalistSelfpreneurBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY]) {
+                    if (parsed && parsed[MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY]) {
                         minimalistMigrationDoneInMemory = true;
                     }
                 }
@@ -662,7 +662,7 @@ async function ensurePromptMarketingBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[PROMPT_MARKETING_MIGRATION_V4_KEY]) {
+                    if (parsed && parsed[PROMPT_MARKETING_MIGRATION_V5_KEY]) {
                         promptMarketingMigrationDoneInMemory = true;
                     }
                 }

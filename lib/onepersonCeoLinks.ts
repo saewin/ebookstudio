@@ -41,13 +41,13 @@ export const ONEPERSON_FUNNEL_PRESETS: OnePersonFunnelPreset[] = [
   {
     id: 'b2-kit',
     slug: 'b2-kit',
-    label: '📗 โบนัสเล่ม 2: Prompt Digital Marketing Mastery',
-    eyebrow: 'BOOK 2 BONUS · PROMPT MASTERY',
-    title: 'รับคลังสูตร Prompt การตลาด & ตัวอย่างคำนวณ LTV:CPA',
+    label: '📗 โบนัสเล่ม 2: AI Marketing for One Person',
+    eyebrow: 'BOOK 2 COMPANION · AI MARKETING FOR ONE PERSON',
+    title: 'รับชุดแม่แบบ Context 5 ชั้น & ตารางคำนวณ MVPr / POAS ฟรี',
     description:
-      'ก๊อปปี้ชุดคำสั่ง R-T-F, AIDA, PAS และตัวอย่างการประเมิน LTV:CPA ไปใช้งานทันที พร้อมรับอัปเดตสูตรใหม่จากเสวิญ',
+      'ก๊อปปี้แม่แบบการ์ดบริบทธุรกิจ โครงสร้าง R-T-F / AIDA / PAS และตารางประเมิน MVPr & Max CPA ไปใช้งานทันที พร้อมตารางเปรียบเทียบเครื่องมือ AI อัปเดตสดตลอดชีพ',
     bonusLabel: 'พิเศษสำหรับผู้อ่านเล่ม 2',
-    buttonLabel: 'รับคลังสูตร Prompt →',
+    buttonLabel: 'เปิดรับชุดเครื่องมือเล่ม 2 →',
     url: 'https://onepersonceo.com/go/b2-kit',
     variant: 'dark',
   },
@@ -78,6 +78,19 @@ export const ONEPERSON_FUNNEL_PRESETS: OnePersonFunnelPreset[] = [
     variant: 'dark',
   },
   {
+    id: 'cases',
+    slug: 'cases',
+    label: '🌍 เคสธุรกิจคนเดียวทั่วโลก (Minimalist & AI อัปเดตทุกวัน)',
+    eyebrow: 'GLOBAL CASE STUDIES · ONEPERSONCEO',
+    title: 'อ่านคลังเคสจริง “ธุรกิจคนเดียวทั่วโลก” ที่สร้างด้วย Minimalism & AI',
+    description:
+      'ถอดรหัสผู้ประกอบการคนเดียวตัวจริงจากทั่วโลก (Pieter Levels, Justin Welsh, Carrd และอีกมากมาย) อัปเดตกรณีศึกษาใหม่ทุกวันที่ onepersonceo.com เพื่อเป็นไอเดียต่อยอดธุรกิจของคุณ',
+    bonusLabel: 'อัปเดตเคสใหม่ทุกวันฟรีที่ onepersonceo.com',
+    buttonLabel: 'เปิดอ่านเคสทั่วโลกทั้งหมด →',
+    url: 'https://onepersonceo.com/go/cases',
+    variant: 'dark',
+  },
+  {
     id: 'articles',
     slug: 'articles',
     label: '📰 อ่านบทความความรู้เพิ่มเติม (onepersonceo.com)',
@@ -97,7 +110,7 @@ export const ONEPERSON_FUNNEL_PRESETS: OnePersonFunnelPreset[] = [
     eyebrow: 'THE ONEPERSONCEO TRILOGY',
     title: 'ดูคอลเลกชัน Ebook ไตรภาคธุรกิจคนเดียว & AI โดย เสวิญ',
     description:
-      'ครบทั้ง Minimalist Selfpreneur, Prompt Digital Marketing Mastery และฉันนี่แหละประธานบริษัท ยุค AI บนเว็บไซต์หลัก',
+      'ครบทั้ง Minimalist Selfpreneur, AI Marketing for One Person และฉันนี่แหละประธานบริษัท ยุค AI บนเว็บไซต์หลัก',
     bonusLabel: 'หนังสือชุดแนะนำสำหรับผู้ประกอบการคนเดียว',
     buttonLabel: 'ดูหนังสือ Ebook ทั้งหมด →',
     url: 'https://onepersonceo.com/go/ebooks',

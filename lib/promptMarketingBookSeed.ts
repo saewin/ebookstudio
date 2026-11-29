@@ -15,6 +15,7 @@ export const PROMPT_MARKETING_MIGRATION_V1_KEY = 'prompt_digital_marketing_epub_
 export const PROMPT_MARKETING_MIGRATION_V2_KEY = 'ai_marketing_one_person_evergreen_v2';
 export const PROMPT_MARKETING_MIGRATION_V3_KEY = 'ai_marketing_one_person_covers_v3';
 export const PROMPT_MARKETING_MIGRATION_V4_KEY = 'ai_marketing_one_person_covers_v4';
+export const PROMPT_MARKETING_MIGRATION_V5_KEY = 'ai_marketing_one_person_cases_qr_v5';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
 export const PROMPT_MARKETING_COVER_FRONT_FILE = 'prompt-mastery-cover-front-minimal-v4.png';
@@ -82,10 +83,34 @@ async function attachBook2Ctas(chapterNo: number, content: string): Promise<stri
             });
             result = `${result}\n\n${boxHtml}`;
         }
+    } else if (chapterNo === 8) {
+        if (!result.includes('onepersonceo.com/go/cases')) {
+            const preset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === 'cases');
+            if (preset) {
+                const qrDataUrl = await QRCode.toDataURL(preset.url, { width: 220, margin: 1 });
+                const boxHtml = buildExecutiveCtaHtml({
+                    eyebrow: preset.eyebrow,
+                    title: preset.title,
+                    description: preset.description,
+                    bonusLabel: preset.bonusLabel,
+                    buttonLabel: preset.buttonLabel,
+                    url: preset.url,
+                    qrDataUrl,
+                    variant: preset.variant,
+                });
+                result = `${result}\n\n${boxHtml}`;
+            }
+        }
     } else if (chapterNo === 10) {
-        for (const presetId of ['ebooks', 'ceo2']) {
+        // Strip legacy live-course CTA box if present, then ensure Global Cases + Trilogy Ebooks boxes are attached
+        result = result
+            .replace(/<div\s+class=["']executive-cta-box[^"']*["']>[^\n]*onepersonceo\.com\/go\/ceo2[^\n]*<\/div>/g, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trimEnd();
+        for (const presetId of ['cases', 'ebooks']) {
             const preset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === presetId);
             if (!preset) continue;
+            if (result.includes(preset.url.replace(/^https?:\/\//i, ''))) continue;
             const qrDataUrl = await QRCode.toDataURL(preset.url, { width: 220, margin: 1 });
             const boxHtml = buildExecutiveCtaHtml({
                 eyebrow: preset.eyebrow,
@@ -193,10 +218,10 @@ export async function runPromptMarketingBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[PROMPT_MARKETING_MIGRATION_V4_KEY]) {
+    if (migrationState[PROMPT_MARKETING_MIGRATION_V5_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v4',
+            reason: 'already_applied_v5',
             projectId: PROMPT_MARKETING_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -319,6 +344,28 @@ export async function runPromptMarketingBookSeedMigration(
             }
         }
         await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
+    } else {
+        // Surgically attach /go/cases to Ch 8 & swap /go/ceo2 -> /go/cases + /go/ebooks in Ch 10 without touching other edits
+        for (const targetNo of [8, 10]) {
+            const seedChap = AI_MARKETING_ONE_PERSON_CHAPTERS.find((c) => c.chapterNo === targetNo);
+            if (!seedChap) continue;
+            const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
+            if (!existsSync(chapterFilePath)) continue;
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                const updatedContent = sanitizeBookContent(await attachBook2Ctas(targetNo, existing.content || ''));
+                if (updatedContent.trim() !== (existing.content || '').trim()) {
+                    await writeFile(
+                        chapterFilePath,
+                        JSON.stringify({ ...existing, content: updatedContent, updatedAt: now }, null, 2),
+                        'utf-8'
+                    );
+                    upgradedChapterCount++;
+                }
+            } catch {
+                // skip safely
+            }
+        }
     }
 
     if (!migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY]) {
@@ -338,12 +385,20 @@ export async function runPromptMarketingBookSeedMigration(
             backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
         };
     }
-    migrationState[PROMPT_MARKETING_MIGRATION_V4_KEY] = {
+    if (!migrationState[PROMPT_MARKETING_MIGRATION_V4_KEY]) {
+        migrationState[PROMPT_MARKETING_MIGRATION_V4_KEY] = {
+            appliedAt: now,
+            projectId: PROMPT_MARKETING_BOOK_ID,
+            copiedAssetsCount,
+            frontCoverUrl: PROMPT_MARKETING_COVER_FRONT_URL,
+            backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
+        };
+    }
+    migrationState[PROMPT_MARKETING_MIGRATION_V5_KEY] = {
         appliedAt: now,
         projectId: PROMPT_MARKETING_BOOK_ID,
+        upgradedChapterCount,
         copiedAssetsCount,
-        frontCoverUrl: PROMPT_MARKETING_COVER_FRONT_URL,
-        backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
     };
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
 
