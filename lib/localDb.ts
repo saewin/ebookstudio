@@ -27,6 +27,10 @@ import {
     MINIMALIST_SELFPRENEUR_MIGRATION_V2_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
 } from './minimalistSelfpreneurBookSeed';
+import {
+    PROMPT_MARKETING_MIGRATION_V1_KEY,
+    runPromptMarketingBookSeedMigration,
+} from './promptMarketingBookSeed';
 import { MARKETPLACE_BRAND_SANITIZE_V1_KEY, runMarketplaceBrandSanitizationMigration } from './marketplaceMigration';
 import { BOOK3_CH12_ANTIGRAVITY_CTA_V1_KEY, runBook3Ch12AntigravityCtaMigration } from './book3Ch12AntigravityCtaMigration';
 import { BOOK3_CH10_CH12_META_V1_KEY, runBook3Ch10Ch12MetaMigration } from './book3Ch10Ch12MetaMigration';
@@ -99,6 +103,8 @@ let ceo20MigrationPromise: Promise<void> | null = null;
 let ceo20MigrationDoneInMemory = false;
 let minimalistMigrationPromise: Promise<void> | null = null;
 let minimalistMigrationDoneInMemory = false;
+let promptMarketingMigrationPromise: Promise<void> | null = null;
+let promptMarketingMigrationDoneInMemory = false;
 let marketplaceSanitizeMigrationPromise: Promise<void> | null = null;
 let marketplaceSanitizeDoneInMemory = false;
 
@@ -136,6 +142,9 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!minimalistMigrationDoneInMemory) {
         await ensureMinimalistSelfpreneurBookSeed();
+    }
+    if (!promptMarketingMigrationDoneInMemory) {
+        await ensurePromptMarketingBookSeed();
     }
     if (!marketplaceSanitizeDoneInMemory) {
         await ensureMarketplaceBrandSanitization();
@@ -644,6 +653,29 @@ async function ensureMinimalistSelfpreneurBookSeed(): Promise<void> {
     await minimalistMigrationPromise;
 }
 
+async function ensurePromptMarketingBookSeed(): Promise<void> {
+    if (promptMarketingMigrationDoneInMemory) return;
+    if (!promptMarketingMigrationPromise) {
+        promptMarketingMigrationPromise = (async () => {
+            try {
+                await runPromptMarketingBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[PROMPT_MARKETING_MIGRATION_V1_KEY]) {
+                        promptMarketingMigrationDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[Prompt Digital Marketing Book Seed Migration] Error:', err);
+            } finally {
+                promptMarketingMigrationPromise = null;
+            }
+        })();
+    }
+    await promptMarketingMigrationPromise;
+}
+
 async function ensureMarketplaceBrandSanitization(): Promise<void> {
     if (marketplaceSanitizeDoneInMemory) return;
     if (!marketplaceSanitizeMigrationPromise) {
@@ -684,6 +716,9 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     if (!minimalistMigrationDoneInMemory) {
         await ensureMinimalistSelfpreneurBookSeed();
     }
+    if (!promptMarketingMigrationDoneInMemory) {
+        await ensurePromptMarketingBookSeed();
+    }
     if (!marketplaceSanitizeDoneInMemory) {
         await ensureMarketplaceBrandSanitization();
     }
@@ -716,6 +751,9 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!minimalistMigrationDoneInMemory) {
         await ensureMinimalistSelfpreneurBookSeed();
+    }
+    if (!promptMarketingMigrationDoneInMemory) {
+        await ensurePromptMarketingBookSeed();
     }
     if (!marketplaceSanitizeDoneInMemory) {
         await ensureMarketplaceBrandSanitization();
