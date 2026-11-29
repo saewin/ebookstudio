@@ -3,9 +3,15 @@ import { readFile, writeFile, mkdir } from 'fs/promises'
 import { existsSync } from 'fs'
 import type { CourseProject } from './courseStudioTypes'
 import { createFlagshipPrototypeCourse, FLAGSHIP_PROTOTYPE_ID } from './courseStudioSeed'
+import {
+  createMinimalistSelfpreneurCourse,
+  MINIMALIST_SELFPRENEUR_COURSE_ID,
+} from './minimalistCourseSeed'
 
 const DB_DIR = path.join(process.cwd(), 'public', 'uploads', 'db')
 const COURSES_FILE = path.join(DB_DIR, 'courses.json')
+const MIGRATIONS_FILE = path.join(DB_DIR, 'migrations_state.json')
+export const MINIMALIST_COURSE_MIGRATION_V1_KEY = 'course_minimalist_selfpreneur_seed_v1'
 const REAL_NAME_PATTERN =
   /\u0E2D\u0E14\u0E34\u0E28\u0E23(?:\s+\u0E40\u0E17\u0E1E\u0E27\u0E31\u0E25\u0E22\u0E4C)?(?:\s*\(Director\s*·\s*Ebook Studio\))?/g
 const PEN_NAME_CREDIT = 'เสวิญ (Saewin · OnePersonCEO)'
@@ -25,19 +31,41 @@ async function writeCourses(courses: CourseProject[]): Promise<void> {
   await writeFile(COURSES_FILE, JSON.stringify(courses, null, 2), 'utf-8')
 }
 
+async function readMigrationState(): Promise<Record<string, unknown>> {
+  try {
+    if (!existsSync(MIGRATIONS_FILE)) return {}
+    return (JSON.parse(await readFile(MIGRATIONS_FILE, 'utf-8')) as Record<string, unknown>) || {}
+  } catch {
+    return {}
+  }
+}
+
+async function markCourseMigrationApplied(key: string, meta: Record<string, unknown>): Promise<void> {
+  await ensureDbDir()
+  const state = await readMigrationState()
+  state[key] = { appliedAt: new Date().toISOString(), ...meta }
+  await writeFile(MIGRATIONS_FILE, JSON.stringify(state, null, 2), 'utf-8')
+}
+
 export async function getCourses(): Promise<CourseProject[]> {
   await ensureDbDir()
   if (!existsSync(COURSES_FILE)) {
-    const seed = [createFlagshipPrototypeCourse()]
+    const seed = [createFlagshipPrototypeCourse(), createMinimalistSelfpreneurCourse()]
     await writeCourses(seed)
+    await markCourseMigrationApplied(MINIMALIST_COURSE_MIGRATION_V1_KEY, {
+      courseId: MINIMALIST_SELFPRENEUR_COURSE_ID,
+    })
     return seed
   }
   try {
     const raw = await readFile(COURSES_FILE, 'utf-8')
     const parsed = JSON.parse(raw) as CourseProject[]
     if (!Array.isArray(parsed) || parsed.length === 0) {
-      const seed = [createFlagshipPrototypeCourse()]
+      const seed = [createFlagshipPrototypeCourse(), createMinimalistSelfpreneurCourse()]
       await writeCourses(seed)
+      await markCourseMigrationApplied(MINIMALIST_COURSE_MIGRATION_V1_KEY, {
+        courseId: MINIMALIST_SELFPRENEUR_COURSE_ID,
+      })
       return seed
     }
 
@@ -182,6 +210,21 @@ export async function getCourses(): Promise<CourseProject[]> {
 
       return updatedCourse
     })
+
+    // Idempotent one-time migration: seed Minimalist Selfpreneur (Book 1) modernized workshop into existing courses.json
+    const migrationState = await readMigrationState()
+    if (!migrationState[MINIMALIST_COURSE_MIGRATION_V1_KEY]) {
+      const alreadyExists = nextCourses.some((c) => c.id === MINIMALIST_SELFPRENEUR_COURSE_ID)
+      if (!alreadyExists) {
+        nextCourses.unshift(createMinimalistSelfpreneurCourse())
+        migrated = true
+      }
+      await markCourseMigrationApplied(MINIMALIST_COURSE_MIGRATION_V1_KEY, {
+        courseId: MINIMALIST_SELFPRENEUR_COURSE_ID,
+        inserted: !alreadyExists,
+      })
+    }
+
     if (migrated) {
       await writeCourses(nextCourses)
     }
@@ -191,7 +234,7 @@ export async function getCourses(): Promise<CourseProject[]> {
         new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime()
     )
   } catch {
-    const seed = [createFlagshipPrototypeCourse()]
+    const seed = [createFlagshipPrototypeCourse(), createMinimalistSelfpreneurCourse()]
     await writeCourses(seed)
     return seed
   }
