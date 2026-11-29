@@ -14,10 +14,11 @@ export const PROMPT_MARKETING_BOOK_ID = '8e2f6a19-4c7d-4b51-a309-7f1e8c2b2025';
 export const PROMPT_MARKETING_MIGRATION_V1_KEY = 'prompt_digital_marketing_epub_import_v1';
 export const PROMPT_MARKETING_MIGRATION_V2_KEY = 'ai_marketing_one_person_evergreen_v2';
 export const PROMPT_MARKETING_MIGRATION_V3_KEY = 'ai_marketing_one_person_covers_v3';
+export const PROMPT_MARKETING_MIGRATION_V4_KEY = 'ai_marketing_one_person_covers_v4';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
-export const PROMPT_MARKETING_COVER_FRONT_FILE = 'prompt-mastery-cover-front-minimal-v3.png';
-export const PROMPT_MARKETING_COVER_BACK_FILE = 'prompt-mastery-cover-back-minimal-v3.png';
+export const PROMPT_MARKETING_COVER_FRONT_FILE = 'prompt-mastery-cover-front-minimal-v4.png';
+export const PROMPT_MARKETING_COVER_BACK_FILE = 'prompt-mastery-cover-back-minimal-v4.png';
 export const PROMPT_MARKETING_COVER_FRONT_URL = `/api/uploads/${PROMPT_MARKETING_COVER_FRONT_FILE}`;
 export const PROMPT_MARKETING_COVER_BACK_URL = `/api/uploads/${PROMPT_MARKETING_COVER_BACK_FILE}`;
 
@@ -192,10 +193,10 @@ export async function runPromptMarketingBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[PROMPT_MARKETING_MIGRATION_V3_KEY]) {
+    if (migrationState[PROMPT_MARKETING_MIGRATION_V4_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v3',
+            reason: 'already_applied_v4',
             projectId: PROMPT_MARKETING_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -328,7 +329,16 @@ export async function runPromptMarketingBookSeedMigration(
             upgradedChapterCount,
         };
     }
-    migrationState[PROMPT_MARKETING_MIGRATION_V3_KEY] = {
+    if (!migrationState[PROMPT_MARKETING_MIGRATION_V3_KEY]) {
+        migrationState[PROMPT_MARKETING_MIGRATION_V3_KEY] = {
+            appliedAt: now,
+            projectId: PROMPT_MARKETING_BOOK_ID,
+            copiedAssetsCount,
+            frontCoverUrl: PROMPT_MARKETING_COVER_FRONT_URL,
+            backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
+        };
+    }
+    migrationState[PROMPT_MARKETING_MIGRATION_V4_KEY] = {
         appliedAt: now,
         projectId: PROMPT_MARKETING_BOOK_ID,
         copiedAssetsCount,
