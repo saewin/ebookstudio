@@ -28,7 +28,7 @@ import {
     runMinimalistSelfpreneurBookSeedMigration,
 } from './minimalistSelfpreneurBookSeed';
 import {
-    PROMPT_MARKETING_MIGRATION_V1_KEY,
+    PROMPT_MARKETING_MIGRATION_V2_KEY,
     runPromptMarketingBookSeedMigration,
 } from './promptMarketingBookSeed';
 import { MARKETPLACE_BRAND_SANITIZE_V1_KEY, runMarketplaceBrandSanitizationMigration } from './marketplaceMigration';
@@ -662,7 +662,7 @@ async function ensurePromptMarketingBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[PROMPT_MARKETING_MIGRATION_V1_KEY]) {
+                    if (parsed && parsed[PROMPT_MARKETING_MIGRATION_V2_KEY]) {
                         promptMarketingMigrationDoneInMemory = true;
                     }
                 }

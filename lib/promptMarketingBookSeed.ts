@@ -1,35 +1,103 @@
 import path from 'path';
 import { readFile, writeFile, mkdir, copyFile } from 'fs/promises';
 import { existsSync } from 'fs';
+import QRCode from 'qrcode';
 import { sanitizeBookContent } from './sanitize';
+import { ONEPERSON_FUNNEL_PRESETS, buildExecutiveCtaHtml } from './onepersonCeoLinks';
 import type { Chapter, ChapterIndexItem, Project } from './localDb';
 import promptBookData from './books/promptDigitalMarketing/data.json';
+import { BOOK2_PART1_CHAPTERS, type Book2ChapterSeed } from './books/promptDigitalMarketing/part1';
+import { BOOK2_PART2_CHAPTERS } from './books/promptDigitalMarketing/part2';
+import { BOOK2_PART3_CHAPTERS } from './books/promptDigitalMarketing/part3';
 
 export const PROMPT_MARKETING_BOOK_ID = '8e2f6a19-4c7d-4b51-a309-7f1e8c2b2025';
 export const PROMPT_MARKETING_MIGRATION_V1_KEY = 'prompt_digital_marketing_epub_import_v1';
+export const PROMPT_MARKETING_MIGRATION_V2_KEY = 'ai_marketing_one_person_evergreen_v2';
 
 export const PROMPT_MARKETING_COVER_FRONT_URL = '/api/uploads/prompt-mastery-cover-front.png';
 export const PROMPT_MARKETING_COVER_BACK_URL = '/api/uploads/prompt-mastery-cover-back.png';
 
+export const AI_MARKETING_ONE_PERSON_CHAPTERS: Book2ChapterSeed[] = [
+    ...BOOK2_PART1_CHAPTERS,
+    ...BOOK2_PART2_CHAPTERS,
+    ...BOOK2_PART3_CHAPTERS,
+];
+
 export const PROMPT_MARKETING_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt' | 'lastEditedTime'> = {
     id: PROMPT_MARKETING_BOOK_ID,
-    title: 'Prompt Digital Marketing Mastery: พลิกเกมการตลาดดิจิทัลด้วยคำสั่ง AI',
+    title: 'AI Marketing for One Person: ทำการตลาดระดับทีมใหญ่ ด้วยตัวคนเดียวในยุค AI',
     status: 'Reviewing',
     theme:
-        'เจาะลึกการใช้ Prompt AI พลิกเกมการตลาดดิจิทัล ตั้งแต่ Prompt Frameworks 101 (R-T-F, AIDA, PAS, 4P, STP), เครื่องมือ AI, เขียนคอนเทนต์, ทำโฆษณาแม่นเป้า, วิเคราะห์ข้อมูล, สร้าง Workflow และเคสศึกษาธุรกิจจริง',
+        'คู่มืออ้างอิงระยะยาว (Evergreen Playbook) สำหรับเจ้าของธุรกิจคนเดียวในการวางระบบการตลาดยุค AI ครบวงจร ตั้งแต่ Context Architecture 5 ชั้น, เฟรมเวิร์กการตลาดอมตะ (R-T-F · AIDA · PAS · 4P · STP), แผนที่เครื่องมือ 5 บทบาท, ระบบผลิตคอนเทนต์ 1-to-Many, ยิงโฆษณา Creative-as-Targeting + Lead Magnet, อ่านตัวเลขกำไร MVPr/POAS, สายพาน Workflow + Human-in-the-Loop, GEO และแผนปฏิบัติการ 14 วัน',
     audience:
-        'นักการตลาดดิจิทัล, ผู้ประกอบการ, เจ้าของแบรนด์ออนไลน์ และ Selfpreneur ที่ต้องการใช้คำสั่ง AI เพิ่มยอดขาย ลดต้นทุน และยกระดับการทำงานอย่างมืออาชีพ',
-    tone: 'Practical Playbook — กระชับ ชัดเจน มีตัวอย่าง Prompt พร้อมใช้และแผนภาพประกอบทุกขั้นตอน',
+        'เจ้าของธุรกิจคนเดียว (One-Person Business), ผู้ประกอบการ SME, เจ้าของแบรนด์ออนไลน์ และนักการตลาดดิจิทัลที่ต้องการสร้างผลงานการตลาดระดับทีมใหญ่และคุมกำไรจริงด้วยตัวคนเดียว',
+    tone: 'Evergreen Pragmatic Playbook — กระชับ จริงใจ ใช้ภาษาคนธรรมดา มีตารางคำนวณ แม่แบบพร้อมใช้ และกรณีศึกษาทั้งไทยและต่างประเทศ',
     coverImageUrl: PROMPT_MARKETING_COVER_FRONT_URL,
     backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
     extraInfo: {
-        roleOfBook: 'Book 2 of Selfpreneur Trilogy (Prompt Digital Marketing Mastery)',
+        roleOfBook: 'Book 2 of Selfpreneur Trilogy (Evergreen 2nd Edition — AI Marketing for One Person)',
         coreMessage:
-            'เปลี่ยนคำสั่ง AI ให้เป็นกลยุทธ์ พลิกเกมการตลาดดิจิทัลให้ล้ำหน้า ทั้งคอนเทนต์ โฆษณา วิเคราะห์ข้อมูล และ Workflow อัตโนมัติ',
-        authorPenName: 'เสวิญ (Saewin · Selfpreneur.club)',
-        importedFrom: 'พลิกเกมการตลาดดิจิทัลP2.epub (Reflowable InDesign Original)',
+            'เครื่องมือ AI เปลี่ยนทุกปี แต่โครงสร้างบริบท (Context Architecture), จิตวิทยาผู้ซื้อ และสมการกำไรสุทธิไม่เคยล้าสมัย — วางระบบการตลาดให้คนคนเดียวคุมเกมได้เทียบเท่าทีมใหญ่',
+        authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
+        edition: '2nd Edition (Evergreen Playbook)',
     },
 };
+
+async function attachBook2Ctas(chapterNo: number, content: string): Promise<string> {
+    let result = content.trimEnd();
+
+    if (chapterNo === 3) {
+        const url = 'https://onepersonceo.com/go/b2-kit';
+        const qrDataUrl = await QRCode.toDataURL(url, { width: 220, margin: 1 });
+        const boxHtml = buildExecutiveCtaHtml({
+            eyebrow: 'LIVING COMPANION KIT · ONEPERSONCEO',
+            title: 'รับตารางเปรียบเทียบเครื่องมือ AI อัปเดตล่าสุด & ชุดแม่แบบ Context 5 ชั้นฟรี',
+            description:
+                'เพราะเครื่องมือ AI พัฒนาและเปลี่ยนรุ่นอยู่ตลอด ทีมงานจึงอัปเดตตารางเครื่องมือตามงบประมาณและแม่แบบการ์ดธุรกิจให้ฟรีตลอดชีพบนเว็บไซต์ สแกน QR Code เพื่อเปิดใช้งานได้ทันที',
+            bonusLabel: 'อัปเดตสดตลอดชีพสำหรับผู้อ่าน AI Marketing for One Person',
+            buttonLabel: 'เปิดตารางเครื่องมืออัปเดตล่าสุด →',
+            url,
+            qrDataUrl,
+            variant: 'dark',
+        });
+        result = `${result}\n\n${boxHtml}`;
+    } else if (chapterNo === 6) {
+        const preset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === 'articles');
+        if (preset) {
+            const qrDataUrl = await QRCode.toDataURL(preset.url, { width: 220, margin: 1 });
+            const boxHtml = buildExecutiveCtaHtml({
+                eyebrow: preset.eyebrow,
+                title: preset.title,
+                description: preset.description,
+                bonusLabel: preset.bonusLabel,
+                buttonLabel: preset.buttonLabel,
+                url: preset.url,
+                qrDataUrl,
+                variant: preset.variant,
+            });
+            result = `${result}\n\n${boxHtml}`;
+        }
+    } else if (chapterNo === 10) {
+        for (const presetId of ['ebooks', 'ceo2']) {
+            const preset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === presetId);
+            if (!preset) continue;
+            const qrDataUrl = await QRCode.toDataURL(preset.url, { width: 220, margin: 1 });
+            const boxHtml = buildExecutiveCtaHtml({
+                eyebrow: preset.eyebrow,
+                title: preset.title,
+                description: preset.description,
+                bonusLabel: preset.bonusLabel,
+                buttonLabel: preset.buttonLabel,
+                url: preset.url,
+                qrDataUrl,
+                variant: preset.variant,
+            });
+            result = `${result}\n\n${boxHtml}`;
+        }
+    }
+
+    return `${result}\n`;
+}
 
 async function readJsonArraySafe<T>(filePath: string): Promise<T[]> {
     try {
@@ -71,12 +139,14 @@ export interface PromptMarketingSeedResult {
     reason?: string;
     projectId: string;
     createdChapterCount: number;
+    upgradedChapterCount: number;
     copiedAssetsCount: number;
 }
 
 /**
- * Idempotent one-time migration to import Prompt Digital Marketing Mastery (Book 2)
- * into Ebook Studio on both local and production without ever overwriting user edits.
+ * Idempotent migration to import (v1) and upgrade Book 2 into the Evergreen 2nd Edition
+ * "AI Marketing for One Person: ทำการตลาดระดับทีมใหญ่ ด้วยตัวคนเดียวในยุค AI" (v2)
+ * across both local and production without overwriting future custom user edits.
  */
 export async function runPromptMarketingBookSeedMigration(
     dbDir: string
@@ -103,12 +173,13 @@ export async function runPromptMarketingBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[PROMPT_MARKETING_MIGRATION_V1_KEY]) {
+    if (migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v1',
+            reason: 'already_applied_v2',
             projectId: PROMPT_MARKETING_BOOK_ID,
             createdChapterCount: 0,
+            upgradedChapterCount: 0,
             copiedAssetsCount: 0,
         };
     }
@@ -127,6 +198,22 @@ export async function runPromptMarketingBookSeedMigration(
             updatedAt: now,
         };
         await writeFile(projectsFile, JSON.stringify([newProject, ...projects], null, 2), 'utf-8');
+    } else {
+        // Upgrade project title & metadata to Evergreen 2nd Edition
+        projects[existingProjIdx] = {
+            ...projects[existingProjIdx],
+            title: PROMPT_MARKETING_PROJECT_TEMPLATE.title,
+            theme: PROMPT_MARKETING_PROJECT_TEMPLATE.theme,
+            audience: PROMPT_MARKETING_PROJECT_TEMPLATE.audience,
+            tone: PROMPT_MARKETING_PROJECT_TEMPLATE.tone,
+            extraInfo: {
+                ...(projects[existingProjIdx].extraInfo || {}),
+                ...PROMPT_MARKETING_PROJECT_TEMPLATE.extraInfo,
+            },
+            lastEditedTime: now,
+            updatedAt: now,
+        };
+        await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
     }
 
     // Register front & back cover in project-covers.json if not already customized
@@ -148,10 +235,14 @@ export async function runPromptMarketingBookSeedMigration(
 
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
+    let upgradedChapterCount = 0;
 
-    for (const seedChap of promptBookData.chapters) {
+    for (const seedChap of AI_MARKETING_ONE_PERSON_CHAPTERS) {
         const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
-        const cleanedContent = sanitizeBookContent(seedChap.content || '');
+        const contentWithCtas = await attachBook2Ctas(seedChap.chapterNo, seedChap.content);
+        const cleanedContent = sanitizeBookContent(contentWithCtas);
+        const cleanedTakeaways = sanitizeBookContent(seedChap.keyTakeaways);
+        const cleanedTerminology = sanitizeBookContent(seedChap.keyTerminology);
 
         if (!existsSync(chapterFilePath)) {
             const chapterRecord: Chapter = {
@@ -162,13 +253,30 @@ export async function runPromptMarketingBookSeedMigration(
                 status: 'Reviewing',
                 content: cleanedContent,
                 hasContent: Boolean(cleanedContent.trim()),
-                keyTakeaways: '',
-                keyTerminology: '',
+                keyTakeaways: cleanedTakeaways,
+                keyTerminology: cleanedTerminology,
                 createdAt: now,
                 updatedAt: now,
             };
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
+        } else {
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                const updated: Chapter = {
+                    ...existing,
+                    title: seedChap.title,
+                    content: cleanedContent,
+                    hasContent: Boolean(cleanedContent.trim()),
+                    keyTakeaways: cleanedTakeaways,
+                    keyTerminology: cleanedTerminology,
+                    updatedAt: now,
+                };
+                await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
+                upgradedChapterCount++;
+            } catch {
+                // skip safely
+            }
         }
 
         const idxEntry = index.find((item) => item.id === seedChap.id);
@@ -182,15 +290,20 @@ export async function runPromptMarketingBookSeedMigration(
                 hasContent: true,
                 updatedAt: now,
             });
+        } else {
+            idxEntry.title = seedChap.title;
+            idxEntry.hasContent = true;
+            idxEntry.updatedAt = now;
         }
     }
 
     await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
 
-    migrationState[PROMPT_MARKETING_MIGRATION_V1_KEY] = {
+    migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY] = {
         appliedAt: now,
         projectId: PROMPT_MARKETING_BOOK_ID,
         createdChapterCount,
+        upgradedChapterCount,
         copiedAssetsCount,
     };
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
@@ -199,6 +312,7 @@ export async function runPromptMarketingBookSeedMigration(
         applied: true,
         projectId: PROMPT_MARKETING_BOOK_ID,
         createdChapterCount,
+        upgradedChapterCount,
         copiedAssetsCount,
     };
 }
