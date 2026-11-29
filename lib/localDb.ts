@@ -34,6 +34,14 @@ import {
 import { MARKETPLACE_BRAND_SANITIZE_V1_KEY, runMarketplaceBrandSanitizationMigration } from './marketplaceMigration';
 import { BOOK3_CH12_ANTIGRAVITY_CTA_V1_KEY, runBook3Ch12AntigravityCtaMigration } from './book3Ch12AntigravityCtaMigration';
 import { BOOK3_CH10_CH12_META_V1_KEY, runBook3Ch10Ch12MetaMigration } from './book3Ch10Ch12MetaMigration';
+import {
+    NEWLIFE_CHLOROPHYLL_MIGRATION_V1_KEY,
+    runNewlifeChlorophyllBookSeedMigration,
+} from './newlifeChlorophyllBookSeed';
+import {
+    GBO_PHYTONUTRIENT_MIGRATION_V1_KEY,
+    runGboPhytonutrientBookSeedMigration,
+} from './gboPhytonutrientBookSeed';
 
 export interface Project {
     id: string;
@@ -107,6 +115,10 @@ let promptMarketingMigrationPromise: Promise<void> | null = null;
 let promptMarketingMigrationDoneInMemory = false;
 let marketplaceSanitizeMigrationPromise: Promise<void> | null = null;
 let marketplaceSanitizeDoneInMemory = false;
+let newlifeBookMigrationPromise: Promise<void> | null = null;
+let newlifeBookDoneInMemory = false;
+let gboBookMigrationPromise: Promise<void> | null = null;
+let gboBookDoneInMemory = false;
 
 async function ensureDirs(): Promise<void> {
     if (!existsSync(DB_DIR)) {
@@ -148,6 +160,12 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!marketplaceSanitizeDoneInMemory) {
         await ensureMarketplaceBrandSanitization();
+    }
+    if (!newlifeBookDoneInMemory) {
+        await ensureNewlifeChlorophyllBookSeed();
+    }
+    if (!gboBookDoneInMemory) {
+        await ensureGboPhytonutrientBookSeed();
     }
     try {
         if (!existsSync(PROJECTS_FILE)) return [];
@@ -699,6 +717,52 @@ async function ensureMarketplaceBrandSanitization(): Promise<void> {
     await marketplaceSanitizeMigrationPromise;
 }
 
+async function ensureNewlifeChlorophyllBookSeed(): Promise<void> {
+    if (newlifeBookDoneInMemory) return;
+    if (!newlifeBookMigrationPromise) {
+        newlifeBookMigrationPromise = (async () => {
+            try {
+                await runNewlifeChlorophyllBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[NEWLIFE_CHLOROPHYLL_MIGRATION_V1_KEY]) {
+                        newlifeBookDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[Newlife Chlorophyll Book Seed Migration] Error:', err);
+            } finally {
+                newlifeBookMigrationPromise = null;
+            }
+        })();
+    }
+    await newlifeBookMigrationPromise;
+}
+
+async function ensureGboPhytonutrientBookSeed(): Promise<void> {
+    if (gboBookDoneInMemory) return;
+    if (!gboBookMigrationPromise) {
+        gboBookMigrationPromise = (async () => {
+            try {
+                await runGboPhytonutrientBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[GBO_PHYTONUTRIENT_MIGRATION_V1_KEY]) {
+                        gboBookDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[GBO Phytonutrient Book Seed Migration] Error:', err);
+            } finally {
+                gboBookMigrationPromise = null;
+            }
+        })();
+    }
+    await gboBookMigrationPromise;
+}
+
 export async function getChapters(projectId?: string): Promise<Chapter[]> {
     await ensureDirs();
     if (!ceoOs2026MigrationDoneInMemory) {
@@ -721,6 +785,12 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!marketplaceSanitizeDoneInMemory) {
         await ensureMarketplaceBrandSanitization();
+    }
+    if (!newlifeBookDoneInMemory) {
+        await ensureNewlifeChlorophyllBookSeed();
+    }
+    if (!gboBookDoneInMemory) {
+        await ensureGboPhytonutrientBookSeed();
     }
     const index = await getChaptersIndex();
     const filteredIndex = projectId ? index.filter(i => i.projectId === projectId) : index;
@@ -757,6 +827,12 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!marketplaceSanitizeDoneInMemory) {
         await ensureMarketplaceBrandSanitization();
+    }
+    if (!newlifeBookDoneInMemory) {
+        await ensureNewlifeChlorophyllBookSeed();
+    }
+    if (!gboBookDoneInMemory) {
+        await ensureGboPhytonutrientBookSeed();
     }
     const filePath = path.join(CHAPTERS_DIR, `${chapterId}.json`);
     try {
