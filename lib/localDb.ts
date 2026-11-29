@@ -24,7 +24,7 @@ import {
 import { PROFIT_ENGINE_BOOK_MIGRATION_V3_KEY, runProfitEngineBookSeedMigration } from './profitEngineBookSeed';
 import { CEO20_BOOK_MIGRATION_V3_KEY, runCeo20BookSeedMigration } from './ceo20BookSeed';
 import {
-    MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY,
+    MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
 } from './minimalistSelfpreneurBookSeed';
 import {
@@ -639,7 +639,7 @@ async function ensureMinimalistSelfpreneurBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY]) {
+                    if (parsed && parsed[MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY]) {
                         minimalistMigrationDoneInMemory = true;
                     }
                 }
