@@ -13,9 +13,13 @@ import { BOOK2_PART3_CHAPTERS } from './books/promptDigitalMarketing/part3';
 export const PROMPT_MARKETING_BOOK_ID = '8e2f6a19-4c7d-4b51-a309-7f1e8c2b2025';
 export const PROMPT_MARKETING_MIGRATION_V1_KEY = 'prompt_digital_marketing_epub_import_v1';
 export const PROMPT_MARKETING_MIGRATION_V2_KEY = 'ai_marketing_one_person_evergreen_v2';
+export const PROMPT_MARKETING_MIGRATION_V3_KEY = 'ai_marketing_one_person_covers_v3';
 
-export const PROMPT_MARKETING_COVER_FRONT_URL = '/api/uploads/prompt-mastery-cover-front.png';
-export const PROMPT_MARKETING_COVER_BACK_URL = '/api/uploads/prompt-mastery-cover-back.png';
+// Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
+export const PROMPT_MARKETING_COVER_FRONT_FILE = 'prompt-mastery-cover-front-minimal-v3.png';
+export const PROMPT_MARKETING_COVER_BACK_FILE = 'prompt-mastery-cover-back-minimal-v3.png';
+export const PROMPT_MARKETING_COVER_FRONT_URL = `/api/uploads/${PROMPT_MARKETING_COVER_FRONT_FILE}`;
+export const PROMPT_MARKETING_COVER_BACK_URL = `/api/uploads/${PROMPT_MARKETING_COVER_BACK_FILE}`;
 
 export const AI_MARKETING_ONE_PERSON_CHAPTERS: Book2ChapterSeed[] = [
     ...BOOK2_PART1_CHAPTERS,
@@ -126,11 +130,25 @@ export async function syncPromptMarketingImagesToUploads(dbDir: string): Promise
     for (const filename of filenames) {
         const src = path.join(sourceDir, filename);
         const dest = path.join(uploadsDir, filename);
-        if (existsSync(src) && !existsSync(dest)) {
+        const isCover = filename === 'prompt-mastery-cover-front.png' || filename === 'prompt-mastery-cover-back.png';
+        if (existsSync(src) && (isCover || !existsSync(dest))) {
             await copyFile(src, dest);
             copied++;
         }
     }
+
+    // Write distinct versioned cover filenames to bypass browser/CDN `immutable` cache immediately
+    const frontSrc = path.join(sourceDir, 'prompt-mastery-cover-front.png');
+    const backSrc = path.join(sourceDir, 'prompt-mastery-cover-back.png');
+    if (existsSync(frontSrc)) {
+        await copyFile(frontSrc, path.join(uploadsDir, PROMPT_MARKETING_COVER_FRONT_FILE));
+        copied++;
+    }
+    if (existsSync(backSrc)) {
+        await copyFile(backSrc, path.join(uploadsDir, PROMPT_MARKETING_COVER_BACK_FILE));
+        copied++;
+    }
+
     return copied;
 }
 
@@ -144,9 +162,10 @@ export interface PromptMarketingSeedResult {
 }
 
 /**
- * Idempotent migration to import (v1) and upgrade Book 2 into the Evergreen 2nd Edition
- * "AI Marketing for One Person: ทำการตลาดระดับทีมใหญ่ ด้วยตัวคนเดียวในยุค AI" (v2)
- * across both local and production without overwriting future custom user edits.
+ * Idempotent migration to import (v1), upgrade to Evergreen 2nd Edition (v2),
+ * and apply the Quiet-Luxury Minimalist A4 cover suite (v3) for
+ * "AI Marketing for One Person: ทำการตลาดระดับทีมใหญ่ ด้วยตัวคนเดียวในยุค AI"
+ * across both local and production without overwriting custom user edits.
  */
 export async function runPromptMarketingBookSeedMigration(
     dbDir: string
@@ -173,10 +192,10 @@ export async function runPromptMarketingBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY]) {
+    if (migrationState[PROMPT_MARKETING_MIGRATION_V3_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v2',
+            reason: 'already_applied_v3',
             projectId: PROMPT_MARKETING_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -199,13 +218,14 @@ export async function runPromptMarketingBookSeedMigration(
         };
         await writeFile(projectsFile, JSON.stringify([newProject, ...projects], null, 2), 'utf-8');
     } else {
-        // Upgrade project title & metadata to Evergreen 2nd Edition
         projects[existingProjIdx] = {
             ...projects[existingProjIdx],
             title: PROMPT_MARKETING_PROJECT_TEMPLATE.title,
             theme: PROMPT_MARKETING_PROJECT_TEMPLATE.theme,
             audience: PROMPT_MARKETING_PROJECT_TEMPLATE.audience,
             tone: PROMPT_MARKETING_PROJECT_TEMPLATE.tone,
+            coverImageUrl: PROMPT_MARKETING_COVER_FRONT_URL,
+            backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
             extraInfo: {
                 ...(projects[existingProjIdx].extraInfo || {}),
                 ...PROMPT_MARKETING_PROJECT_TEMPLATE.extraInfo,
@@ -216,95 +236,104 @@ export async function runPromptMarketingBookSeedMigration(
         await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
     }
 
-    // Register front & back cover in project-covers.json if not already customized
+    // Update front & back cover in project-covers.json to v3 Minimalist A4 versioned filenames
     try {
         let coversMap: Record<string, { frontCoverUrl?: string | null; backCoverUrl?: string | null }> = {};
         if (existsSync(coversFile)) {
             coversMap = JSON.parse(await readFile(coversFile, 'utf-8')) || {};
         }
-        if (!coversMap[PROMPT_MARKETING_BOOK_ID]) {
-            coversMap[PROMPT_MARKETING_BOOK_ID] = {
-                frontCoverUrl: PROMPT_MARKETING_COVER_FRONT_URL,
-                backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
-            };
-            await writeFile(coversFile, JSON.stringify(coversMap, null, 2), 'utf-8');
-        }
+        coversMap[PROMPT_MARKETING_BOOK_ID] = {
+            frontCoverUrl: PROMPT_MARKETING_COVER_FRONT_URL,
+            backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
+        };
+        await writeFile(coversFile, JSON.stringify(coversMap, null, 2), 'utf-8');
     } catch {
         // non-fatal
     }
 
+    // Only seed/upgrade chapter content if v2 hasn't already run (preserves any custom edits after v2)
+    const shouldSeedChapters = !migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY];
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
     let upgradedChapterCount = 0;
 
-    for (const seedChap of AI_MARKETING_ONE_PERSON_CHAPTERS) {
-        const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
-        const contentWithCtas = await attachBook2Ctas(seedChap.chapterNo, seedChap.content);
-        const cleanedContent = sanitizeBookContent(contentWithCtas);
-        const cleanedTakeaways = sanitizeBookContent(seedChap.keyTakeaways);
-        const cleanedTerminology = sanitizeBookContent(seedChap.keyTerminology);
+    if (shouldSeedChapters) {
+        for (const seedChap of AI_MARKETING_ONE_PERSON_CHAPTERS) {
+            const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
+            const contentWithCtas = await attachBook2Ctas(seedChap.chapterNo, seedChap.content);
+            const cleanedContent = sanitizeBookContent(contentWithCtas);
+            const cleanedTakeaways = sanitizeBookContent(seedChap.keyTakeaways);
+            const cleanedTerminology = sanitizeBookContent(seedChap.keyTerminology);
 
-        if (!existsSync(chapterFilePath)) {
-            const chapterRecord: Chapter = {
-                id: seedChap.id,
-                projectId: PROMPT_MARKETING_BOOK_ID,
-                title: seedChap.title,
-                chapterNo: seedChap.chapterNo,
-                status: 'Reviewing',
-                content: cleanedContent,
-                hasContent: Boolean(cleanedContent.trim()),
-                keyTakeaways: cleanedTakeaways,
-                keyTerminology: cleanedTerminology,
-                createdAt: now,
-                updatedAt: now,
-            };
-            await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
-            createdChapterCount++;
-        } else {
-            try {
-                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
-                const updated: Chapter = {
-                    ...existing,
+            if (!existsSync(chapterFilePath)) {
+                const chapterRecord: Chapter = {
+                    id: seedChap.id,
+                    projectId: PROMPT_MARKETING_BOOK_ID,
                     title: seedChap.title,
+                    chapterNo: seedChap.chapterNo,
+                    status: 'Reviewing',
                     content: cleanedContent,
                     hasContent: Boolean(cleanedContent.trim()),
                     keyTakeaways: cleanedTakeaways,
                     keyTerminology: cleanedTerminology,
+                    createdAt: now,
                     updatedAt: now,
                 };
-                await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
-                upgradedChapterCount++;
-            } catch {
-                // skip safely
+                await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
+                createdChapterCount++;
+            } else {
+                try {
+                    const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                    const updated: Chapter = {
+                        ...existing,
+                        title: seedChap.title,
+                        content: cleanedContent,
+                        hasContent: Boolean(cleanedContent.trim()),
+                        keyTakeaways: cleanedTakeaways,
+                        keyTerminology: cleanedTerminology,
+                        updatedAt: now,
+                    };
+                    await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
+                    upgradedChapterCount++;
+                } catch {
+                    // skip safely
+                }
+            }
+
+            const idxEntry = index.find((item) => item.id === seedChap.id);
+            if (!idxEntry) {
+                index.push({
+                    id: seedChap.id,
+                    projectId: PROMPT_MARKETING_BOOK_ID,
+                    chapterNo: seedChap.chapterNo,
+                    title: seedChap.title,
+                    status: 'Reviewing',
+                    hasContent: true,
+                    updatedAt: now,
+                });
+            } else {
+                idxEntry.title = seedChap.title;
+                idxEntry.hasContent = true;
+                idxEntry.updatedAt = now;
             }
         }
-
-        const idxEntry = index.find((item) => item.id === seedChap.id);
-        if (!idxEntry) {
-            index.push({
-                id: seedChap.id,
-                projectId: PROMPT_MARKETING_BOOK_ID,
-                chapterNo: seedChap.chapterNo,
-                title: seedChap.title,
-                status: 'Reviewing',
-                hasContent: true,
-                updatedAt: now,
-            });
-        } else {
-            idxEntry.title = seedChap.title;
-            idxEntry.hasContent = true;
-            idxEntry.updatedAt = now;
-        }
+        await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
     }
 
-    await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
-
-    migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY] = {
+    if (!migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY]) {
+        migrationState[PROMPT_MARKETING_MIGRATION_V2_KEY] = {
+            appliedAt: now,
+            projectId: PROMPT_MARKETING_BOOK_ID,
+            createdChapterCount,
+            upgradedChapterCount,
+        };
+    }
+    migrationState[PROMPT_MARKETING_MIGRATION_V3_KEY] = {
         appliedAt: now,
         projectId: PROMPT_MARKETING_BOOK_ID,
-        createdChapterCount,
-        upgradedChapterCount,
         copiedAssetsCount,
+        frontCoverUrl: PROMPT_MARKETING_COVER_FRONT_URL,
+        backCoverUrl: PROMPT_MARKETING_COVER_BACK_URL,
     };
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
 

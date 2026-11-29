@@ -40,22 +40,18 @@ export async function GET(
             return NextResponse.json({ success: false, error: 'Missing projectId' }, { status: 400 });
         }
 
+        // Ensure localDb seed/cover migrations run before reading project-covers.json
+        let fallbackProj: localDb.Project | null = null;
+        try {
+            fallbackProj = await localDb.getProject(projectId);
+        } catch (dbErr) {
+            console.warn('Could not read project from localDb before covers:', dbErr);
+        }
+
         const allCovers = await loadAllCovers();
         const covers = allCovers[projectId] || {};
-        let frontCoverUrl = covers.frontCoverUrl || null;
-        let backCoverUrl = covers.backCoverUrl || null;
-
-        if (!frontCoverUrl || !backCoverUrl) {
-            try {
-                const proj = await localDb.getProject(projectId);
-                if (proj) {
-                    if (!frontCoverUrl && proj.coverImageUrl) frontCoverUrl = proj.coverImageUrl;
-                    if (!backCoverUrl && proj.backCoverUrl) backCoverUrl = proj.backCoverUrl;
-                }
-            } catch (dbErr) {
-                console.warn('Could not read fallback cover from localDb:', dbErr);
-            }
-        }
+        let frontCoverUrl = covers.frontCoverUrl || fallbackProj?.coverImageUrl || null;
+        let backCoverUrl = covers.backCoverUrl || fallbackProj?.backCoverUrl || null;
 
         return NextResponse.json({
             success: true,
