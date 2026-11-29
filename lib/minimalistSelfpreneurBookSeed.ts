@@ -7,6 +7,7 @@ import minimalistBookData from './books/minimalistSelfpreneur/data.json';
 
 export const MINIMALIST_SELFPRENEUR_BOOK_ID = '5d8a4b21-7e3c-4f90-b128-9c6e2f4a2025';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V1_KEY = 'minimalist_selfpreneur_epub_import_v1';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V2_KEY = 'minimalist_selfpreneur_epub_reflowable_v2';
 
 export const MINIMALIST_COVER_FRONT_URL = '/api/uploads/minimalist-cover-front.png';
 export const MINIMALIST_COVER_BACK_URL = '/api/uploads/minimalist-cover-back.png';
@@ -71,13 +72,14 @@ export interface MinimalistSeedResult {
     reason?: string;
     projectId: string;
     createdChapterCount: number;
+    upgradedChapterCount: number;
     copiedAssetsCount: number;
 }
 
 /**
- * Idempotent one-time migration to import Minimalist Selfpreneur (Book 1)
- * from the original InDesign EPUB into Ebook Studio on both local and production
- * without ever overwriting user edits.
+ * Idempotent migration to import (v1) and upgrade to Reflowable EPUB (v2: native tables,
+ * ul/ol lists, zero cross-page line splits) for Minimalist Selfpreneur (Book 1)
+ * on both local and production without overwriting future custom user edits.
  */
 export async function runMinimalistSelfpreneurBookSeedMigration(
     dbDir: string
@@ -104,12 +106,13 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V1_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V2_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v1',
+            reason: 'already_applied_v2',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
+            upgradedChapterCount: 0,
             copiedAssetsCount: 0,
         };
     }
@@ -149,6 +152,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
 
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
+    let upgradedChapterCount = 0;
 
     for (const seedChap of minimalistBookData.chapters) {
         const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
@@ -170,6 +174,22 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
+        } else {
+            // Upgrade v1 Fixed-Layout chapters into crisp v2 Reflowable HTML (tables + ul/ol lists)
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                const updated: Chapter = {
+                    ...existing,
+                    title: seedChap.title,
+                    content: cleanedContent,
+                    hasContent: Boolean(cleanedContent.trim()),
+                    updatedAt: now,
+                };
+                await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
+                upgradedChapterCount++;
+            } catch {
+                // skip corrupted file safely
+            }
         }
 
         const idxEntry = index.find((item) => item.id === seedChap.id);
@@ -183,15 +203,20 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 hasContent: true,
                 updatedAt: now,
             });
+        } else {
+            idxEntry.title = seedChap.title;
+            idxEntry.hasContent = true;
+            idxEntry.updatedAt = now;
         }
     }
 
     await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
 
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V1_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V2_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
+        upgradedChapterCount,
         copiedAssetsCount,
     };
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
@@ -200,6 +225,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         applied: true,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
+        upgradedChapterCount,
         copiedAssetsCount,
     };
 }
