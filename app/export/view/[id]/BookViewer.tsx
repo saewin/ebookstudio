@@ -497,7 +497,7 @@ function paginateChapterContent({
         if (!trimmed) return 0;
         if (/^<(?:hr\s*\/?>)|^---$/i.test(trimmed)) return 36;
         if (/<(?:img|figure)\b/i.test(trimmed) && !/<div\b/i.test(trimmed)) {
-            return pageSize === 'a4' ? 238 : 180;
+            return pageSize === 'a4' ? 430 : 310;
         }
         if (/^(?:<h1\b|#\s+|<h2\b|##\s+)/i.test(trimmed)) {
             const visLen = getVisibleTextLength(trimmed.replace(/^#{1,2}\s+/, ''));
@@ -1185,7 +1185,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                     `<div class="w-14 h-0.5 mx-auto mt-2"></div>`,
                     `</div>`,
                     directImgUrl
-                        ? `<figure class="${pageSize === 'a5' ? 'my-2' : 'my-4'} text-center"><div style="height:${pageSize === 'a5' ? 148 : 215}px"></div><figcaption class="mt-1 text-[10.5px] italic">ภาพประกอบ ${formatChapterLabel(chap.chapterNo)}: ${cleanTitle}</figcaption></figure>`
+                        ? `<figure class="${pageSize === 'a5' ? 'my-2' : 'my-4'} text-center"><div style="height:${pageSize === 'a5' ? 260 : 370}px"></div><figcaption class="mt-1 text-[10.5px] italic">ภาพประกอบ ${formatChapterLabel(chap.chapterNo)}: ${cleanTitle}</figcaption></figure>`
                         : '',
                 ].join('');
                 bodyEl.innerHTML = heroHtml;
@@ -2121,13 +2121,13 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
 
                                 {/* Featured Chapter Image (Only on First Section if available) */}
                                 {page.isFirstSection && page.imageDirectUrl && (
-                                    <figure className={`${pageSize === 'a5' ? 'my-2' : 'my-4'} text-center break-inside-avoid shrink-0`}>
-                                        <div className="relative mx-auto rounded-xl overflow-hidden border border-slate-200 shadow-sm max-w-lg">
+                                    <figure className={`${pageSize === 'a5' ? 'my-2' : 'my-4'} text-center break-inside-avoid shrink-0 w-full`}>
+                                        <div className="relative mx-auto rounded-xl overflow-hidden border border-slate-200 shadow-sm w-full bg-white">
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
                                             <img
                                                 src={page.imageDirectUrl}
                                                 alt={page.chapterTitle}
-                                                className={`w-full h-auto object-cover ${pageSize === 'a5' ? 'max-h-[148px]' : 'max-h-[215px]'} chapter-hero-img mx-auto`}
+                                                className={`w-full h-auto object-contain bg-white ${pageSize === 'a5' ? 'max-h-[260px]' : 'max-h-[370px]'} chapter-hero-img mx-auto`}
                                                 loading="lazy"
                                             />
                                         </div>
@@ -3259,16 +3259,20 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 .book-body-content blockquote p { text-indent: 0 !important; margin-bottom: 0.45em !important; }
                 .book-body-content blockquote p:last-child { margin-bottom: 0 !important; }
 
-                /* Constrain body images & figures so they never blow out page height */
+                /* Constrain body images & figures to clean full-width sizing without blowing out page height */
                 .chapter-hero-img {
-                    max-height: ${pageSize === 'a5' ? '155px' : '220px'} !important;
-                    object-fit: cover !important;
+                    width: 100% !important;
+                    height: auto !important;
+                    max-height: ${pageSize === 'a5' ? '260px' : '370px'} !important;
+                    object-fit: contain !important;
+                    background: #ffffff;
                 }
                 .book-body-content img:not(.cta-qr-img),
                 .book-body-content figure img {
-                    max-height: ${pageSize === 'a5' ? '150px' : '200px'} !important;
-                    width: auto !important;
+                    width: 100% !important;
                     max-width: 100% !important;
+                    height: auto !important;
+                    max-height: ${pageSize === 'a5' ? '275px' : '390px'} !important;
                     object-fit: contain !important;
                     margin: 0 auto !important;
                     display: block !important;
@@ -3350,9 +3354,9 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         break-inside: avoid !important;
                         page-break-inside: avoid !important;
                     }
-                    .chapter-hero-img { max-height: ${pageSize === 'a5' ? '155px' : '200px'} !important; }
+                    .chapter-hero-img { width: 100% !important; height: auto !important; max-height: ${pageSize === 'a5' ? '260px' : '370px'} !important; object-fit: contain !important; }
                     .book-body-content img:not(.cta-qr-img),
-                    .book-body-content figure img { max-height: ${pageSize === 'a5' ? '150px' : '190px'} !important; }
+                    .book-body-content figure img { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: ${pageSize === 'a5' ? '275px' : '390px'} !important; object-fit: contain !important; }
                     .book-body-content img.cta-qr-img { width: 76px !important; height: 76px !important; max-height: 76px !important; }
                 }
             ` }} />

@@ -362,15 +362,15 @@ export function blockToMeasureHtml(
         .replace(/<ol(\b[^>]*)>/gi, (_, a) => `<ol${addClassToTag(a, `list-decimal ${listClasses}`)}>`)
         .replace(/<blockquote(\b[^>]*)>/gi, (_, a) => `<blockquote${addClassToTag(a, bqClasses)}>`);
 
-    // Give body <img> deterministic height in the measurer matching CSS max-height so un-decoded lazy images don't measure as 0px
-    const imgH = pageSize === 'a5' ? 148 : 192;
+    // Give body <img> deterministic full-width height in the measurer matching CSS max-height so un-decoded lazy images don't measure as 0px
+    const imgH = pageSize === 'a5' ? 275 : 390;
     html = html.replace(/<img(\b[^>]*?)(\s*\/?)>/gi, (full, attrs, close) => {
         if (/cta-qr-img/i.test(attrs)) {
             if (/style=/i.test(attrs)) return full;
             return `<img${attrs} style="width:76px;height:76px;display:block;margin:0 auto;"${close}>`;
         }
         if (/style=/i.test(attrs)) return full;
-        return `<img${attrs} style="height:${imgH}px;width:auto;display:block;margin:0 auto;"${close}>`;
+        return `<img${attrs} style="width:100%;height:${imgH}px;object-fit:contain;display:block;margin:0 auto;"${close}>`;
     });
 
     return html;
