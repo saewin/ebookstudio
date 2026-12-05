@@ -35,6 +35,7 @@ import { MARKETPLACE_BRAND_SANITIZE_V1_KEY, runMarketplaceBrandSanitizationMigra
 import { BOOK3_CH12_ANTIGRAVITY_CTA_V1_KEY, runBook3Ch12AntigravityCtaMigration } from './book3Ch12AntigravityCtaMigration';
 import { BOOK3_CH10_CH12_META_V1_KEY, runBook3Ch10Ch12MetaMigration } from './book3Ch10Ch12MetaMigration';
 import { BOOK3_PREFACE_TIME_FREEDOM_V1_KEY, runBook3PrefaceMigration } from './book3PrefaceMigration';
+import { BOOK3_CH10_CRISP_IMAGES_V1_KEY, runBook3Ch10ImagesMigration } from './book3Ch10ImagesMigration';
 import {
     NEWLIFE_CHLOROPHYLL_MIGRATION_V1_KEY,
     runNewlifeChlorophyllBookSeedMigration,
@@ -578,6 +579,7 @@ async function ensureBook3Ch3Upgrade(): Promise<void> {
                 await runBook3Ch12AntigravityCtaMigration(DB_DIR);
                 await runBook3Ch10Ch12MetaMigration(DB_DIR);
                 await runBook3PrefaceMigration(DB_DIR);
+                await runBook3Ch10ImagesMigration(DB_DIR);
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
@@ -590,7 +592,8 @@ async function ensureBook3Ch3Upgrade(): Promise<void> {
                         parsed[BIO_ACCURACY_MIGRATION_V1_KEY] &&
                         parsed[BOOK3_CH12_ANTIGRAVITY_CTA_V1_KEY] &&
                         parsed[BOOK3_CH10_CH12_META_V1_KEY] &&
-                        parsed[BOOK3_PREFACE_TIME_FREEDOM_V1_KEY]
+                        parsed[BOOK3_PREFACE_TIME_FREEDOM_V1_KEY] &&
+                        parsed[BOOK3_CH10_CRISP_IMAGES_V1_KEY]
                     ) {
                         book3Ch3MigrationDoneInMemory = true;
                     }

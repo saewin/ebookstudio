@@ -12,6 +12,8 @@
  *    estimating widths before client hydration so initial layout is close too.
  */
 
+import { injectThaiJustifyHtml } from './thaiJustify';
+
 export type PageSize = 'a4' | 'a5';
 export type FontSize = 'sm' | 'base' | 'lg';
 
@@ -372,6 +374,8 @@ export function blockToMeasureHtml(
         if (/style=/i.test(attrs)) return full;
         return `<img${attrs} style="width:100%;height:${imgH}px;object-fit:contain;display:block;margin:0 auto;"${close}>`;
     });
+
+    html = injectThaiJustifyHtml(html);
 
     return html;
 }

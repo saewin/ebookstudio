@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, useRef } from 'react'
+import React, { useState, useMemo, useEffect, useRef } from 'react'
 import { 
     Printer, FileText, ArrowLeft, Type, Settings, 
     BookOpen, Layers, CheckCircle2, Lightbulb, 
@@ -23,6 +23,50 @@ export function allowSafeMarkdownUrl(url: string): string {
     }
     return defaultUrlTransform(url);
 }
+
+const THAI_JUSTIFY_SKIP_TAGS = new Set([
+    'code', 'pre', 'a', 'svg', 'img', 'figure', 'figcaption',
+    'button', 'table', 'th', 'td', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+]);
+
+function justifyThaiReactNode(node: React.ReactNode): React.ReactNode {
+    if (typeof node === 'string') {
+        const chunks = segmentThaiForJustify(node);
+        if (chunks.length <= 1) return node;
+        const out: React.ReactNode[] = [];
+        chunks.forEach((chunk, idx) => {
+            if (idx > 0) {
+                out.push(<span key={`thj-${idx}`} className="th-j"> </span>);
+            }
+            out.push(chunk);
+        });
+        return out;
+    }
+    if (Array.isArray(node)) {
+        return node.map((child, idx) => {
+            const transformed = justifyThaiReactNode(child);
+            if (Array.isArray(transformed)) {
+                return <React.Fragment key={`thjf-${idx}`}>{transformed}</React.Fragment>;
+            }
+            return transformed;
+        });
+    }
+    if (React.isValidElement(node)) {
+        const elType = typeof node.type === 'string' ? node.type.toLowerCase() : '';
+        const props = node.props as { className?: string; children?: React.ReactNode };
+        const cls = props.className || '';
+        if (
+            THAI_JUSTIFY_SKIP_TAGS.has(elType) ||
+            /(?:\bth-j\b|cross-ref-badge|cta-)/i.test(cls)
+        ) {
+            return node;
+        }
+        if (props.children !== undefined) {
+            return React.cloneElement(node, undefined, justifyThaiReactNode(props.children));
+        }
+    }
+    return node;
+}
 import { Chapter, Project } from '@/lib/notion'
 import { sanitizeBookContent } from '@/lib/sanitize'
 import {
@@ -31,6 +75,7 @@ import {
     getVisualCharLength,
     countVisualLines,
 } from '@/lib/domPagination'
+import { segmentThaiForJustify } from '@/lib/thaiJustify'
 import ProofreadModal from './ProofreadModal'
 import MockupModal from './MockupModal'
 import QuickEditModal from './QuickEditModal'
@@ -2147,12 +2192,22 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                                 h1: ({node, className, ...props}) => <h3 className={`${headingScale.h2} font-bold text-slate-900 ${pageSize === 'a5' ? 'mt-3.5 mb-2' : 'mt-5 mb-2.5'} border-l-4 border-blue-600 pl-3 ${className || ''}`} {...props} />,
                                                 h2: ({node, className, ...props}) => <h4 className={`${headingScale.h2} font-bold text-slate-900 ${pageSize === 'a5' ? 'mt-3.5 mb-2' : 'mt-5 mb-2.5'} border-l-4 border-blue-600 pl-3 ${className || ''}`} {...props} />,
                                                 h3: ({node, className, ...props}) => <h5 className={`${headingScale.h3} font-semibold text-slate-800 ${pageSize === 'a5' ? 'mt-3 mb-1.5' : 'mt-4 mb-2'} ${className || ''}`} {...props} />,
-                                                p: ({node, className, ...props}) => {
+                                                p: ({node, className, style, children, ...props}) => {
                                                     const isCont = Boolean(className && /(?:continued-paragraph|continued-list-item)/.test(className));
                                                     const isSplitFirst = Boolean(className && /split-paragraph-first/.test(className));
                                                     const mbCls = isSplitFirst ? 'mb-0' : '';
-                                                    return <p className={`${mbCls} text-slate-800 ${isCont ? '' : 'text-indent-book'} ${className || ''}`} {...props} />;
+                                                    const skipJustify = style?.textAlign === 'right' || style?.textAlign === 'center';
+                                                    return (
+                                                        <p className={`${mbCls} text-slate-800 ${isCont ? '' : 'text-indent-book'} ${className || ''}`} style={style} {...props}>
+                                                            {skipJustify ? children : justifyThaiReactNode(children)}
+                                                        </p>
+                                                    );
                                                 },
+                                                li: ({node, className, children, ...props}) => (
+                                                    <li className={className} {...props}>
+                                                        {justifyThaiReactNode(children)}
+                                                    </li>
+                                                ),
                                                 hr: () => (
                                                     <div className={`${pageSize === 'a5' ? 'my-4' : 'my-6'} flex items-center justify-center gap-3 text-slate-300 select-none`}>
                                                         <span className="w-16 h-px bg-slate-200" />
@@ -3087,15 +3142,20 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 }
                 .book-body-content p,
                 .book-body-content li {
-                    text-align: left;
+                    text-align: justify;
                     text-align-last: left;
-                    text-wrap: pretty;
                     word-spacing: normal;
                     line-height: ${pageSize === 'a5' ? '1.75' : '1.8'};
                     word-break: normal;
                     overflow-wrap: break-word;
-                    -webkit-hyphens: none;
-                    hyphens: none;
+                    -webkit-hyphens: auto;
+                    hyphens: auto;
+                }
+                .book-body-content .th-j {
+                    font-size: 0.01px;
+                    letter-spacing: 0;
+                    user-select: none;
+                    -webkit-user-select: none;
                 }
                 .book-body-content p {
                     margin-top: 0;
@@ -3112,7 +3172,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 }
                 .book-body-content p.split-paragraph-first {
                     margin-bottom: 0 !important;
-                    text-align-last: left;
+                    text-align-last: justify !important;
                 }
                 .book-body-content p.continued-list-item {
                     text-indent: 0 !important;
@@ -3439,6 +3499,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         border-radius: 6px !important;
                     }
                     .book-body-content img.cta-qr-img { width: 76px !important; height: 76px !important; max-height: 76px !important; }
+                    .book-body-content .th-j { font-size: 0.01px !important; letter-spacing: 0 !important; }
                 }
             ` }} />
         </div>
