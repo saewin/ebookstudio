@@ -363,7 +363,7 @@ export function blockToMeasureHtml(
         .replace(/<blockquote(\b[^>]*)>/gi, (_, a) => `<blockquote${addClassToTag(a, bqClasses)}>`);
 
     // Give body <img> deterministic full-page-width height in the measurer matching CSS max-height so un-decoded lazy images don't measure as 0px
-    const imgH = pageSize === 'a5' ? 355 : 490;
+    const imgH = pageSize === 'a5' ? 360 : 480;
     html = html.replace(/<img(\b[^>]*?)(\s*\/?)>/gi, (full, attrs, close) => {
         if (/cta-qr-img/i.test(attrs)) {
             if (/style=/i.test(attrs)) return full;
