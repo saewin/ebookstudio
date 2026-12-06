@@ -44,6 +44,14 @@ import {
     GBO_PHYTONUTRIENT_MIGRATION_V1_KEY,
     runGboPhytonutrientBookSeedMigration,
 } from './gboPhytonutrientBookSeed';
+import {
+    ANTIGRAVITY_SALES_OS_MIGRATION_V2_KEY,
+    runAntigravitySalesOsBookSeedMigration,
+} from './antigravitySalesOsBookSeed';
+import {
+    BRAIN_STUDIO_PARA_MIGRATION_V1_KEY,
+    runBrainStudioParaBookSeedMigration,
+} from './brainStudioParaBookSeed';
 
 export interface Project {
     id: string;
@@ -121,6 +129,10 @@ let newlifeBookMigrationPromise: Promise<void> | null = null;
 let newlifeBookDoneInMemory = false;
 let gboBookMigrationPromise: Promise<void> | null = null;
 let gboBookDoneInMemory = false;
+let antigravitySalesOsMigrationPromise: Promise<void> | null = null;
+let antigravitySalesOsDoneInMemory = false;
+let brainStudioParaMigrationPromise: Promise<void> | null = null;
+let brainStudioParaDoneInMemory = false;
 
 async function ensureDirs(): Promise<void> {
     if (!existsSync(DB_DIR)) {
@@ -168,6 +180,12 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!gboBookDoneInMemory) {
         await ensureGboPhytonutrientBookSeed();
+    }
+    if (!antigravitySalesOsDoneInMemory) {
+        await ensureAntigravitySalesOsBookSeed();
+    }
+    if (!brainStudioParaDoneInMemory) {
+        await ensureBrainStudioParaBookSeed();
     }
     try {
         if (!existsSync(PROJECTS_FILE)) return [];
@@ -769,6 +787,52 @@ async function ensureGboPhytonutrientBookSeed(): Promise<void> {
     await gboBookMigrationPromise;
 }
 
+async function ensureAntigravitySalesOsBookSeed(): Promise<void> {
+    if (antigravitySalesOsDoneInMemory) return;
+    if (!antigravitySalesOsMigrationPromise) {
+        antigravitySalesOsMigrationPromise = (async () => {
+            try {
+                await runAntigravitySalesOsBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[ANTIGRAVITY_SALES_OS_MIGRATION_V2_KEY]) {
+                        antigravitySalesOsDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[Antigravity Sales OS Book Seed Migration] Error:', err);
+            } finally {
+                antigravitySalesOsMigrationPromise = null;
+            }
+        })();
+    }
+    await antigravitySalesOsMigrationPromise;
+}
+
+async function ensureBrainStudioParaBookSeed(): Promise<void> {
+    if (brainStudioParaDoneInMemory) return;
+    if (!brainStudioParaMigrationPromise) {
+        brainStudioParaMigrationPromise = (async () => {
+            try {
+                await runBrainStudioParaBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[BRAIN_STUDIO_PARA_MIGRATION_V1_KEY]) {
+                        brainStudioParaDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[BrainStudio P.A.R.A. Book Seed Migration] Error:', err);
+            } finally {
+                brainStudioParaMigrationPromise = null;
+            }
+        })();
+    }
+    await brainStudioParaMigrationPromise;
+}
+
 export async function getChapters(projectId?: string): Promise<Chapter[]> {
     await ensureDirs();
     if (!ceoOs2026MigrationDoneInMemory) {
@@ -797,6 +861,12 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!gboBookDoneInMemory) {
         await ensureGboPhytonutrientBookSeed();
+    }
+    if (!antigravitySalesOsDoneInMemory) {
+        await ensureAntigravitySalesOsBookSeed();
+    }
+    if (!brainStudioParaDoneInMemory) {
+        await ensureBrainStudioParaBookSeed();
     }
     const index = await getChaptersIndex();
     const filteredIndex = projectId ? index.filter(i => i.projectId === projectId) : index;
@@ -839,6 +909,12 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!gboBookDoneInMemory) {
         await ensureGboPhytonutrientBookSeed();
+    }
+    if (!antigravitySalesOsDoneInMemory) {
+        await ensureAntigravitySalesOsBookSeed();
+    }
+    if (!brainStudioParaDoneInMemory) {
+        await ensureBrainStudioParaBookSeed();
     }
     const filePath = path.join(CHAPTERS_DIR, `${chapterId}.json`);
     try {
