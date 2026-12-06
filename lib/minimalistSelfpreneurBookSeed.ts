@@ -22,6 +22,7 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY = 'minimalist_selfpreneur_c
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY = 'minimalist_selfpreneur_typo_paragraph_fix_v8';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY = 'minimalist_selfpreneur_front_cover_tones_v9';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY = 'minimalist_selfpreneur_links_b1kit_sync_v10';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY = 'minimalist_selfpreneur_b1kit_desc_v11';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
 export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v6.png';
@@ -241,10 +242,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v10',
+            reason: 'already_applied_v11',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -471,6 +472,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                         'รับเทมเพลตจัดระเบียบสมองที่ 2 (P.A.R.A.) และสูตรวิเคราะห์ลูกค้า RFM 12 Segments พร้อมบทความต่อยอดจากเสวิญ สแกน QR Code เพื่อเปิดรับผ่าน Messenger หรืออีเมลได้ทันที'
                     )
                     .replace(
+                        'รวมเทมเพลต Buyer Persona, ตารางคัดเกรดลูกค้า RFM, และโครงสร้าง Second Brain สำหรับเจ้าของธุรกิจคนเดียว สแกน QR Code เพื่อดาวน์โหลดไปปรับใช้กับธุรกิจของคุณได้ทันที',
+                        'รับเทมเพลตจัดระเบียบสมองที่ 2 (P.A.R.A.) และสูตรวิเคราะห์ลูกค้า RFM 12 Segments พร้อมบทความต่อยอดจากเสวิญ สแกน QR Code เพื่อเปิดรับผ่าน Messenger หรืออีเมลได้ทันที'
+                    )
+                    .replace(
                         'สิทธิ์พิเศษสำหรับผู้อ่าน Minimalist Selfpreneur',
                         'พิเศษสำหรับผู้อ่าน Minimalist Selfpreneur'
                     )
@@ -519,6 +524,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -527,7 +533,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
