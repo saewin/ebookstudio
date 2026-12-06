@@ -2113,13 +2113,13 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                 {/* Chapter Hero Header (Only on First Section) */}
                                 {page.isFirstSection && (
                                     <div className={`chapter-hero-header ${pageSize === 'a5' ? 'mb-2' : 'mb-4'} text-center shrink-0 relative group`}>
-                                        <div className="flex items-center justify-center gap-2 mb-1">
+                                        <div className="relative flex items-center justify-center mb-1">
                                             <span className={`inline-block ${pageSize === 'a5' ? 'px-3 py-0.5 text-[11px]' : 'px-3.5 py-0.5 text-xs'} bg-blue-50 text-blue-700 font-bold rounded-full uppercase tracking-wider border border-blue-100`}>
                                                 {formatChapterLabel(page.chapterNo)}
                                             </span>
                                             <button
                                                 onClick={() => handleOpenQuickEdit(page.chapterId)}
-                                                className="no-print opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:text-blue-600 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full shadow-xs cursor-pointer"
+                                                className="no-print absolute right-0 top-1/2 -translate-y-1/2 opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:text-blue-600 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full shadow-xs cursor-pointer"
                                                 title="แก้ไขเนื้อหาและขัดเกลาด้วย AI ในบทนี้ทันที"
                                             >
                                                 <Edit3 size={11} />
