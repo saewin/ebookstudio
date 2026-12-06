@@ -12,8 +12,6 @@
  *    estimating widths before client hydration so initial layout is close too.
  */
 
-import { injectThaiJustifyHtml } from './thaiJustify';
-
 export type PageSize = 'a4' | 'a5';
 export type FontSize = 'sm' | 'base' | 'lg';
 
@@ -375,8 +373,6 @@ export function blockToMeasureHtml(
         return `<img${attrs} style="width:100%;height:${imgH}px;object-fit:contain;display:block;margin:0 auto;"${close}>`;
     });
 
-    html = injectThaiJustifyHtml(html);
-
     return html;
 }
 
@@ -450,12 +446,20 @@ function trySplitParagraphDOM(
     const splitPts = getSplitPoints(units);
     if (splitPts.length < 4) return null;
 
-    const makePart1 = (left: string) => {
-        const cleanAttrs = attrs.replace(/\bsplit-paragraph-first\b/g, '').trim();
-        return `<p${addClassToTag(cleanAttrs ? ' ' + cleanAttrs : '', 'split-paragraph-first')}>${left}</p>`;
+    const makePart1 = (left: string, ragged = false) => {
+        const cleanAttrs = attrs
+            .replace(/\bsplit-paragraph-first-ragged\b/g, '')
+            .replace(/\bsplit-paragraph-first\b/g, '')
+            .trim();
+        const cls = ragged ? 'split-paragraph-first-ragged' : 'split-paragraph-first';
+        return `<p${addClassToTag(cleanAttrs ? ' ' + cleanAttrs : '', cls)}>${left}</p>`;
     };
     const makePart2 = (right: string) => {
-        const cleanAttrs = attrs.replace(/\bsplit-paragraph-first\b/g, '').replace(/\bcontinued-paragraph\b/g, '').trim();
+        const cleanAttrs = attrs
+            .replace(/\bsplit-paragraph-first-ragged\b/g, '')
+            .replace(/\bsplit-paragraph-first\b/g, '')
+            .replace(/\bcontinued-paragraph\b/g, '')
+            .trim();
         return `<p${addClassToTag(cleanAttrs ? ' ' + cleanAttrs : '', 'continued-paragraph')}>${right}</p>`;
     };
 
@@ -486,14 +490,46 @@ function trySplitParagraphDOM(
     }
 
     if (best < 0) return null;
+
+    // Full-Line-Boundary Snap: never cut mid-line when capped by minWidowChars; snap back to the end of the previous full visual line
+    const hBest = measureBlocks([...prefixBlocks, makePart1(sliceUnitsBalanced(units, splitPts[best].index).left)]);
+    if (best + 1 < splitPts.length) {
+        const hNext = measureBlocks([...prefixBlocks, makePart1(sliceUnitsBalanced(units, splitPts[best + 1].index).left)]);
+        if (hNext <= hBest) {
+            let sLo = 0;
+            let sHi = best - 1;
+            let prevLineEnd = -1;
+            while (sLo <= sHi) {
+                const mid = (sLo + sHi) >> 1;
+                const { left: midLeft } = sliceUnitsBalanced(units, splitPts[mid].index);
+                if (!midLeft.trim()) {
+                    sLo = mid + 1;
+                    continue;
+                }
+                const hMid = measureBlocks([...prefixBlocks, makePart1(midLeft)]);
+                if (hMid < hBest) {
+                    prevLineEnd = mid;
+                    sLo = mid + 1;
+                } else {
+                    sHi = mid - 1;
+                }
+            }
+            if (prevLineEnd < 0) return null;
+            best = prevLineEnd;
+        }
+    }
+
     // Orphan guard: ensure part1 has meaningful content (>= minOrphanChars, i.e. >= 2 full lines)
     if (splitPts[best].cumVis < minOrphanChars) return null;
 
     const { left, right } = sliceUnitsBalanced(units, splitPts[best].index);
     if (!left.trim() || !right.trim()) return null;
 
+    const nextTokenVis = best + 1 < splitPts.length ? splitPts[best + 1].cumVis - splitPts[best].cumVis : 0;
+    const isRaggedLastLine = nextTokenVis > 14;
+
     return {
-        part1: makePart1(left),
+        part1: makePart1(left, isRaggedLastLine),
         part2: makePart2(right),
     };
 }

@@ -24,49 +24,6 @@ export function allowSafeMarkdownUrl(url: string): string {
     return defaultUrlTransform(url);
 }
 
-const THAI_JUSTIFY_SKIP_TAGS = new Set([
-    'code', 'pre', 'a', 'svg', 'img', 'figure', 'figcaption',
-    'button', 'table', 'th', 'td', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-]);
-
-function justifyThaiReactNode(node: React.ReactNode): React.ReactNode {
-    if (typeof node === 'string') {
-        const chunks = segmentThaiForJustify(node);
-        if (chunks.length <= 1) return node;
-        const out: React.ReactNode[] = [];
-        chunks.forEach((chunk, idx) => {
-            if (idx > 0) {
-                out.push(<span key={`thj-${idx}`} className="th-j"> </span>);
-            }
-            out.push(chunk);
-        });
-        return out;
-    }
-    if (Array.isArray(node)) {
-        return node.map((child, idx) => {
-            const transformed = justifyThaiReactNode(child);
-            if (Array.isArray(transformed)) {
-                return <React.Fragment key={`thjf-${idx}`}>{transformed}</React.Fragment>;
-            }
-            return transformed;
-        });
-    }
-    if (React.isValidElement(node)) {
-        const elType = typeof node.type === 'string' ? node.type.toLowerCase() : '';
-        const props = node.props as { className?: string; children?: React.ReactNode };
-        const cls = props.className || '';
-        if (
-            THAI_JUSTIFY_SKIP_TAGS.has(elType) ||
-            /(?:\bth-j\b|cross-ref-badge|cta-)/i.test(cls)
-        ) {
-            return node;
-        }
-        if (props.children !== undefined) {
-            return React.cloneElement(node, undefined, justifyThaiReactNode(props.children));
-        }
-    }
-    return node;
-}
 import { Chapter, Project } from '@/lib/notion'
 import { sanitizeBookContent } from '@/lib/sanitize'
 import {
@@ -75,7 +32,6 @@ import {
     getVisualCharLength,
     countVisualLines,
 } from '@/lib/domPagination'
-import { segmentThaiForJustify } from '@/lib/thaiJustify'
 import ProofreadModal from './ProofreadModal'
 import MockupModal from './MockupModal'
 import QuickEditModal from './QuickEditModal'
@@ -1156,7 +1112,10 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
     const pageProbeRef = useRef<HTMLDivElement | null>(null);
     const headerProbeRef = useRef<HTMLDivElement | null>(null);
     const footerProbeRef = useRef<HTMLDivElement | null>(null);
+    const measureWrapRef = useRef<HTMLDivElement | null>(null);
+    const heroProbeRef = useRef<HTMLDivElement | null>(null);
     const measureBodyRef = useRef<HTMLDivElement | null>(null);
+    const endProbeRef = useRef<HTMLDivElement | null>(null);
     const [measuredPagination, setMeasuredPagination] = useState<{
         key: string;
         sectionsByChapterId: Record<string, string[]>;
@@ -1178,13 +1137,21 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
             const probeEl = pageProbeRef.current;
             const headerEl = headerProbeRef.current;
             const footerEl = footerProbeRef.current;
+            const measureWrapEl = measureWrapRef.current;
+            const heroEl = heroProbeRef.current;
             const bodyEl = measureBodyRef.current;
-            if (!probeEl || !headerEl || !footerEl || !bodyEl) return;
+            const endEl = endProbeRef.current;
+            if (!probeEl || !headerEl || !footerEl || !measureWrapEl || !heroEl || !bodyEl || !endEl) return;
 
             const probeStyle = window.getComputedStyle(probeEl);
             const padTop = parseFloat(probeStyle.paddingTop) || 0;
             const padBottom = parseFloat(probeStyle.paddingBottom) || 0;
-            const innerPageH = probeEl.getBoundingClientRect().height - padTop - padBottom;
+            const padLeft = parseFloat(probeStyle.paddingLeft) || 0;
+            const padRight = parseFloat(probeStyle.paddingRight) || 0;
+            const probeRect = probeEl.getBoundingClientRect();
+            const innerPageH = probeRect.height - padTop - padBottom;
+            const contentWidthPx = Math.max(200, probeRect.width - padLeft - padRight);
+            measureWrapEl.style.width = `${contentWidthPx}px`;
 
             const headerStyle = window.getComputedStyle(headerEl);
             const headerH = headerEl.getBoundingClientRect().height + (parseFloat(headerStyle.marginBottom) || 0);
@@ -1193,7 +1160,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
             const footerH = footerEl.getBoundingClientRect().height + (parseFloat(footerStyle.marginTop) || 0);
 
             // Real usable height inside the printed page between running header and running footer
-            const safetyCushion = pageSize === 'a5' ? 30 : 28;
+            const safetyCushion = pageSize === 'a5' ? 10 : 12;
             const usableBodyH = Math.max(300, Math.floor(innerPageH - headerH - footerH - safetyCushion));
 
             const transformRefs = (s: string) => transformCrossReferences(s, localChapters);
@@ -1222,31 +1189,31 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 const directImgUrl = getDirectImageUrl(chap.image1Url || chap.chapterImage);
                 const cleaned = cleanContentBody(chap.content || '', cleanTitle, chap.chapterNo);
 
-                // Measure exact chapter hero header + hero image height on page 1
+                // Measure exact chapter hero header + hero image height outside .prose (matches real page DOM 1:1)
                 const heroHtml = [
-                    `<div class="chapter-hero-header ${pageSize === 'a5' ? 'mb-2' : 'mb-4'} text-center">`,
-                    `<div class="flex items-center justify-center gap-2 mb-1"><span class="inline-block px-3 py-0.5 text-[11px] font-bold">${formatChapterLabel(chap.chapterNo)}</span></div>`,
-                    `<h2 class="${headingScale.h1} leading-snug font-bold font-serif">${cleanTitle}</h2>`,
-                    `<div class="w-14 h-0.5 mx-auto mt-2"></div>`,
+                    `<div class="chapter-hero-header ${pageSize === 'a5' ? 'mb-2' : 'mb-4'} text-center shrink-0">`,
+                    `<div class="flex items-center justify-center gap-2 mb-1"><span class="inline-block ${pageSize === 'a5' ? 'px-3 py-0.5 text-[11px]' : 'px-3.5 py-0.5 text-xs'} font-bold rounded-full uppercase tracking-wider border">${formatChapterLabel(chap.chapterNo)}</span></div>`,
+                    `<h2 class="${headingScale.h1} leading-snug font-bold tracking-tight font-serif">${cleanTitle}</h2>`,
+                    `<div class="${pageSize === 'a5' ? 'w-14 h-0.5 mt-2' : 'w-16 h-1 mt-2.5'} mx-auto rounded-full theme-accent-rule"></div>`,
                     `</div>`,
                     directImgUrl
-                        ? `<figure class="${pageSize === 'a5' ? 'my-2' : 'my-4'} text-center"><div style="height:${pageSize === 'a5' ? 360 : 480}px"></div><figcaption class="mt-1.5 text-[10.5px] italic text-left">ภาพประกอบ ${formatChapterLabel(chap.chapterNo)}: ${cleanTitle}</figcaption></figure>`
+                        ? `<figure class="chapter-hero-figure ${pageSize === 'a5' ? 'my-2' : 'my-4'} text-left shrink-0 w-full"><div style="height:${pageSize === 'a5' ? 360 : 480}px"></div><figcaption class="mt-1.5 text-[10.5px] italic text-left">ภาพประกอบ ${formatChapterLabel(chap.chapterNo)}: ${cleanTitle}</figcaption></figure>`
                         : '',
                 ].join('');
-                bodyEl.innerHTML = heroHtml;
-                const measuredHeroH = Math.ceil(bodyEl.getBoundingClientRect().height) + (pageSize === 'a5' ? 6 : 8);
+                heroEl.innerHTML = heroHtml;
+                const measuredHeroH = Math.ceil(heroEl.getBoundingClientRect().height) + 2;
 
-                // Measure exact end-of-chapter cards height (Key Terminology + Key Takeaways + Ornament)
+                // Measure exact end-of-chapter cards height outside .prose (matches real page DOM 1:1)
                 const endParts: string[] = [];
                 if (chap.keyTerminology && chap.keyTerminology.trim()) {
-                    endParts.push(`<div class="${pageSize === 'a5' ? 'mt-2.5 p-2.5' : 'mt-4 p-4'} rounded-xl border"><div class="font-bold mb-1 text-xs">คลังคำศัพท์สำคัญประจำบท</div><div class="text-[11px] leading-relaxed">${sanitizeBookContent(chap.keyTerminology)}</div></div>`);
+                    endParts.push(`<div class="${pageSize === 'a5' ? 'mt-2.5 p-2.5' : 'mt-4 p-4'} rounded-xl border"><div class="font-bold mb-1 ${pageSize === 'a5' ? 'text-xs' : 'text-sm'}">คลังคำศัพท์สำคัญประจำบท (Key Terminology)</div><div class="${pageSize === 'a5' ? 'text-[11px]' : 'text-xs'} leading-relaxed">${sanitizeBookContent(chap.keyTerminology)}</div></div>`);
                 }
                 if (chap.keyTakeaways && chap.keyTakeaways.trim()) {
-                    endParts.push(`<div class="${pageSize === 'a5' ? 'mt-2.5 p-2.5' : 'mt-4 p-4'} rounded-xl border"><div class="font-bold mb-1 text-xs">สรุปประเด็นสำคัญ</div><div class="text-[11px] leading-relaxed">${sanitizeBookContent(chap.keyTakeaways)}</div></div>`);
+                    endParts.push(`<div class="${pageSize === 'a5' ? 'mt-2.5 p-2.5' : 'mt-4 p-4'} rounded-xl border"><div class="font-bold mb-1 ${pageSize === 'a5' ? 'text-xs' : 'text-sm'}">สรุปประเด็นสำคัญ (Key Takeaways)</div><div class="${pageSize === 'a5' ? 'text-[11px]' : 'text-xs'} leading-relaxed">${sanitizeBookContent(chap.keyTakeaways)}</div></div>`);
                 }
-                endParts.push(`<div class="text-center ${pageSize === 'a5' ? 'my-1.5' : 'my-4'} text-xs">❖ ❖ ❖</div>`);
-                bodyEl.innerHTML = endParts.join('');
-                const measuredEndH = Math.ceil(bodyEl.getBoundingClientRect().height) + 4;
+                endParts.push(`<div class="text-center ${pageSize === 'a5' ? 'my-1.5 text-xs' : 'my-4 text-sm'}">❖ ❖ ❖</div>`);
+                endEl.innerHTML = endParts.join('');
+                const measuredEndH = Math.ceil(endEl.getBoundingClientRect().height) + 2;
 
                 const firstPageBudgetPx = Math.max(200, usableBodyH - measuredHeroH);
 
@@ -1259,7 +1226,9 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 });
             }
 
+            heroEl.innerHTML = '';
             bodyEl.innerHTML = '';
+            endEl.innerHTML = '';
 
             if (!cancelled) {
                 setMeasuredPagination({
@@ -2196,16 +2165,15 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                                     const isCont = Boolean(className && /(?:continued-paragraph|continued-list-item)/.test(className));
                                                     const isSplitFirst = Boolean(className && /split-paragraph-first/.test(className));
                                                     const mbCls = isSplitFirst ? 'mb-0' : '';
-                                                    const skipJustify = style?.textAlign === 'right' || style?.textAlign === 'center';
                                                     return (
                                                         <p className={`${mbCls} text-slate-800 ${isCont ? '' : 'text-indent-book'} ${className || ''}`} style={style} {...props}>
-                                                            {skipJustify ? children : justifyThaiReactNode(children)}
+                                                            {children}
                                                         </p>
                                                     );
                                                 },
                                                 li: ({node, className, children, ...props}) => (
                                                     <li className={className} {...props}>
-                                                        {justifyThaiReactNode(children)}
+                                                        {children}
                                                     </li>
                                                 ),
                                                 hr: () => (
@@ -3058,7 +3026,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
             <div
                 ref={pageProbeRef}
                 aria-hidden="true"
-                className={`no-print ${fontClass}`}
+                className={`no-print book-viewer-main theme-${themePreset} ${fontClass}`}
                 style={{
                     position: 'fixed',
                     left: '-99999px',
@@ -3083,12 +3051,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                     <span>Title</span>
                     <span>Header</span>
                 </div>
-                <div
-                    ref={measureBodyRef}
-                    lang="th"
-                    className={`prose ${sizeClass} max-w-none break-words prose-code:before:content-none prose-code:after:content-none book-body-content`}
-                    style={{ width: '100%', display: 'flow-root' }}
-                />
+                <div className="flex-1" />
                 <div
                     ref={footerProbeRef}
                     className={`book-page-footer ${pageSize === 'a5' ? 'mt-2 pt-1.5 text-[10px]' : 'mt-4 pt-3 text-xs'} border-t border-slate-200 flex justify-between items-center shrink-0`}
@@ -3099,6 +3062,33 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         หน้า 100
                     </span>
                 </div>
+            </div>
+
+            {/* Off-Screen Unconstrained Content Measurer (exact content width, auto height, isolated .prose scope) */}
+            <div
+                ref={measureWrapRef}
+                aria-hidden="true"
+                className={`no-print book-viewer-main theme-${themePreset} ${fontClass}`}
+                style={{
+                    position: 'fixed',
+                    left: '-99999px',
+                    top: 0,
+                    width: pageSize === 'a5' ? '124mm' : '174mm',
+                    height: 'auto',
+                    visibility: 'hidden',
+                    pointerEvents: 'none',
+                    zIndex: -1,
+                    contain: 'layout style',
+                }}
+            >
+                <div ref={heroProbeRef} style={{ width: '100%', display: 'flow-root' }} />
+                <div
+                    ref={measureBodyRef}
+                    lang="th"
+                    className={`prose ${sizeClass} max-w-none break-words prose-code:before:content-none prose-code:after:content-none book-body-content`}
+                    style={{ width: '100%', display: 'flow-root' }}
+                />
+                <div ref={endProbeRef} style={{ width: '100%', display: 'flow-root' }} />
             </div>
 
             <style dangerouslySetInnerHTML={{ __html: `
@@ -3136,26 +3126,33 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 .book-body-content {
                     word-break: normal;
                     overflow-wrap: break-word;
-                    -webkit-hyphens: auto;
-                    hyphens: auto;
+                    -webkit-hyphens: none;
+                    hyphens: none;
                     letter-spacing: 0;
                 }
                 .book-body-content p,
                 .book-body-content li {
-                    text-align: justify;
-                    text-align-last: left;
+                    text-align: left;
+                    text-wrap: pretty;
                     word-spacing: normal;
-                    line-height: ${pageSize === 'a5' ? '1.75' : '1.8'};
+                    letter-spacing: 0;
+                    line-height: ${pageSize === 'a5' ? '1.72' : '1.78'};
                     word-break: normal;
                     overflow-wrap: break-word;
-                    -webkit-hyphens: auto;
-                    hyphens: auto;
+                    -webkit-hyphens: none;
+                    hyphens: none;
                 }
-                .book-body-content .th-j {
-                    font-size: 0.01px;
-                    letter-spacing: 0;
-                    user-select: none;
-                    -webkit-user-select: none;
+                @supports (text-justify: inter-character) {
+                    .book-body-content p:not([style*="text-align"]),
+                    .book-body-content li:not([style*="text-align"]) {
+                        text-align: justify;
+                        text-justify: inter-character;
+                        text-align-last: left;
+                        text-wrap: normal;
+                    }
+                    .book-body-content p.split-paragraph-first {
+                        text-align-last: justify !important;
+                    }
                 }
                 .book-body-content p {
                     margin-top: 0;
@@ -3170,9 +3167,9 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 .book-body-content p.continued-paragraph {
                     text-indent: 0 !important;
                 }
-                .book-body-content p.split-paragraph-first {
+                .book-body-content p.split-paragraph-first,
+                .book-body-content p.split-paragraph-first-ragged {
                     margin-bottom: 0 !important;
-                    text-align-last: justify !important;
                 }
                 .book-body-content p.continued-list-item {
                     text-indent: 0 !important;
@@ -3499,7 +3496,6 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         border-radius: 6px !important;
                     }
                     .book-body-content img.cta-qr-img { width: 76px !important; height: 76px !important; max-height: 76px !important; }
-                    .book-body-content .th-j { font-size: 0.01px !important; letter-spacing: 0 !important; }
                 }
             ` }} />
         </div>

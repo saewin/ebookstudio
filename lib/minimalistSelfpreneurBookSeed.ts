@@ -19,6 +19,7 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V4_KEY = 'minimalist_selfpreneur_e
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY = 'minimalist_selfpreneur_covers_v5';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY = 'minimalist_selfpreneur_ch6_ch7_v6';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY = 'minimalist_selfpreneur_cases_qr_v7';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY = 'minimalist_selfpreneur_typo_paragraph_fix_v8';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
 export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v5.png';
@@ -238,10 +239,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v7',
+            reason: 'already_applied_v8',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -305,6 +306,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         const isNewExtraChapter =
             seedChap.id === MINIMALIST_CH6_AI_LEVERAGE.id ||
             seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
+        const isIntro = seedChap.id === 'ms-ch0-intro';
         const isCh7 = seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
         const isConclusion = seedChap.id === 'ms-ch6-conclusion';
         const isCh5 = seedChap.id === 'ms-ch5-ai-power';
@@ -347,6 +349,43 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             } catch {
                 // skip corrupted file safely
             }
+        } else if (isIntro) {
+            // Surgical fix for broken mid-word paragraph split, typos, 4-pillar labels, and right-aligned sign-off
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                let patched = existing.content || '';
+                patched = patched
+                    .replace('องค์ความ</p>\n\n<p>รู้ที่ได้ลงมือพิสูจน์มาแล้ว', 'องค์ความรู้ที่ได้ลงมือพิสูจน์มาแล้ว')
+                    .replace(/ความสมดุลย์/g, 'ความสมดุล')
+                    .replace(/ปลดล็อค/g, 'ปลดล็อก')
+                    .replace(/เสรีภาพแห่งจิดวิญญาณ/g, 'เสรีภาพแห่งจิตวิญญาณ');
+                for (const label of [
+                    '“ลดทอน” ความยุ่งยาก ด้วย Minimalism',
+                    '“เพิ่มพูน” ความรู้ สู่ธุรกิจจัดการเดี่ยวที่ประสบความสำเร็จ',
+                    '“เปิดทาง” เริ่มต้นสู่ความยั่งยืนด้วย Digital Marketing',
+                    '“ปลดล็อก” ความกลัว ด้วย AI',
+                ]) {
+                    patched = patched.replace(
+                        `<p>${label}</p>`,
+                        `<p style="text-align:left;text-indent:0;margin-top:0.55em;margin-bottom:0.15em"><strong>${label}</strong></p>`
+                    );
+                }
+                patched = patched.replace(
+                    '<p>เสวิญ</p>\n\n<p>เสรีภาพแห่งจิตวิญญาณ</p>',
+                    '<p style="text-align:right;text-indent:0;margin-top:0.75em;margin-bottom:0.1em"><strong>เสวิญ</strong></p>\n\n<p style="text-align:right;text-indent:0;color:#64748b;font-style:italic">เสรีภาพแห่งจิตวิญญาณ</p>'
+                );
+                if (patched !== (existing.content || '')) {
+                    const updated: Chapter = {
+                        ...existing,
+                        content: sanitizeBookContent(patched),
+                        updatedAt: now,
+                    };
+                    await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
+                    upgradedChapterCount++;
+                }
+            } catch {
+                // skip safely
+            }
         } else if (isCh7) {
             // Surgical append of /go/cases QR CTA box at the end of Ch 7 without touching user edits
             try {
@@ -365,15 +404,18 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 // skip safely
             }
         } else if (isCh5) {
-            // Surgical segue update only — preserves any custom user edits in Ch 5
+            // Surgical segue & broken paragraph merge only — preserves any custom user edits in Ch 5
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
-                if (existing.content && existing.content.includes(OLD_CH5_BRIDGE_FRAGMENT)) {
+                let patched = existing.content || '';
+                if (patched.includes(OLD_CH5_BRIDGE_FRAGMENT)) {
+                    patched = patched.replace(OLD_CH5_BRIDGE_FRAGMENT, NEW_CH5_BRIDGE_FRAGMENT);
+                }
+                patched = patched.replace('ตัดสินใจ และ</p>\n\n<p>แก้ปัญหาต่างๆ ได้', 'ตัดสินใจ และแก้ปัญหาต่างๆ ได้');
+                if (patched !== (existing.content || '')) {
                     const updated: Chapter = {
                         ...existing,
-                        content: sanitizeBookContent(
-                            existing.content.replace(OLD_CH5_BRIDGE_FRAGMENT, NEW_CH5_BRIDGE_FRAGMENT)
-                        ),
+                        content: sanitizeBookContent(patched),
                         updatedAt: now,
                     };
                     await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
@@ -428,6 +470,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V4_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -436,7 +479,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
