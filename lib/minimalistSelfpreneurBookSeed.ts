@@ -20,9 +20,10 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY = 'minimalist_selfpreneur_c
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY = 'minimalist_selfpreneur_ch6_ch7_v6';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY = 'minimalist_selfpreneur_cases_qr_v7';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY = 'minimalist_selfpreneur_typo_paragraph_fix_v8';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY = 'minimalist_selfpreneur_front_cover_tones_v9';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
-export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v5.png';
+export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v6.png';
 export const MINIMALIST_COVER_BACK_FILE = 'minimalist-cover-back-minimal-v5.png';
 export const MINIMALIST_COVER_FRONT_URL = `/api/uploads/${MINIMALIST_COVER_FRONT_FILE}`;
 export const MINIMALIST_COVER_BACK_URL = `/api/uploads/${MINIMALIST_COVER_BACK_FILE}`;
@@ -239,10 +240,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v8',
+            reason: 'already_applied_v9',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -471,6 +472,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V5_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -479,7 +481,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
