@@ -1999,7 +1999,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         {/* Running Footer Page 2 */}
                         <div className="book-page-footer mt-auto pt-2.5 border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 select-none">
                             <span>{copyrightSettings.publisher || 'Ebook Creator Studio'}</span>
-                            <span className="text-[11px] text-slate-400 font-medium">❖ {copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'Selfpreneur.club • aimar.cloud' : ''}</span>
+                            <span className="text-[11px] text-slate-400 font-medium">❖ {copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'onepersonceo.com' : ''}</span>
                             <span className="tabular-nums font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded border border-slate-200">
                                 หน้า 2
                             </span>
@@ -2073,7 +2073,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         {/* Running Footer TOC */}
                         <div className={`book-page-footer mt-auto ${pageSize === 'a5' ? 'pt-2 text-[10px]' : 'pt-3 text-xs'} border-t border-slate-200 flex justify-between items-center text-slate-400 select-none`}>
                             <span>สารบัญ (Table of Contents)</span>
-                            <span className="text-[10px] text-slate-400 font-medium">❖ {copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'Selfpreneur.club • aimar.cloud' : ''}</span>
+                            <span className="text-[10px] text-slate-400 font-medium">❖ {copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'onepersonceo.com' : ''}</span>
                             <span className={`tabular-nums font-bold text-slate-700 bg-slate-100 ${pageSize === 'a5' ? 'px-2.5 py-0.5 text-[10.5px]' : 'px-3 py-1'} rounded border border-slate-200`}>
                                 หน้า {tocSheet.pageNumber}
                             </span>
@@ -2263,7 +2263,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                     {page.fullHeader}
                                 </span>
                                 <span className="text-[10px] text-slate-400 font-medium shrink-0">
-                                    {copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'Selfpreneur.club • aimar.cloud' : '❖'}
+                                    {copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'onepersonceo.com' : '❖'}
                                 </span>
                                 <span className={`tabular-nums font-bold text-slate-700 bg-slate-100 ${pageSize === 'a5' ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-0.5 text-[11px]'} rounded border border-slate-200 shrink-0`}>
                                     หน้า {page.pageNumber}
@@ -2312,9 +2312,9 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         <div className={`text-center ${pageSize === 'a5' ? 'pt-5 mt-5' : 'pt-8 mt-8'} border-t border-slate-100 max-w-sm mx-auto`}>
                             <p className="text-sm font-semibold text-slate-800">{copyrightSettings.author || 'เสวิญ'}</p>
                             <p className="text-xs text-slate-500 mt-1">
-                                {(copyrightSettings.publisher || '').toLowerCase().includes('selfpreneur')
-                                    ? 'Selfpreneur.club • aimar.cloud'
-                                    : `${copyrightSettings.publisher || 'Saewin Publishing'} • Selfpreneur.club • aimar.cloud`}
+                                {(copyrightSettings.publisher || '').toLowerCase().includes('onepersonceo')
+                                    ? 'onepersonceo.com'
+                                    : `${copyrightSettings.publisher || 'Saewin Publishing'} • onepersonceo.com`}
                             </p>
                         </div>
                     </div>
@@ -2322,7 +2322,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                     {/* Running Footer for About the Author */}
                     <div className={`book-page-footer mt-auto ${pageSize === 'a5' ? 'pt-2 text-[10px]' : 'pt-3 text-xs'} border-t border-slate-200 flex justify-between items-center text-slate-500 select-none`}>
                         <span className="text-slate-600 font-medium">เกี่ยวกับผู้เขียน (About the Author)</span>
-                        <span className="text-[10px] text-slate-400 font-medium">{copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'Selfpreneur.club • aimar.cloud' : '❖'}</span>
+                        <span className="text-[10px] text-slate-400 font-medium">{copyrightSettings.publisher?.toLowerCase().includes('aimar') ? 'onepersonceo.com' : '❖'}</span>
                         <span className={`tabular-nums font-bold text-slate-700 bg-slate-100 ${pageSize === 'a5' ? 'px-2.5 py-0.5 text-[10.5px]' : 'px-3 py-1'} rounded border border-slate-200`}>
                             หน้า {aboutAuthorPageNumber}
                         </span>
@@ -3057,7 +3057,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                     className={`book-page-footer ${pageSize === 'a5' ? 'mt-2 pt-1.5 text-[10px]' : 'mt-4 pt-3 text-xs'} border-t border-slate-200 flex justify-between items-center shrink-0`}
                 >
                     <span>Header</span>
-                    <span>Selfpreneur.club • aimar.cloud</span>
+                    <span>onepersonceo.com</span>
                     <span className={`tabular-nums font-bold bg-slate-100 ${pageSize === 'a5' ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-0.5 text-[11px]'} rounded border border-slate-200`}>
                         หน้า 100
                     </span>

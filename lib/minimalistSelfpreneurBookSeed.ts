@@ -21,6 +21,7 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY = 'minimalist_selfpreneur_c
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY = 'minimalist_selfpreneur_cases_qr_v7';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY = 'minimalist_selfpreneur_typo_paragraph_fix_v8';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY = 'minimalist_selfpreneur_front_cover_tones_v9';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY = 'minimalist_selfpreneur_links_b1kit_sync_v10';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
 export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v6.png';
@@ -110,12 +111,12 @@ async function attachBook1Ctas(chapterId: string, content: string): Promise<stri
             const kitUrl = 'https://onepersonceo.com/go/b1-kit';
             const kitQr = await QRCode.toDataURL(kitUrl, { width: 220, margin: 1 });
             const kitBox = buildExecutiveCtaHtml({
-                eyebrow: 'SELFPRENEUR STARTER KIT · BOOK 01',
-                title: 'รับชุดเครื่องมือวางระบบธุรกิจคนเดียว (Selfpreneur Starter Kit) ฟรี',
+                eyebrow: 'BOOK 01 ACTION KIT · ONEPERSONCEO',
+                title: 'รับไฟล์ Action Kit + ตารางวิเคราะห์ RFM 12 กลุ่ม (เสริมเล่ม 1) ฟรี',
                 description:
-                    'รวมเทมเพลต Buyer Persona, ตารางคัดเกรดลูกค้า RFM, แม่แบบ SOP 1 หน้า และตารางแบ่งเงิน 4 กองสำหรับเจ้าของธุรกิจคนเดียว สแกน QR Code เพื่อดาวน์โหลดไปปรับใช้กับธุรกิจของคุณได้ทันที',
-                bonusLabel: 'สิทธิ์พิเศษสำหรับผู้อ่าน Minimalist Selfpreneur',
-                buttonLabel: 'เปิดรับชุดเครื่องมือฟรี →',
+                    'รับเทมเพลตจัดระเบียบสมองที่ 2 (P.A.R.A.) และสูตรวิเคราะห์ลูกค้า RFM 12 Segments พร้อมบทความต่อยอดจากเสวิญ สแกน QR Code เพื่อเปิดรับผ่าน Messenger หรืออีเมลได้ทันที',
+                bonusLabel: 'พิเศษสำหรับผู้อ่าน Minimalist Selfpreneur',
+                buttonLabel: 'เปิดรับ Action Kit ฟรี →',
                 url: kitUrl,
                 qrDataUrl: kitQr,
                 variant: 'dark',
@@ -240,10 +241,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v9',
+            reason: 'already_applied_v10',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -308,6 +309,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             seedChap.id === MINIMALIST_CH6_AI_LEVERAGE.id ||
             seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
         const isIntro = seedChap.id === 'ms-ch0-intro';
+        const isCh4 = seedChap.id === 'ms-ch4-digital-marketing';
         const isCh7 = seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
         const isConclusion = seedChap.id === 'ms-ch6-conclusion';
         const isCh5 = seedChap.id === 'ms-ch5-ai-power';
@@ -387,6 +389,34 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             } catch {
                 // skip safely
             }
+        } else if (isCh4) {
+            // Surgical update of outdated selfpreneur.club link & typo in Ch 4 without touching user edits
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                let patched = existing.content || '';
+                patched = patched
+                    .replace('รายละเอิียด', 'รายละเอียด')
+                    .replace(
+                        'สามารถติดตาม หนังสือที่เกี่ยวกับโฆษณาได้ที่',
+                        'สามารถติดตามหนังสือและบทความเกี่ยวกับการตลาดออนไลน์ได้ที่'
+                    )
+                    .replace(
+                        'www: <a href="https://selfpreneur.club/" target="_blank" rel="noopener noreferrer">https://selfpreneur.club/</a>',
+                        '<a href="https://onepersonceo.com/go/ebooks" target="_blank" rel="noopener noreferrer">https://onepersonceo.com/go/ebooks</a>'
+                    )
+                    .replace(/https:\/\/selfpreneur\.club\/?/gi, 'https://onepersonceo.com/go/ebooks');
+                if (patched !== (existing.content || '')) {
+                    const updated: Chapter = {
+                        ...existing,
+                        content: sanitizeBookContent(patched),
+                        updatedAt: now,
+                    };
+                    await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
+                    upgradedChapterCount++;
+                }
+            } catch {
+                // skip safely
+            }
         } else if (isCh7) {
             // Surgical append of /go/cases QR CTA box at the end of Ch 7 without touching user edits
             try {
@@ -426,10 +456,25 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 // skip safely
             }
         } else if (isConclusion) {
-            // Shift chapterNo from 6 -> 8 and ensure CTA boxes & AI casing without wiping user edits
+            // Shift chapterNo from 6 -> 8, sync b1-kit CTA copy to live page, and ensure AI casing without wiping user edits
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
-                const patchedText = (existing.content || '').replace('ส่วนของ Ai ', 'ส่วนของ AI ');
+                let patchedText = (existing.content || '').replace('ส่วนของ Ai ', 'ส่วนของ AI ');
+                patchedText = patchedText
+                    .replace('SELFPRENEUR STARTER KIT · BOOK 01', 'BOOK 01 ACTION KIT · ONEPERSONCEO')
+                    .replace(
+                        'รับชุดเครื่องมือวางระบบธุรกิจคนเดียว (Selfpreneur Starter Kit) ฟรี',
+                        'รับไฟล์ Action Kit + ตารางวิเคราะห์ RFM 12 กลุ่ม (เสริมเล่ม 1) ฟรี'
+                    )
+                    .replace(
+                        'รวมเทมเพลต Buyer Persona, ตารางคัดเกรดลูกค้า RFM, แม่แบบ SOP 1 หน้า และตารางแบ่งเงิน 4 กองสำหรับเจ้าของธุรกิจคนเดียว สแกน QR Code เพื่อดาวน์โหลดไปปรับใช้กับธุรกิจของคุณได้ทันที',
+                        'รับเทมเพลตจัดระเบียบสมองที่ 2 (P.A.R.A.) และสูตรวิเคราะห์ลูกค้า RFM 12 Segments พร้อมบทความต่อยอดจากเสวิญ สแกน QR Code เพื่อเปิดรับผ่าน Messenger หรืออีเมลได้ทันที'
+                    )
+                    .replace(
+                        'สิทธิ์พิเศษสำหรับผู้อ่าน Minimalist Selfpreneur',
+                        'พิเศษสำหรับผู้อ่าน Minimalist Selfpreneur'
+                    )
+                    .replace('เปิดรับชุดเครื่องมือฟรี →', 'เปิดรับ Action Kit ฟรี →');
                 const withCtas = await attachBook1Ctas(seedChap.id, patchedText);
                 const updated: Chapter = {
                     ...existing,
@@ -473,6 +518,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V7_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -481,7 +527,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
