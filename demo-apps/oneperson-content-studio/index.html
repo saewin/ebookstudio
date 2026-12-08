@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnePerson Content Studio — โปรแกรมผลิต Content แรกด้วย Vibe Coding</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge">1P</div>
+        <div>
+          <div class="brand-title">OnePerson Content Studio</div>
+          <div class="brand-subtitle">โปรแกรมแรกสำหรับเจ้าของธุรกิจคนเดียว · สร้างด้วย Antigravity + Vibe Coding</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="modePill" class="mode-pill mode-offline">โหมดทดลองฟรีบนเครื่อง</span>
+        <button id="openApiModalBtn" type="button" class="btn-outline">
+          ตั้งค่า API Key
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Input Controls -->
+      <section class="panel panel-input" id="inputPanel">
+        <div class="panel-header">
+          <div>
+            <span class="step-tag">ฝั่งซ้าย · ห้องสั่งงาน</span>
+            <h2>ป้อนโจทย์ Content วันนี้</h2>
+          </div>
+          <button id="fillSampleBtn" type="button" class="btn-ghost">
+            ลองใส่ตัวอย่างอัตโนมัติ
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="topicInput">หัวข้อ หรือสินค้า/บริการที่อยากเล่าวันนี้</label>
+          <textarea
+            id="topicInput"
+            rows="4"
+            placeholder="เช่น วิธีใช้ AI ช่วยเจ้าของธุรกิจคนเดียวผลิตคอนเทนต์วันละโพสต์โดยไม่ต้องจ้างทีม หรือ วิธีเลือกคอร์สเริ่มต้นสร้างรายได้ออนไลน์"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="audienceInput">กลุ่มเป้าหมายที่กำลังอ่านโพสต์นี้</label>
+          <input
+            id="audienceInput"
+            type="text"
+            placeholder="เช่น เจ้าของธุรกิจออนไลน์ที่ทำทุกอย่างคนเดียว และกำลังเหนื่อยเรื่องคิดคอนเทนต์"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>เลือกโทนเสียงของแบรนด์</label>
+          <div class="tone-grid" id="toneGrid">
+            <button type="button" class="tone-btn active" data-tone="saewin">
+              <span class="tone-name">ตรงไปตรงมาสไตล์เสวิญ</span>
+              <span class="tone-desc">คม ชัด จับต้องได้ ไม่เวิ่นเว้อ</span>
+            </button>
+            <button type="button" class="tone-btn" data-tone="warm">
+              <span class="tone-name">อบอุ่นเป็นกันเอง</span>
+              <span class="tone-desc">เล่าเหมือนเพื่อนสนิทแนะนำกัน</span>
+            </button>
+            <button type="button" class="tone-btn" data-tone="engaging">
+              <span class="tone-name">ชวนคุยกระตุ้นคอมเมนต์</span>
+              <span class="tone-desc">เปิดประเด็นให้คนอยากแสดงความเห็น</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="generateBtn" type="button" class="btn-primary">
+          สร้างชุด Content ทั้งหมด (1 คลิก)
+        </button>
+
+        <div class="tip-box">
+          <strong>หลักคิดหน้างาน:</strong> จากเดิมที่ต้องนั่งคิดหัวข้อ เขียนแคปชัน และเปิดแอปแต่งรูปทีละชิ้นรวม 90 นาที โปรแกรมนี้ย่นเหลือไม่ถึง 3 นาที — ใช้งานได้ทันทีโดยไม่ต้องสมัครระบบแพง
+        </div>
+      </section>
+
+      <!-- Right Column: Output Workspace -->
+      <section class="panel panel-output" id="outputPanel">
+        <div class="output-top-row">
+          <!-- Card 1 & 2 Stack -->
+          <div class="text-outputs">
+            <!-- Hooks Card -->
+            <div class="output-card" id="hooksCard">
+              <div class="card-header">
+                <div>
+                  <span class="step-tag">ผลลัพธ์ 1</span>
+                  <h3>3 พาดหัวหยุดนิ้ว (Hooks)</h3>
+                </div>
+                <span class="hint-text">คลิกเพื่อสลับพาดหัวบนแคปชัน</span>
+              </div>
+              <div id="hooksList" class="hooks-list">
+                <div class="empty-placeholder">กรอกหัวข้อทางซ้ายแล้วกดปุ่ม “สร้างชุด Content ทั้งหมด” เพื่อดูพาดหัว 3 มุม</div>
+              </div>
+            </div>
+
+            <!-- Caption Card -->
+            <div class="output-card" id="captionCard">
+              <div class="card-header">
+                <div>
+                  <span class="step-tag">ผลลัพธ์ 2</span>
+                  <h3>แคปชัน Facebook พร้อมโพสต์</h3>
+                </div>
+                <button id="copyCaptionBtn" type="button" class="btn-secondary">
+                  คัดลอกแคปชัน
+                </button>
+              </div>
+              <textarea
+                id="captionOutput"
+                rows="10"
+                placeholder="แคปชันโครงสร้าง Hook → Story → CTA จะปรากฏที่นี่พร้อมก๊อปปี้ไปโพสต์..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Card 3: 4:5 Quote Card Preview -->
+          <div class="output-card canvas-card" id="canvasCard">
+            <div class="card-header">
+              <div>
+                <span class="step-tag">ผลลัพธ์ 3</span>
+                <h3>พรีวิวภาพคำคม 4:5</h3>
+              </div>
+              <button id="downloadCardBtn" type="button" class="btn-gold-sm">
+                ดาวน์โหลดภาพ 4:5 (PNG)
+              </button>
+            </div>
+
+            <div class="quote-edit-row">
+              <label for="quoteTextInput">ปรับแก้คำคมบนภาพได้ทันที</label>
+              <input
+                id="quoteTextInput"
+                type="text"
+                placeholder="ข้อความคำคมบนภาพ 4:5"
+              />
+            </div>
+
+            <div class="canvas-wrapper">
+              <canvas id="quoteCanvas" width="800" height="1000"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastText">คัดลอกแคปชันเรียบร้อย!</span>
+  </div>
+
+  <!-- API Key Settings Modal -->
+  <div id="apiModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="step-tag">ต่อยอดระบบ AI จริง</span>
+          <h3 id="apiModalTitle">ตั้งค่า Gemini API Key (ทางเลือกเสริม)</h3>
+        </div>
+        <button id="closeApiModalBtn" type="button" class="btn-close" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-intro">
+          โปรแกรมนี้ทำงานได้ทันทีด้วยโหมดทดลองฟรีบนเครื่อง แต่หากต้องการให้ AI คิดคำคมและแคปชันสดใหม่ตามสินค้าของคุณทุกครั้ง สามารถใส่ Gemini API Key ได้ที่นี่
+        </p>
+
+        <div class="form-group">
+          <label for="apiKeyInput">Gemini API Key ของคุณ</label>
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="AIzaSy..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="security-alert">
+          <div class="security-title">กฎเหล็กความปลอดภัย (.env Guardrail)</div>
+          <p>
+            ในการฝึกบนเครื่องส่วนตัวนี้ ระบบจะเก็บ Key ไว้เฉพาะในเบราว์เซอร์ (Local Storage) ของคุณเท่านั้น
+            เมื่อนำโปรแกรมขึ้นใช้งานจริงหรือส่งให้ลูกค้า <strong>ห้ามเขียน API Key ฝังไว้ในโค้ดและห้ามอัปโหลดขึ้น Git เด็ดขาด</strong> ให้ย้ายไปเก็บในไฟล์ <code>.env</code> บนเซิร์ฟเวอร์เสมอ
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="clearApiKeyBtn" type="button" class="btn-ghost">ล้าง Key กลับไปใช้โหมดฟรี</button>
+        <button id="saveApiKeyBtn" type="button" class="btn-primary-sm">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -56,6 +56,10 @@ import {
     OPENSOFT_MANUAL_MIGRATION_V3_KEY,
     runOpensoftManualBookSeedMigration,
 } from './opensoftManualBookSeed';
+import {
+    VIBE_CODING_CONTENT_MIGRATION_V2_KEY,
+    runVibeCodingContentBookSeedMigration,
+} from './vibeCodingContentBookSeed';
 
 export interface Project {
     id: string;
@@ -139,6 +143,8 @@ let brainStudioParaMigrationPromise: Promise<void> | null = null;
 let brainStudioParaDoneInMemory = false;
 let opensoftManualMigrationPromise: Promise<void> | null = null;
 let opensoftManualDoneInMemory = false;
+let vibeCodingContentMigrationPromise: Promise<void> | null = null;
+let vibeCodingContentDoneInMemory = false;
 
 async function ensureDirs(): Promise<void> {
     if (!existsSync(DB_DIR)) {
@@ -195,6 +201,9 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!opensoftManualDoneInMemory) {
         await ensureOpensoftManualBookSeed();
+    }
+    if (!vibeCodingContentDoneInMemory) {
+        await ensureVibeCodingContentBookSeed();
     }
     try {
         if (!existsSync(PROJECTS_FILE)) return [];
@@ -865,6 +874,29 @@ async function ensureOpensoftManualBookSeed(): Promise<void> {
     await opensoftManualMigrationPromise;
 }
 
+async function ensureVibeCodingContentBookSeed(): Promise<void> {
+    if (vibeCodingContentDoneInMemory) return;
+    if (!vibeCodingContentMigrationPromise) {
+        vibeCodingContentMigrationPromise = (async () => {
+            try {
+                await runVibeCodingContentBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[VIBE_CODING_CONTENT_MIGRATION_V2_KEY]) {
+                        vibeCodingContentDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[Vibe Coding Content Book Seed Migration] Error:', err);
+            } finally {
+                vibeCodingContentMigrationPromise = null;
+            }
+        })();
+    }
+    await vibeCodingContentMigrationPromise;
+}
+
 export async function getChapters(projectId?: string): Promise<Chapter[]> {
     await ensureDirs();
     if (!ceoOs2026MigrationDoneInMemory) {
@@ -902,6 +934,9 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!opensoftManualDoneInMemory) {
         await ensureOpensoftManualBookSeed();
+    }
+    if (!vibeCodingContentDoneInMemory) {
+        await ensureVibeCodingContentBookSeed();
     }
     const index = await getChaptersIndex();
     const filteredIndex = projectId ? index.filter(i => i.projectId === projectId) : index;
@@ -953,6 +988,9 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!opensoftManualDoneInMemory) {
         await ensureOpensoftManualBookSeed();
+    }
+    if (!vibeCodingContentDoneInMemory) {
+        await ensureVibeCodingContentBookSeed();
     }
     const filePath = path.join(CHAPTERS_DIR, `${chapterId}.json`);
     try {
