@@ -11,7 +11,8 @@ import { OPENSOFT_MANUAL_CH2 } from './books/opensoftManual/ch2';
 export const OPENSOFT_MANUAL_BOOK_ID = '2026os01-1800-4000-9000-000000000001';
 export const OPENSOFT_MANUAL_MIGRATION_V1_KEY = 'opensoft_manual_book_seed_v1';
 export const OPENSOFT_MANUAL_MIGRATION_V2_KEY = 'opensoft_manual_book_seed_v2_blurred_screenshots';
-export const OPENSOFT_MANUAL_COVER_URL = '/api/uploads/opensoft-manual-cover.png';
+export const OPENSOFT_MANUAL_MIGRATION_V3_KEY = 'opensoft_manual_book_seed_v3_cache_bust';
+export const OPENSOFT_MANUAL_COVER_URL = '/api/uploads/opensoft-manual-cover.png?v=2';
 
 export const OPENSOFT_MANUAL_ASSET_FILENAMES = [
     'opensoft-manual-cover.png',
@@ -136,10 +137,10 @@ export async function runOpensoftManualBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[OPENSOFT_MANUAL_MIGRATION_V2_KEY]) {
+    if (migrationState[OPENSOFT_MANUAL_MIGRATION_V3_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v2',
+            reason: 'already_applied_v3',
             projectId: OPENSOFT_MANUAL_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -195,6 +196,26 @@ export async function runOpensoftManualBookSeedMigration(
 
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
+        } else {
+            // Bust browser 1-year immutable cache on /api/uploads/opensoft-manual-*.png without overwriting user prose
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                if (existing.content) {
+                    const busted = existing.content.replace(
+                        /(\/api\/uploads\/opensoft-manual-[a-z0-9-]+\.png)(?!\?v=2)/g,
+                        '$1?v=2'
+                    );
+                    if (busted !== existing.content) {
+                        await writeFile(
+                            chapterFilePath,
+                            JSON.stringify({ ...existing, content: busted, updatedAt: now }, null, 2),
+                            'utf-8'
+                        );
+                    }
+                }
+            } catch {
+                // Keep existing chapter untouched if unreadable
+            }
         }
 
         const existingIdx = index.findIndex((item) => item.id === seedChap.id);
@@ -217,7 +238,11 @@ export async function runOpensoftManualBookSeedMigration(
         appliedAt: now,
         projectId: OPENSOFT_MANUAL_BOOK_ID,
     };
-    migrationState[OPENSOFT_MANUAL_MIGRATION_V2_KEY] = {
+    migrationState[OPENSOFT_MANUAL_MIGRATION_V2_KEY] = migrationState[OPENSOFT_MANUAL_MIGRATION_V2_KEY] || {
+        appliedAt: now,
+        projectId: OPENSOFT_MANUAL_BOOK_ID,
+    };
+    migrationState[OPENSOFT_MANUAL_MIGRATION_V3_KEY] = {
         appliedAt: now,
         projectId: OPENSOFT_MANUAL_BOOK_ID,
         createdChapterCount,

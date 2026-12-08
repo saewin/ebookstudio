@@ -26,7 +26,7 @@ export const OPENSOFT_MANUAL_CH0: SeedBookChapterData = {
 เมื่อเปิดเว็บไซต์ **https://opensoft.aimar.cloud** ระบบจะนำเข้าสู่หน้า **แดชบอร์ดภาพรวม (Dashboard)** ซึ่งแสดงแถบเมนู 18 ระบบหลักทางด้านซ้ายมือ แยกหมวดหมู่อย่างชัดเจนพร้อมช่องค้นหาเมนูที่พิมพ์ชื่อภาษาไทยเพื่อกระโดดไปยังหน้าจอที่ต้องการได้ทันที
 
 <figure>
-<img src="/api/uploads/opensoft-manual-dashboard.png" alt="หน้าจอแดชบอร์ดหลักของระบบ OpSoft" />
+<img src="/api/uploads/opensoft-manual-dashboard.png?v=2" alt="หน้าจอแดชบอร์ดหลักของระบบ OpSoft" />
 <figcaption>หน้าจอหลัก (Dashboard) ของระบบ OpSoft แสดงแถบเมนูทั้ง 18 ระบบทางด้านซ้ายและภาพรวมสถานะงานประจำวัน</figcaption>
 </figure>
 
@@ -35,7 +35,7 @@ export const OPENSOFT_MANUAL_CH0: SeedBookChapterData = {
 เพื่อให้เห็นภาพใหญ่ก่อนลงลึกทีละหน้าจอ ระบบทั้ง 18 ระบบถูกแบ่งการทำงานออกเป็น 4 กลุ่มหลักที่ส่งต่อข้อมูลกันเป็นทอดๆ ตั้งแต่ต้นน้ำจนถึงงบการเงิน
 
 <figure>
-<img src="/api/uploads/opensoft-manual-overview-flow.png" alt="แผนภาพความเชื่อมโยงระบบ OpSoft ครบ 18 ระบบ" />
+<img src="/api/uploads/opensoft-manual-overview-flow.png?v=2" alt="แผนภาพความเชื่อมโยงระบบ OpSoft ครบ 18 ระบบ" />
 <figcaption>แผนภาพความเชื่อมโยงทั้ง 4 กลุ่มระบบของ OpSoft ตั้งแต่การตั้งค่าระบบ (ระบบ 1, 18) ไปจนถึงบัญชี การเงิน ทรัพย์สิน และภาษี (ระบบ 14–17)</figcaption>
 </figure>
 
