@@ -10,6 +10,7 @@ import { OPENSOFT_MANUAL_CH2 } from './books/opensoftManual/ch2';
 
 export const OPENSOFT_MANUAL_BOOK_ID = '2026os01-1800-4000-9000-000000000001';
 export const OPENSOFT_MANUAL_MIGRATION_V1_KEY = 'opensoft_manual_book_seed_v1';
+export const OPENSOFT_MANUAL_MIGRATION_V2_KEY = 'opensoft_manual_book_seed_v2_blurred_screenshots';
 export const OPENSOFT_MANUAL_COVER_URL = '/api/uploads/opensoft-manual-cover.png';
 
 export const OPENSOFT_MANUAL_ASSET_FILENAMES = [
@@ -64,7 +65,10 @@ export const OPENSOFT_MANUAL_CHAPTERS: SeedBookChapterData[] = [
     OPENSOFT_MANUAL_CH2,
 ];
 
-export async function syncOpensoftManualImagesToUploads(dbDir: string): Promise<number> {
+export async function syncOpensoftManualImagesToUploads(
+    dbDir: string,
+    overwrite = false
+): Promise<number> {
     const uploadsDir = path.dirname(dbDir);
     const sourceDir = path.resolve(dbDir, '..', '..', 'images', 'opensoft-manual');
     if (!existsSync(sourceDir)) return 0;
@@ -77,7 +81,7 @@ export async function syncOpensoftManualImagesToUploads(dbDir: string): Promise<
     for (const filename of OPENSOFT_MANUAL_ASSET_FILENAMES) {
         const src = path.join(sourceDir, filename);
         const dest = path.join(uploadsDir, filename);
-        if (existsSync(src) && !existsSync(dest)) {
+        if (existsSync(src) && (overwrite || !existsSync(dest))) {
             await copyFile(src, dest);
             copied++;
         }
@@ -132,17 +136,17 @@ export async function runOpensoftManualBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[OPENSOFT_MANUAL_MIGRATION_V1_KEY]) {
+    if (migrationState[OPENSOFT_MANUAL_MIGRATION_V2_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v1',
+            reason: 'already_applied_v2',
             projectId: OPENSOFT_MANUAL_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
         };
     }
 
-    const copiedAssetsCount = await syncOpensoftManualImagesToUploads(dbDir);
+    const copiedAssetsCount = await syncOpensoftManualImagesToUploads(dbDir, true);
 
     const now = new Date().toISOString();
     const projects = await readJsonArraySafe<Project>(projectsFile);
@@ -209,7 +213,11 @@ export async function runOpensoftManualBookSeedMigration(
 
     await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
 
-    migrationState[OPENSOFT_MANUAL_MIGRATION_V1_KEY] = {
+    migrationState[OPENSOFT_MANUAL_MIGRATION_V1_KEY] = migrationState[OPENSOFT_MANUAL_MIGRATION_V1_KEY] || {
+        appliedAt: now,
+        projectId: OPENSOFT_MANUAL_BOOK_ID,
+    };
+    migrationState[OPENSOFT_MANUAL_MIGRATION_V2_KEY] = {
         appliedAt: now,
         projectId: OPENSOFT_MANUAL_BOOK_ID,
         createdChapterCount,
