@@ -52,6 +52,10 @@ import {
     BRAIN_STUDIO_PARA_MIGRATION_V1_KEY,
     runBrainStudioParaBookSeedMigration,
 } from './brainStudioParaBookSeed';
+import {
+    OPENSOFT_MANUAL_MIGRATION_V1_KEY,
+    runOpensoftManualBookSeedMigration,
+} from './opensoftManualBookSeed';
 
 export interface Project {
     id: string;
@@ -133,6 +137,8 @@ let antigravitySalesOsMigrationPromise: Promise<void> | null = null;
 let antigravitySalesOsDoneInMemory = false;
 let brainStudioParaMigrationPromise: Promise<void> | null = null;
 let brainStudioParaDoneInMemory = false;
+let opensoftManualMigrationPromise: Promise<void> | null = null;
+let opensoftManualDoneInMemory = false;
 
 async function ensureDirs(): Promise<void> {
     if (!existsSync(DB_DIR)) {
@@ -186,6 +192,9 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!brainStudioParaDoneInMemory) {
         await ensureBrainStudioParaBookSeed();
+    }
+    if (!opensoftManualDoneInMemory) {
+        await ensureOpensoftManualBookSeed();
     }
     try {
         if (!existsSync(PROJECTS_FILE)) return [];
@@ -833,6 +842,29 @@ async function ensureBrainStudioParaBookSeed(): Promise<void> {
     await brainStudioParaMigrationPromise;
 }
 
+async function ensureOpensoftManualBookSeed(): Promise<void> {
+    if (opensoftManualDoneInMemory) return;
+    if (!opensoftManualMigrationPromise) {
+        opensoftManualMigrationPromise = (async () => {
+            try {
+                await runOpensoftManualBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[OPENSOFT_MANUAL_MIGRATION_V1_KEY]) {
+                        opensoftManualDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[OpSoft Manual Book Seed Migration] Error:', err);
+            } finally {
+                opensoftManualMigrationPromise = null;
+            }
+        })();
+    }
+    await opensoftManualMigrationPromise;
+}
+
 export async function getChapters(projectId?: string): Promise<Chapter[]> {
     await ensureDirs();
     if (!ceoOs2026MigrationDoneInMemory) {
@@ -867,6 +899,9 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!brainStudioParaDoneInMemory) {
         await ensureBrainStudioParaBookSeed();
+    }
+    if (!opensoftManualDoneInMemory) {
+        await ensureOpensoftManualBookSeed();
     }
     const index = await getChaptersIndex();
     const filteredIndex = projectId ? index.filter(i => i.projectId === projectId) : index;
@@ -915,6 +950,9 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!brainStudioParaDoneInMemory) {
         await ensureBrainStudioParaBookSeed();
+    }
+    if (!opensoftManualDoneInMemory) {
+        await ensureOpensoftManualBookSeed();
     }
     const filePath = path.join(CHAPTERS_DIR, `${chapterId}.json`);
     try {
