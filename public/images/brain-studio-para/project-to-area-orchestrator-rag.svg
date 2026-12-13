@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1200" height="680" fill="#f8fafc" />
+
+  <!-- Header -->
+  <text x="600" y="40" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#0f172a">
+    กติกาเลื่อนขั้น Project → Area และวงจร Area Orchestrator + คลังความจำ RAG
+  </text>
+  <text x="600" y="65" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="500" fill="#475569">
+    เปลี่ยนโปรเจกต์ที่พิสูจน์แล้วในสมองที่ 2 ให้เป็นเครื่องจักรสมองที่ 3 ที่ค้นความจำจริงก่อนคิด และส่งกลับมาให้คนอนุมัติ 20% สุดท้าย
+  </text>
+
+  <!-- TOP ZONE: Project -> 4-Point Graduation Gate -->
+  <!-- Proven Project Box -->
+  <rect x="40" y="102" width="224" height="148" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <path d="M 40 116 Q 40 102 54 102 L 250 102 Q 264 102 264 116 L 264 142 L 40 142 Z" fill="#d97706" />
+  <text x="152" y="128" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="700" fill="#ffffff">
+    Proven Project
+  </text>
+  <text x="152" y="166" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#92400e">
+    งานใน 01-Projects (สมอง 2)
+  </text>
+  <text x="152" y="190" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    รันผ่าน Specialist Agents
+  </text>
+  <text x="152" y="210" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    มีเส้นตายและผลงานขายจริง
+  </text>
+  <text x="152" y="232" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#b45309">
+    (อีบุ๊ก · คอร์ส · แคมเปญ · คอนเทนต์)
+  </text>
+
+  <!-- Arrow Project -> Gate -->
+  <line x1="264" y1="176" x2="306" y2="176" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)" />
+
+  <!-- 4-Point Graduation Gate Box -->
+  <rect x="308" y="88" width="544" height="174" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <path d="M 308 102 Q 308 88 322 88 L 838 88 Q 852 88 852 102 L 852 128 L 308 128 Z" fill="#0f172a" />
+  <text x="580" y="114" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">
+    ด่านตรวจเลื่อนขั้น 4 ข้อ (4-Point Graduation Gate)
+  </text>
+
+  <rect x="324" y="140" width="248" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="338" y="161" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">ทำซ้ำได้ 3x (Repeatability)</text>
+  <text x="338" y="180" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#475569">ทำจบกระบวนการแล้วอย่างน้อย 3 รอบ</text>
+
+  <rect x="588" y="140" width="248" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="602" y="161" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">ROI จริง (Proven ROI)</text>
+  <text x="602" y="180" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#475569">ทำเงิน ลดต้นทุน หรือคืนเวลาวัดผลได้</text>
+
+  <rect x="324" y="200" width="248" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="338" y="221" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">SOP &amp; Gate ชัด (Codifiable)</text>
+  <text x="338" y="240" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#475569">เขียนลง AGENTS.md &amp; SKILL.md ครบ</text>
+
+  <rect x="588" y="200" width="248" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="602" y="221" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="#0f172a">คุมเสี่ยง &amp; HITL (Bounded Risk)</text>
+  <text x="602" y="240" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#475569">ล็อกเพดานงบและจุดรออนุมัติชัดเจน</text>
+
+  <!-- Pass / Fail Branches -->
+  <line x1="852" y1="142" x2="904" y2="128" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)" />
+  <line x1="852" y1="212" x2="904" y2="224" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-slate)" />
+
+  <rect x="906" y="88" width="254" height="80" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="1033" y="114" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#065f46">ผ่านครบ 4 ข้อ → เลื่อนขั้น</text>
+  <text x="1033" y="136" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#047857">เปิดเครื่องจักรใน 02-Areas</text>
+  <text x="1033" y="155" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">เดินเครื่องอัตโนมัติระยะยาว</text>
+
+  <rect x="906" y="182" width="254" height="80" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+  <text x="1033" y="208" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#334155">ยังไม่ผ่าน / ทำครั้งเดียวจบ</text>
+  <text x="1033" y="229" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#475569">คงไว้ใน 01-Projects หรือ</text>
+  <text x="1033" y="247" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#475569">ปิดเก็บเป็นบทเรียนใน 04-Archives</text>
+
+  <!-- Clean Gutter Route from Pass Card (x=1033,y=168) -> Gutter (y=276) -> Trigger (x=157,y=350) -->
+  <path d="M 1033 168 L 1033 176 L 880 176 L 880 276 L 157 276 L 157 350" fill="none" stroke="#059669" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-emerald)" />
+  <rect x="488" y="264" width="224" height="22" rx="6" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1" />
+  <text x="600" y="279" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">
+    เข้าสู่วงจร 02-Areas Orchestrator
+  </text>
+
+  <!-- BOTTOM ZONE: 02-Areas Orchestrator Loop -->
+  <rect x="40" y="294" width="1120" height="366" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <path d="M 40 308 Q 40 294 54 294 L 1146 294 Q 1160 294 1160 308 L 1160 334 L 40 334 Z" fill="#059669" />
+  <text x="600" y="320" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    วงจรสมองที่ 3: Area Orchestrator Loop + คลังความจำ RAG (Retrieval-Before-Reasoning)
+  </text>
+
+  <!-- Top Row inside Orchestrator: 5 Stages -->
+  <!-- Stage 1: Trigger / Cron -->
+  <rect x="64" y="352" width="186" height="108" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5" />
+  <text x="157" y="376" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Trigger / Cron</text>
+  <text x="157" y="399" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">ปลุกงานตามเวลา (07:00 น.)</text>
+  <text x="157" y="418" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">Event และ hooks.json</text>
+  <text x="157" y="440" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#047857">จุดเริ่มต้นรอบการทำงาน</text>
+
+  <line x1="250" y1="406" x2="278" y2="406" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)" />
+
+  <!-- Stage 2: Query RAG -->
+  <rect x="280" y="352" width="196" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="378" y="376" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Query RAG Memory</text>
+  <text x="378" y="399" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">กรอง Metadata 4 ช่อง</text>
+  <text x="378" y="418" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">หยิบ SOP + Brand Bible +</text>
+  <text x="378" y="440" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#1d4ed8">ตัวเลข 7 วันล่าสุดก่อนคิด</text>
+
+  <line x1="476" y1="406" x2="504" y2="406" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)" />
+
+  <!-- Stage 3: Router -->
+  <rect x="506" y="352" width="186" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+  <text x="599" y="376" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#065f46">Router &amp; Contract</text>
+  <text x="599" y="399" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">จ่ายงานถูกแผนกตามโจทย์</text>
+  <text x="599" y="418" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">ส่ง Shared JSON Contract</text>
+  <text x="599" y="440" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#047857">ผ่านปลั๊ก mcp_config.json</text>
+
+  <line x1="692" y1="406" x2="720" y2="406" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)" />
+
+  <!-- Stage 4: Specialist Agents -->
+  <rect x="722" y="352" width="196" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" />
+  <text x="820" y="376" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#92400e">Specialist Agents</text>
+  <text x="820" y="399" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">• Ebook &amp; Course Agents</text>
+  <text x="820" y="418" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">• Content SEO/AEO Agents</text>
+  <text x="820" y="440" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">• Ads Watchdog &amp; CRM</text>
+
+  <line x1="918" y1="406" x2="946" y2="406" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)" />
+
+  <!-- Stage 5: Evaluator Gate -->
+  <rect x="948" y="352" width="188" height="108" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+  <text x="1042" y="376" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#991b1b">Evaluator Gate</text>
+  <text x="1042" y="399" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">ตรวจเทียบ Brand Bible</text>
+  <text x="1042" y="418" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">Guardrails &amp; ตัวเลขกำไร</text>
+  <text x="1042" y="440" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#b91c1c">หลุดกฎ → ตีกลับแก้ทันที</text>
+
+  <!-- Evaluator Auto-Revise Loopback to Router -->
+  <path d="M 1015 460 L 1015 488 L 599 488 L 599 462" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-slate)" />
+  <rect x="706" y="476" width="212" height="22" rx="6" fill="#fee2e2" />
+  <text x="812" y="491" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#991b1b">
+    ไม่ผ่านเกณฑ์ → ตีกลับให้แก้ไขอัตโนมัติ
+  </text>
+
+  <!-- Pass Evaluator Down to HITL 20% -->
+  <line x1="1068" y1="460" x2="1068" y2="516" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)" />
+  <text x="1080" y="492" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#047857">ผ่านเกณฑ์</text>
+
+  <!-- Bottom Row inside Orchestrator: 3 Stages (Right to Left flow) -->
+  <!-- Stage 6: HITL 20% Approval -->
+  <rect x="772" y="518" width="364" height="120" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="954" y="544" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#92400e">
+    HITL 20% Approval (Reverse Bridge)
+  </text>
+  <text x="954" y="568" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    งานสำคัญค้างสถานะ pending_approval ส่งกลับมาหน้า CeoBrain
+  </text>
+  <text x="954" y="590" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    เจ้าของใช้เวลาอ่าน Brief 10 วินาที แล้วกดอนุมัติ 1 คลิก
+  </text>
+  <text x="954" y="618" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">
+    (เพดานงบแอด · โพสต์สาธารณะ · ข้อความหาลูกค้า)
+  </text>
+
+  <line x1="772" y1="578" x2="730" y2="578" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)" />
+
+  <!-- Stage 7: Live Execution & Revenue -->
+  <rect x="414" y="518" width="314" height="120" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="571" y="544" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#065f46">
+    Live Execution &amp; Revenue
+  </text>
+  <text x="571" y="568" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    เผยแพร่บทความ/คลิป · ปรับงบแอดจริง
+  </text>
+  <text x="571" y="590" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    ดูแลลูกค้าเก่าซื้อซ้ำตามรอบ eRFM
+  </text>
+  <text x="571" y="618" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#047857">
+    สร้างยอดขายและกำไรสุทธิจริงต่อวัน
+  </text>
+
+  <line x1="414" y1="578" x2="372" y2="578" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)" />
+
+  <!-- Stage 8: Index Back into RAG -->
+  <rect x="64" y="518" width="306" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="217" y="544" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">
+    Index Back into RAG Memory
+  </text>
+  <text x="217" y="568" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    บันทึกตัวเลขขายจริงรายวัน + Post-Mortem
+  </text>
+  <text x="217" y="590" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#334155">
+    หั่น Chunk ติดป้าย 4 Metadata ชัดเจน
+  </text>
+  <text x="217" y="618" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">
+    (para_bucket · brand · doc_type · date_status)
+  </text>
+
+  <!-- Feedback Loop Arrow from Stage 8 up to Stage 2 Query RAG -->
+  <path d="M 320 518 L 320 462" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)" />
+  <rect x="256" y="476" width="128" height="22" rx="6" fill="#dbeafe" />
+  <text x="320" y="491" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#1e40af">ป้อนกลับคลัง RAG</text>
+</svg>

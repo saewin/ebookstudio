@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnePersonCEO Mini Profit &amp; Idea Desk — สมอง CEO + P.A.R.A. ภาษาไทย</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">1P</div>
+        <div>
+          <h1 class="brand-title">OnePersonCEO Mini Profit &amp; Idea Desk</h1>
+          <p class="brand-subtitle">
+            โต๊ะทำงานสมอง CEO (Zero-Dependency) · แบรนด์ <strong>เสวิญ (Saewin · OnePersonCEO)</strong> · เวิร์กช็อป <strong>อาจารย์โอ๋</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill">รันบนเครื่อง 100% · ไม่ต้องลง Node.js</span>
+        <button id="openGuideBtn" type="button" class="btn-outline">
+          คู่มือสูตร Unit-First
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: P.A.R.A. Quick Idea Pad -->
+      <section class="panel panel-para" aria-labelledby="paraHeading">
+        <div class="panel-header">
+          <div>
+            <span class="step-tag">ฝั่งซ้าย · สมองที่ 2 (localStorage)</span>
+            <h2 id="paraHeading">P.A.R.A. Quick Idea Pad</h2>
+          </div>
+          <div class="panel-header-actions">
+            <span id="ideaCountBadge" class="count-badge">0 รายการ</span>
+            <button id="seedIdeasBtn" type="button" class="btn-ghost-sm">ใส่ตัวอย่าง</button>
+            <button id="requestClearIdeasBtn" type="button" class="btn-ghost-danger-sm">ล้างทั้งหมด</button>
+          </div>
+        </div>
+
+        <form id="ideaForm" class="idea-form" novalidate>
+          <div class="form-group">
+            <span class="field-label">เลือกกล่อง P.A.R.A.</span>
+            <div class="para-selector" role="group" aria-label="เลือกหมวด P.A.R.A.">
+              <button type="button" class="para-cat-btn active" data-category="Projects" aria-pressed="true">
+                <span class="cat-title">Projects</span>
+                <span class="cat-sub">งานมีกำหนดเสร็จ</span>
+              </button>
+              <button type="button" class="para-cat-btn" data-category="Areas" aria-pressed="false">
+                <span class="cat-title">Areas</span>
+                <span class="cat-sub">งานดูแลต่อเนื่อง</span>
+              </button>
+              <button type="button" class="para-cat-btn" data-category="Resources" aria-pressed="false">
+                <span class="cat-title">Resources</span>
+                <span class="cat-sub">คลังความรู้/สูตร</span>
+              </button>
+              <button type="button" class="para-cat-btn" data-category="Archives" aria-pressed="false">
+                <span class="cat-title">Archives</span>
+                <span class="cat-sub">พักไว้/ปิดจ๊อบ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ideaTextInput" class="field-label">จดไอเดียหรืองานด่วนของ CEO</label>
+            <textarea
+              id="ideaTextInput"
+              rows="3"
+              placeholder="เช่น ทดสอบคลิป Hook ใหม่ลด CPA จาก 160 เหลือ 120 บ. หรือ ทำโปรลูกค้าเก่าซื้อซ้ำผ่าน LINE OA เพื่อลดการพึ่งพาแพลตฟอร์มตลาดกลาง (Marketplace)"
+            ></textarea>
+            <p id="ideaErrorMsg" class="field-error hidden" role="alert"></p>
+          </div>
+
+          <div class="idea-submit-row">
+            <span class="shortcut-hint">กด ⌘/Ctrl + Enter เพื่อบันทึกทันที</span>
+            <button id="addIdeaBtn" type="submit" class="btn-primary-sm">
+              + บันทึกเข้า P.A.R.A.
+            </button>
+          </div>
+        </form>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="กรองรายการ P.A.R.A.">
+          <button type="button" class="filter-btn active" data-filter="ALL" aria-selected="true">ทั้งหมด (<span data-count="ALL">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="Projects" aria-selected="false">Projects (<span data-count="Projects">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="Areas" aria-selected="false">Areas (<span data-count="Areas">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="Resources" aria-selected="false">Resources (<span data-count="Resources">0</span>)</button>
+          <button type="button" class="filter-btn" data-filter="Archives" aria-selected="false">Archives (<span data-count="Archives">0</span>)</button>
+        </div>
+
+        <!-- Idea List -->
+        <div id="ideaList" class="idea-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Right Column: Unit-First Profit & Daily Ops Calculator -->
+      <section class="panel panel-profit" aria-labelledby="profitHeading">
+        <div class="panel-header">
+          <div>
+            <span class="step-tag">ฝั่งขวา · สมอง CEO ผ่ากำไรต่อชิ้น &amp; เป้าต่อวัน</span>
+            <h2 id="profitHeading">Unit-First Profit Calculator</h2>
+          </div>
+          <button id="resetPresetBtn" type="button" class="btn-ghost-sm">
+            รีเซ็ตค่ามาตรฐาน
+          </button>
+        </div>
+
+        <!-- 3 Situation Presets -->
+        <div class="preset-section">
+          <span class="field-label">จำลองสถานการณ์หน้างาน (3 Presets)</span>
+          <div class="preset-grid" role="group" aria-label="จำลองสถานการณ์กำไรและการยิงแอด">
+            <button type="button" class="preset-btn active" data-preset="standard" aria-pressed="true">
+              <span class="preset-badge preset-badge-blue">มาตรฐาน</span>
+              <span class="preset-name">แผนมาตรฐาน (30+10 ชิ้น)</span>
+              <span class="preset-meta">กำไรสุทธิ 5,160 บ./วัน</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="red-alert" aria-pressed="false">
+              <span class="preset-badge preset-badge-red">Red Alert</span>
+              <span class="preset-name">วันแอดแพง · กำไรลวงตา</span>
+              <span class="preset-meta">Paid ROAS 1.55x · POAS 0.85x</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="repeat-boom" aria-pressed="false">
+              <span class="preset-badge preset-badge-emerald">ซื้อซ้ำปัง</span>
+              <span class="preset-name">ลูกค้าเก่าซื้อซ้ำฟรี 20 ชิ้น</span>
+              <span class="preset-meta">กำไรสุทธิ 7,350 บ./วัน</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Health / Red Alert Banner -->
+        <div id="healthBanner" class="health-banner health-ok" role="status" aria-live="polite">
+          <div class="health-banner-head">
+            <span id="healthBadge" class="health-badge">สถานะแข็งแรง</span>
+            <strong id="healthTitle">แอดทำกำไรเหนือจุดคุ้มทุน — เดินเครื่องตามแผนได้</strong>
+          </div>
+          <p id="healthDetail" class="health-detail"></p>
+        </div>
+
+        <!-- Numeric Inputs -->
+        <div class="inputs-card">
+          <div class="inputs-grid">
+            <div class="input-item input-item-wide">
+              <label for="productNameInput">ชื่อสินค้า / แคมเปญ (สำหรับหัวรายงาน)</label>
+              <input id="productNameInput" type="text" value="สินค้าหลัก OnePersonCEO" placeholder="เช่น เซรั่มหน้าใส / คอร์สออนไลน์" />
+            </div>
+
+            <div class="input-item">
+              <label for="priceInput">ราคาขาย/ชิ้น (บาท)</label>
+              <input id="priceInput" type="number" min="0" step="1" value="399" />
+            </div>
+            <div class="input-item">
+              <label for="cogsInput">ต้นทุนสินค้า+ส่ง/ชิ้น (บาท)</label>
+              <input id="cogsInput" type="number" min="0" step="1" value="140" />
+            </div>
+            <div class="input-item">
+              <label for="fixedCostInput">Fixed Cost เฉลี่ย/ชิ้น (บาท)</label>
+              <input id="fixedCostInput" type="number" min="0" step="1" value="40" />
+            </div>
+            <div class="input-item">
+              <label for="adCapInput">เพดานค่าแอด/ชิ้น (บาท)</label>
+              <input id="adCapInput" type="number" min="0" step="1" value="120" />
+            </div>
+
+            <div class="input-item">
+              <label for="dailyBudgetInput">งบยิงแอดต่อวัน (บาท)</label>
+              <input id="dailyBudgetInput" type="number" min="0" step="100" value="3600" />
+            </div>
+            <div class="input-item">
+              <label for="paidUnitsInput">ขายลูกค้าใหม่จากแอด/วัน (ชิ้น)</label>
+              <input id="paidUnitsInput" type="number" min="0" step="1" value="30" />
+            </div>
+            <div class="input-item">
+              <label for="repeatUnitsInput">ลูกค้าเก่าซื้อซ้ำฟรี/วัน (ชิ้น)</label>
+              <input id="repeatUnitsInput" type="number" min="0" step="1" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Per-Unit Breakdown -->
+        <div class="metrics-section">
+          <div class="section-head">
+            <h3>1. ผ่าเงินในสินค้า 1 ชิ้น (Per-Unit Baht Breakdown)</h3>
+            <span id="unitEquationText" class="equation-pill">399 = 140 + 40 + 120 + 99 บ.</span>
+          </div>
+
+          <!-- Visual Bar -->
+          <div class="unit-bar-wrap" aria-hidden="true">
+            <div id="barCogs" class="unit-bar-seg seg-cogs" style="width: 35%"></div>
+            <div id="barFixed" class="unit-bar-seg seg-fixed" style="width: 10%"></div>
+            <div id="barAd" class="unit-bar-seg seg-ad" style="width: 30%"></div>
+            <div id="barNet" class="unit-bar-seg seg-net" style="width: 25%"></div>
+          </div>
+          <div class="unit-legend">
+            <span><i class="dot dot-cogs"></i>สินค้า+ส่ง: <strong id="legendCogs">140 บ.</strong></span>
+            <span><i class="dot dot-fixed"></i>Fixed Cost: <strong id="legendFixed">40 บ.</strong></span>
+            <span><i class="dot dot-ad"></i>เพดานค่าแอด: <strong id="legendAd">120 บ.</strong></span>
+            <span><i class="dot dot-net"></i>กำไรสุทธิเป้า: <strong id="legendNet">99 บ.</strong></span>
+          </div>
+
+          <div class="kpi-grid-4">
+            <article class="kpi-card">
+              <span class="kpi-label">กำไรขั้นต้น/ชิ้น (ก่อนแอด)</span>
+              <strong id="grossProfitUnitVal" class="kpi-value">219 บ.</strong>
+              <span class="kpi-sub">เพดานแอดสูงสุดที่ไม่ขาดทุน</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">กำไรสุทธิเป้าหมาย/ชิ้น</span>
+              <strong id="targetNetUnitVal" class="kpi-value kpi-emerald">99 บ.</strong>
+              <span class="kpi-sub">หลังหักเพดานแอดตามแผน</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Break-even ROAS</span>
+              <strong id="breakEvenRoasVal" class="kpi-value">1.82x</strong>
+              <span id="breakEvenRoasSub" class="kpi-sub">ค่าแอดคุ้มทุน 219 บ./ชิ้น (เหลือ 0 บ.)</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Target ROAS (ตามเป้า)</span>
+              <strong id="targetRoasVal" class="kpi-value kpi-blue">3.33x</strong>
+              <span id="targetRoasSub" class="kpi-sub">ค่าแอด 120 บ./ชิ้น (เหลือ 99 บ.)</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Section 2: Daily Action Numbers -->
+        <div class="metrics-section">
+          <div class="section-head">
+            <h3>2. เป้าหน้างานต่อวัน (Daily Action Numbers)</h3>
+            <span id="dailyUnitsSummary" class="equation-pill">รวม 40 ชิ้น/วัน (ใหม่ 30 + ซ้ำฟรี 10)</span>
+          </div>
+
+          <div class="hero-profit-row">
+            <article id="dailyProfitCard" class="hero-card hero-card-profit">
+              <span class="hero-label">กำไรสุทธิจริงต่อวัน (หลังหักค่าแอดทั้งหมด)</span>
+              <strong id="dailyNetProfitVal" class="hero-value">5,160 บ./วัน</strong>
+              <span id="dailyProfitFormula" class="hero-sub">กำไรขั้นต้นรวม 8,760 บ. − งบแอด 3,600 บ.</span>
+            </article>
+            <article class="hero-card hero-card-month">
+              <span class="hero-label">ประมาณการกำไรสุทธิต่อเดือน (× 30 วัน)</span>
+              <strong id="monthlyNetProfitVal" class="hero-value">154,800 บ./เดือน</strong>
+              <span id="monthlyRevenueSub" class="hero-sub">ยอดขายรวม 15,960 บ./วัน · 478,800 บ./เดือน</span>
+            </article>
+          </div>
+
+          <div class="kpi-grid-3">
+            <article class="kpi-card">
+              <span class="kpi-label">Paid POAS (เฉพาะลูกค้าใหม่จากแอด)</span>
+              <strong id="paidPoasVal" class="kpi-value">1.83x</strong>
+              <span id="paidPoasSub" class="kpi-sub">กำไรขั้นต้นแอด 6,570 บ. ÷ งบ 3,600 บ.</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Blended POAS (รวมลูกค้าซื้อซ้ำฟรี)</span>
+              <strong id="blendedPoasVal" class="kpi-value">2.43x</strong>
+              <span id="blendedPoasSub" class="kpi-sub">กำไรขั้นต้นรวม 8,760 บ. ÷ งบ 3,600 บ.</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Paid ROAS จริง &amp; CPA จริง</span>
+              <strong id="actualRoasCpaVal" class="kpi-value">3.33x · 120 บ.</strong>
+              <span id="actualRoasCpaSub" class="kpi-sub">ยอดขายแอด 11,970 บ. · เพดาน CPA 120 บ.</span>
+            </article>
+          </div>
+
+          <div class="ops-note">
+            <p>
+              <strong>วิธีอ่านตัวเลขสั่งทีม Digital Marketing:</strong>
+              <code>Paid POAS</code> วัดเฉพาะลูกค้าใหม่จากแอด (ต้อง <strong>&ge; 1.00x</strong> ถึงไม่ขาดทุนค่าแอด) ส่วน <code>Blended POAS</code> รวมลูกค้าเก่าซื้อซ้ำฟรีทั้งร้าน — ห้ามปล่อยให้ยอดซื้อซ้ำมาบังตาจนมองไม่เห็นว่าแอดลูกค้าใหม่กำลังขาดทุน (และลูกค้าซื้อซ้ำตรงช่วยเก็บกำไรเต็ม 219 บ./ชิ้น โดยไม่ต้องเสียค่าธรรมเนียมเพิ่มให้แพลตฟอร์มตลาดกลาง (Marketplace))
+            </p>
+          </div>
+        </div>
+
+        <!-- Export & Share Actions -->
+        <div class="export-bar">
+          <button id="exportMdBtn" type="button" class="btn-primary">
+            Export Daily Brief (.md)
+          </button>
+          <button id="copyLineBtn" type="button" class="btn-secondary">
+            คัดลอกสรุปส่ง LINE / Chat
+          </button>
+          <button id="previewBriefBtn" type="button" class="btn-outline">
+            พรีวิวรายงาน
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification (aria-live) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastText">ดำเนินการเรียบร้อย</span>
+  </div>
+
+  <!-- Native Dialog 1: Unit-First Formula Guide -->
+  <dialog id="guideDialog" class="native-dialog" aria-labelledby="guideDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <span class="step-tag">คู่มือหน้างาน · อาจารย์โอ๋ &amp; เสวิญ</span>
+        <h3 id="guideDialogTitle">สูตร Unit-First &amp; กฎ Red Alert</h3>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog="guideDialog" aria-label="ปิดหน้าต่าง">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="guide-block">
+        <h4>1. ผ่าเงินในสินค้า 1 ชิ้นให้จบก่อน</h4>
+        <p><code>ราคาขาย = ต้นทุนสินค้า+ส่ง + Fixed Cost/ชิ้น + เพดานค่าแอด/ชิ้น + กำไรสุทธิ/ชิ้น</code></p>
+        <p class="guide-muted">ตัวอย่างมาตรฐาน: <code>399 = 140 + 40 + 120 + 99 บ.</code> → กำไรขั้นต้น <code>219 บ.</code> → Break-even ROAS <code>1.82x</code> | Target ROAS <code>3.33x</code></p>
+      </div>
+      <div class="guide-block">
+        <h4>2. Paid POAS vs Blended POAS</h4>
+        <p><strong>Paid POAS</strong> = กำไรขั้นต้นจากลูกค้าใหม่ ÷ งบแอด (ต้อง &ge; 1.00x)<br />
+        <strong>Blended POAS</strong> = กำไรขั้นต้นรวมทั้งร้าน (รวมซื้อซ้ำฟรี) ÷ งบแอด</p>
+      </div>
+      <div class="guide-block guide-alert-box">
+        <h4>3. กับดักกำไรลวงตา (Masked Ad Loss)</h4>
+        <p>วันที่แอดแพง (เช่น ขายใหม่ 14 ชิ้น + ซ้ำฟรี 4 ชิ้น) ยอดรวมยังเห็นกำไร <code>+342 บ./วัน</code> แต่ฝั่งแอดจริงขาดทุน <code>-534 บ./วัน</code> (Paid ROAS 1.55x &lt; 1.82x, Paid POAS 0.85x) ระบบจะขึ้น <strong>Red Alert</strong> เตือนทันที</p>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-primary-sm" data-close-dialog="guideDialog">เข้าใจแล้ว</button>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog 2: Report Preview -->
+  <dialog id="briefDialog" class="native-dialog native-dialog-lg" aria-labelledby="briefDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <span class="step-tag">พรีวิวก่อนส่งออก</span>
+        <h3 id="briefDialogTitle">รายงาน Daily Brief (.md &amp; LINE)</h3>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog="briefDialog" aria-label="ปิดหน้าต่าง">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <label for="briefPreviewTextarea" class="field-label">เนื้อหารายงาน Markdown ประจำวัน</label>
+      <textarea id="briefPreviewTextarea" class="brief-preview-text" rows="15" readonly></textarea>
+    </div>
+    <div class="dialog-footer">
+      <button id="copyFromDialogBtn" type="button" class="btn-secondary">คัดลอกข้อความ LINE</button>
+      <button id="downloadFromDialogBtn" type="button" class="btn-primary-sm">ดาวน์โหลด .md</button>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog 3: Confirm Clear Ideas -->
+  <dialog id="clearIdeasDialog" class="native-dialog" aria-labelledby="clearDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <span class="step-tag">ยืนยันการล้างข้อมูล</span>
+        <h3 id="clearDialogTitle">ล้างรายการ P.A.R.A. ทั้งหมด?</h3>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog="clearIdeasDialog" aria-label="ปิดหน้าต่าง">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p>รายการไอเดียทั้งหมดที่บันทึกไว้ในเบราว์เซอร์เครื่องนี้จะถูกลบออก คุณสามารถกดปุ่ม “ใส่ตัวอย่าง” เพื่อเริ่มใหม่ได้ภายหลัง</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-ghost-sm" data-close-dialog="clearIdeasDialog">ยกเลิก</button>
+      <button id="confirmClearIdeasBtn" type="button" class="btn-danger-sm">ยืนยันล้างทั้งหมด</button>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1200" height="780" fill="#f8fafc" />
+
+  <!-- Title Header -->
+  <text x="600" y="42" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#0f172a">
+    สถาปัตยกรรมระบบปฏิบัติการสมอง 3 ชั้นบน Google Antigravity IDE (3-Brain OS)
+  </text>
+  <text x="600" y="68" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="500" fill="#475569">
+    โรงงานเดียวครบวงจรสำหรับผู้ประกอบการคนเดียว: ความจำและไอเดีย (สมอง 1) → เถ้าแก่ผลิตงานจริง (สมอง 2) → CEO มีระบบแบบแผน (สมอง 3)
+  </text>
+
+  <!-- Top Foundation Bar: Google Antigravity IDE -->
+  <rect x="40" y="88" width="1120" height="122" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
+  <text x="64" y="116" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#38bdf8">
+    รากฐานโรงงานกลาง: Google Antigravity IDE (สั่งสร้าง ปรับแต่ง และเชื่อมระบบด้วยภาษาไทย)
+  </text>
+  <text x="1136" y="116" text-anchor="end" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500" fill="#94a3b8">
+    Workspace Isolation · 3-Zone UI (Explorer · Editor/Terminal · Sidebar Chat)
+  </text>
+
+  <!-- 5 Foundation Modules -->
+  <rect x="64" y="132" width="200" height="62" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
+  <text x="164" y="156" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Planning → Agent Mode</text>
+  <text x="164" y="178" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#cbd5e1">วางแผนให้ตรวจก่อนลงมือจริง</text>
+
+  <rect x="278" y="132" width="200" height="62" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
+  <text x="378" y="156" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">AGENTS.md &amp; .agents/</text>
+  <text x="378" y="178" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#cbd5e1">รัฐธรรมนูญและคู่มือทักษะ</text>
+
+  <rect x="492" y="132" width="200" height="62" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
+  <text x="592" y="156" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">mcp_config.json</text>
+  <text x="592" y="178" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#cbd5e1">ปลั๊ก MCP เชื่อม API &amp; คลัง</text>
+
+  <rect x="706" y="132" width="200" height="62" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
+  <text x="806" y="156" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">hooks.json</text>
+  <text x="806" y="178" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#cbd5e1">ดักตรวจอัตโนมัติตามวงจร</text>
+
+  <rect x="920" y="132" width="216" height="62" rx="9" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="1028" y="156" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">Visual Diff (Accept / Run)</text>
+  <text x="1028" y="178" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#cbd5e1">ด่านมนุษย์ตรวจก่อนเปลี่ยนจริง</text>
+
+  <!-- Vertical Connectors from IDE to 3 Brains -->
+  <line x1="206" y1="210" x2="206" y2="246" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <rect x="101" y="216" width="210" height="22" rx="6" fill="#e0f2fe" />
+  <text x="206" y="231" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#0369a1">สร้าง &amp; รัน BrainStudio / CeoBrain</text>
+
+  <line x1="600" y1="210" x2="600" y2="246" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <rect x="490" y="216" width="220" height="22" rx="6" fill="#fef3c7" />
+  <text x="600" y="231" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#b45309">โหลด Rules &amp; SKILL.md อัตโนมัติ</text>
+
+  <line x1="994" y1="210" x2="994" y2="246" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" />
+  <rect x="879" y="216" width="230" height="22" rx="6" fill="#d1fae5" />
+  <text x="994" y="231" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#047857">เชื่อม MCP · Hooks · Orchestrator</text>
+
+  <!-- Tier 1: Brain 1 -->
+  <rect x="40" y="252" width="332" height="398" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+  <path d="M 40 266 Q 40 252 54 252 L 358 252 Q 372 252 372 266 L 372 300 L 40 300 Z" fill="#0284c7" />
+  <text x="206" y="282" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    สมองที่ 1: ความจำและไอเดีย (First Brain)
+  </text>
+  <text x="206" y="320" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">
+    BrainStudio &amp; CeoBrain — เคลียร์หัว ไร้ Open Loops
+  </text>
+
+  <rect x="58" y="334" width="296" height="78" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <text x="72" y="357" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Voice / Text Inbox &amp; Bullet Capture</text>
+  <text x="72" y="378" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">เทเสียงพูด/ข้อความดิบลง 00-Inbox ใน 10 วินาที</text>
+  <text x="72" y="397" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#0369a1">Auto-Triage AI แยกเข้า P.A.R.A. อัตโนมัติ</text>
+
+  <rect x="58" y="424" width="296" height="78" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" />
+  <text x="72" y="447" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Focus Task Split (20% ทำเอง / 80% AI)</text>
+  <text x="72" y="468" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">สมอง 1 คุม 20% (ตัดสินใจ · เรื่องเล่า · อนุมัติ)</text>
+  <text x="72" y="487" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#0369a1">โยน 80% ให้สมองถัดไปลงมือผลิตงานจริง</text>
+
+  <rect x="58" y="514" width="296" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="72" y="537" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Life Pulse &amp; Decision Filter</text>
+  <text x="72" y="557" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">คุมเข็มทิศ 3 เสาหลัก: Wealth · Time · Health</text>
+
+  <rect x="58" y="584" width="296" height="50" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.4" />
+  <text x="206" y="605" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0c4a6e">P.A.R.A. 5 กล่อง (คลังความจำแกนกลาง)</text>
+  <text x="206" y="624" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" fill="#0369a1">Inbox · Projects · Areas · Resources · Archives</text>
+
+  <!-- Tier 2: Brain 2 -->
+  <rect x="434" y="252" width="332" height="398" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+  <path d="M 434 266 Q 434 252 448 252 L 752 252 Q 766 252 766 266 L 766 300 L 434 300 Z" fill="#d97706" />
+  <text x="600" y="282" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    สมองที่ 2: เถ้าแก่ผลิตงานจริง (Project Brain)
+  </text>
+  <text x="600" y="320" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#b45309">
+    หยิบความรู้จากสมอง 1 ปั้นสินทรัพย์ขายได้ใน 01-Projects
+  </text>
+
+  <rect x="452" y="334" width="296" height="84" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" />
+  <text x="466" y="357" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">รัฐธรรมนูญและคู่มือฝีมือ (.agents/)</text>
+  <text x="466" y="378" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">AGENTS.md: กฎแบรนด์ · ประวัติจริง · Guardrails</text>
+  <text x="466" y="398" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#b45309">SKILL.md: โหลดเฉพาะงาน ทำซ้ำมาตรฐานเดิมเป๊ะ</text>
+
+  <rect x="452" y="430" width="296" height="142" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" />
+  <text x="466" y="453" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">3 Specialist Project Agents (โหมดปฏิบัติการ)</text>
+  <text x="466" y="478" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#92400e">• Ebook Agent (target: ebook)</text>
+  <text x="478" y="496" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#475569">โครงสร้างสารบัญ · ต้นฉบับ Prose-First พร้อมขาย</text>
+  <text x="466" y="518" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#92400e">• Course Agent (target: course)</text>
+  <text x="478" y="536" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#475569">คอร์ส 5 แท็บครบชุด (Outline → Teaching Kit)</text>
+  <text x="466" y="558" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#92400e">• Content &amp; Digital (SEO/AEO · FB · DgtProduct)</text>
+
+  <rect x="452" y="584" width="296" height="50" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.4" />
+  <text x="600" y="605" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#78350f">ผลผลิตจาก 01-Projects (มีเส้นตายชัดเจน)</text>
+  <text x="600" y="624" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#92400e">ชิ้นงานทำเงินรายโปรเจกต์ → ปิดจ๊อบเข้า 04-Archives</text>
+
+  <!-- Tier 3: Brain 3 -->
+  <rect x="828" y="252" width="332" height="398" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" />
+  <path d="M 828 266 Q 828 252 842 252 L 1146 252 Q 1160 252 1160 266 L 1160 300 L 828 300 Z" fill="#059669" />
+  <text x="994" y="282" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" fill="#ffffff">
+    สมองที่ 3: CEO มีระบบแบบแผน (Systems Brain)
+  </text>
+  <text x="994" y="320" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#047857">
+    ยกระดับงานนิ่งสู่ 02-Areas เดินเครื่องระยะยาว
+  </text>
+
+  <rect x="846" y="334" width="296" height="86" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" />
+  <text x="860" y="357" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Area Orchestrator (พิมพ์เขียว 4+1)</text>
+  <text x="860" y="378" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">Scheduler (Cron) · Router · Evaluator Gate</text>
+  <text x="860" y="398" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#047857">คุมสายสื่อ · Watchdog แอด · CRM · รีวิววันอาทิตย์</text>
+
+  <rect x="846" y="432" width="296" height="86" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" />
+  <text x="860" y="455" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">คลังความจำองค์กร RAG Memory</text>
+  <text x="860" y="476" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">Index 4 กอง: Areas · Resources · Archives · Metrics</text>
+  <text x="860" y="496" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#047857">กรอง Metadata 4 ช่อง ค้นความจริงก่อนคิด</text>
+
+  <rect x="846" y="530" width="296" height="104" rx="10" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="1.4" />
+  <text x="860" y="553" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">HITL 20% Approval &amp; Reverse Bridge</text>
+  <text x="860" y="574" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">งานแตะงบแอด/เผยแพร่ค้าง pending_approval</text>
+  <text x="860" y="594" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#334155">ส่ง Morning Brief / Weekly Review กลับ CeoBrain</text>
+  <text x="860" y="614" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" fill="#047857">CEO อ่าน 10 วินาที กดอนุมัติหรือสั่งแก้ 1 คลิก</text>
+
+  <!-- Horizontal Connectors Between Tiers -->
+  <line x1="372" y1="452" x2="432" y2="452" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+  <text x="403" y="438" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#334155">Promote</text>
+  <text x="403" y="472" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">โยน 80%</text>
+
+  <line x1="766" y1="452" x2="826" y2="452" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+  <text x="797" y="438" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="#334155">ผ่าน 4 ข้อ</text>
+  <text x="797" y="472" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#64748b">เลื่อนขั้น</text>
+
+  <!-- Bottom Spine & Feedback Loop -->
+  <rect x="40" y="672" width="1120" height="86" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="64" y="696" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">
+    สะพานเชื่อมข้อมูล 3 สมองแบบไร้รอยต่อ (Inter-Agent Wiring &amp; Reverse Bridge Feedback Loop)
+  </text>
+
+  <rect x="64" y="708" width="184" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="156" y="730" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#0f172a">00-Inbox → P.A.R.A.</text>
+
+  <line x1="248" y1="726" x2="274" y2="726" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <rect x="276" y="708" width="206" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="379" y="730" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Shared Contract + Promote</text>
+
+  <line x1="482" y1="726" x2="508" y2="726" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <rect x="510" y="708" width="194" height="36" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+  <text x="607" y="730" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#92400e">Specialist Agents (80%)</text>
+
+  <line x1="704" y1="726" x2="730" y2="726" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <rect x="732" y="708" width="196" height="36" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1" />
+  <text x="830" y="730" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#065f46">Orchestrator + RAG</text>
+
+  <line x1="928" y1="726" x2="954" y2="726" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <rect x="956" y="708" width="180" height="36" rx="8" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1" />
+  <text x="1046" y="730" text-anchor="middle" font-family="'Noto Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#0c4a6e">HITL 20% → Life Pulse</text>
+
+  <!-- Return Arrow from Brain 3 down to Reverse Bridge and back to Brain 1 -->
+  <path d="M 994 650 L 994 672" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" />
+  <path d="M 206 672 L 206 652" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)" />
+</svg>

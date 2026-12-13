@@ -23,13 +23,30 @@ interface CourseData {
     lessons: Lesson[]
 }
 
-export default function CourseBuilderClient({ projects }: { projects: Project[] }) {
-    const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-    const [courseData, setCourseData] = useState<CourseData>({
-        title: '',
-        description: '',
-        lessons: []
-    })
+export default function CourseBuilderClient({
+    projects,
+    initialProjectId,
+}: {
+    projects: Project[]
+    initialProjectId?: string
+}) {
+    const initialSelected = initialProjectId
+        ? projects.find((p) => p.id === initialProjectId) || null
+        : null
+    const [selectedProject, setSelectedProject] = useState<Project | null>(initialSelected)
+    const [courseData, setCourseData] = useState<CourseData>(
+        initialSelected
+            ? {
+                  title: initialSelected.title,
+                  description: `คอร์สเรียนจากหนังสือ "${initialSelected.title}" - ${initialSelected.theme}`,
+                  lessons: [],
+              }
+            : {
+                  title: '',
+                  description: '',
+                  lessons: [],
+              }
+    )
     const [isGenerating, setIsGenerating] = useState(false)
     const [isPublishing, setIsPublishing] = useState(false)
     const [publishResult, setPublishResult] = useState<{ success: boolean; message: string; url?: string } | null>(null)
@@ -58,7 +75,7 @@ export default function CourseBuilderClient({ projects }: { projects: Project[] 
             const lessons: Lesson[] = [];
 
 
-            chapters.forEach((ch: any, index: number) => {
+            chapters.forEach((ch: { title?: string; content?: string; chapterNo?: number | string }, index: number) => {
                 // Determine order and type
                 const titleLower = (ch.title || "").toLowerCase();
                 const isIntro = /^(introduction|preface|บทนำ|คำนำ|สารบัญ)/.test(titleLower);
@@ -156,7 +173,12 @@ export default function CourseBuilderClient({ projects }: { projects: Project[] 
         }))
     }
 
-    const updateLessonQuizQuestion = (lessonIndex: number, qIndex: number, field: string, value: any) => {
+    const updateLessonQuizQuestion = (
+        lessonIndex: number,
+        qIndex: number,
+        field: string,
+        value: string | string[] | number
+    ) => {
         setCourseData(prev => ({
             ...prev,
             lessons: prev.lessons.map((lesson, i) =>
@@ -232,7 +254,7 @@ export default function CourseBuilderClient({ projects }: { projects: Project[] 
                     message: result.error || 'เกิดข้อผิดพลาดในการส่งคอร์ส'
                 })
             }
-        } catch (error) {
+        } catch {
             setPublishResult({
                 success: false,
                 message: 'ไม่สามารถเชื่อมต่อกับ Selfpreneur Academy ได้'

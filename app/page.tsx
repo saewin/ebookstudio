@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Plus, BookOpen, Clock, TrendingUp, ArrowRight } from 'lucide-react'
+import { Plus, BookOpen, Clock, TrendingUp, ArrowRight, Rocket, Gamepad2, Calculator, Video, type LucideIcon } from 'lucide-react'
 import { getProjects } from '@/lib/notion'
 import { DashboardProjectsTable } from './DashboardProjectsTable'
 
@@ -65,6 +65,62 @@ export default async function Home() {
         />
       </div>
 
+      {/* 3-Brain OS & Antigravity Quickstart Shortcut Banner */}
+      <div className="rounded-xl border border-indigo-200 bg-white p-6 shadow-xs space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <Rocket size={13} />
+              OnePersonCEO · เสวิญ &amp; อาจารย์โอ๋ (ระบบพร้อมใช้งานจริง)
+            </div>
+            <h2 className="text-lg font-bold text-slate-900">
+              3-Brain OS &amp; Google Antigravity IDE Quickstart
+            </h2>
+            <p className="text-sm text-slate-600">
+              เริ่มต้นใช้งาน Google Antigravity IDE ใน 15 นาที พร้อมแอปตัวอย่างคำนวณกำไร Unit-First (P.A.R.A. + Daily-Ops), คอร์ส Interactive 13 ภารกิจ และโหมดสตูดิโออาจารย์โอ๋
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            <Link href="/antigravity-quickstart">
+              <button
+                type="button"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+              >
+                <Rocket size={16} />
+                คู่มือ Antigravity 15 นาที
+              </button>
+            </Link>
+            <Link href="/mini-profit-desk">
+              <button
+                type="button"
+                className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+              >
+                <Calculator size={16} />
+                Mini Profit &amp; Idea Desk
+              </button>
+            </Link>
+            <Link href="/three-brain-academy">
+              <button
+                type="button"
+                className="border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer"
+              >
+                <Gamepad2 size={16} />
+                3-Brain Academy
+              </button>
+            </Link>
+            <Link href="/antigravity-quickstart?mode=studio">
+              <button
+                type="button"
+                className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer"
+              >
+                <Video size={16} />
+                โหมดสตูดิโออาจารย์โอ๋
+              </button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* Financial Tools Suite Banner */}
       <div className="rounded-xl border border-blue-200 bg-white p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -91,7 +147,19 @@ export default async function Home() {
   )
 }
 
-function StatCard({ title, value, icon: Icon, trend, trendUp }: any) {
+function StatCard({
+  title,
+  value,
+  icon: Icon,
+  trend,
+  trendUp,
+}: {
+  title: string
+  value: string
+  icon: LucideIcon
+  trend: string
+  trendUp: boolean
+}) {
   return (
     <div className="p-6 rounded-lg border border-border bg-white hover:border-blue-200 hover:shadow-sm transition-all duration-200">
       <div className="flex items-start justify-between mb-4">

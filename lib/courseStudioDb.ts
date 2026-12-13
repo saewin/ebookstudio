@@ -7,11 +7,23 @@ import {
   createMinimalistSelfpreneurCourse,
   MINIMALIST_SELFPRENEUR_COURSE_ID,
 } from './minimalistCourseSeed'
+import {
+  createMinimalistVideoCourse,
+  MINIMALIST_VIDEO_COURSE_ID,
+} from './minimalistVideoCourseSeed'
+import {
+  createThreeBrainAcademyCourse,
+  THREE_BRAIN_COURSE_ID,
+} from './threeBrainCourseSeed'
 
 const DB_DIR = path.join(process.cwd(), 'public', 'uploads', 'db')
 const COURSES_FILE = path.join(DB_DIR, 'courses.json')
 const MIGRATIONS_FILE = path.join(DB_DIR, 'migrations_state.json')
 export const MINIMALIST_COURSE_MIGRATION_V1_KEY = 'course_minimalist_selfpreneur_seed_v1'
+export const MINIMALIST_VIDEO_COURSE_MIGRATION_V1_KEY = 'course_minimalist_video_course_v1'
+export const THREE_BRAIN_COURSE_MIGRATION_V1_KEY = 'course_three_brain_os_academy_v1'
+export const THREE_BRAIN_COURSE_MIGRATION_V2_KEY =
+  'course_three_brain_os_academy_quickstart_v2'
 const REAL_NAME_PATTERN =
   /\u0E2D\u0E14\u0E34\u0E28\u0E23(?:\s+\u0E40\u0E17\u0E1E\u0E27\u0E31\u0E25\u0E22\u0E4C)?(?:\s*\(Director\s*·\s*Ebook Studio\))?/g
 const PEN_NAME_CREDIT = 'เสวิญ (Saewin · OnePersonCEO)'
@@ -47,13 +59,155 @@ async function markCourseMigrationApplied(key: string, meta: Record<string, unkn
   await writeFile(MIGRATIONS_FILE, JSON.stringify(state, null, 2), 'utf-8')
 }
 
+function applyThreeBrainQuickstartV2Migration(course: CourseProject): {
+  course: CourseProject
+  changed: boolean
+} {
+  const fresh = createThreeBrainAcademyCourse()
+  const freshCh1 = fresh.sessions.find((s) => s.id === 'tb-ch1')
+  let changed = false
+  let nextSessions = course.sessions
+  let nextTeachingKit = course.teachingKit
+
+  const ch1Idx = Array.isArray(course.sessions)
+    ? course.sessions.findIndex((s) => s.id === 'tb-ch1')
+    : -1
+
+  if (ch1Idx >= 0 && freshCh1) {
+    const currentCh1 = course.sessions[ch1Idx]
+    const hasQuickstartInCh1 =
+      currentCh1.summary?.includes('/antigravity-quickstart') ||
+      currentCh1.objectives?.some((o) => o.includes('/antigravity-quickstart')) ||
+      currentCh1.topics?.some((t) => t.includes('/antigravity-quickstart')) ||
+      currentCh1.workshopSteps?.some((w) => w.includes('/antigravity-quickstart'))
+
+    if (!hasQuickstartInCh1) {
+      const existingObjectives = Array.isArray(currentCh1.objectives)
+        ? currentCh1.objectives
+        : []
+      const existingTopics = Array.isArray(currentCh1.topics) ? currentCh1.topics : []
+      const existingSteps = Array.isArray(currentCh1.workshopSteps)
+        ? currentCh1.workshopSteps
+        : []
+
+      const quickObjectives = freshCh1.objectives.filter(
+        (o) => o.includes('/antigravity-quickstart') && !existingObjectives.includes(o)
+      )
+      const quickTopics = freshCh1.topics.filter(
+        (t) => t.includes('/antigravity-quickstart') && !existingTopics.includes(t)
+      )
+      const quickSteps = freshCh1.workshopSteps.filter(
+        (w) => w.includes('/antigravity-quickstart') && !existingSteps.includes(w)
+      )
+
+      const updatedCh1 = {
+        ...currentCh1,
+        summary: currentCh1.summary
+          ? `${currentCh1.summary} (มีคู่มือหน้าจอจริง 14 นาทีสำหรับมือใหม่ที่ /antigravity-quickstart)`
+          : freshCh1.summary,
+        objectives: [...existingObjectives, ...quickObjectives],
+        topics: [...existingTopics, ...quickTopics],
+        workshopSteps: [...quickSteps, ...existingSteps],
+      }
+
+      nextSessions = course.sessions.map((s, idx) => (idx === ch1Idx ? updatedCh1 : s))
+      changed = true
+    }
+  }
+
+  if (!course.teachingKit) {
+    nextTeachingKit = fresh.teachingKit
+    changed = true
+  } else {
+    const currentChecklist = Array.isArray(course.teachingKit.instructorChecklist)
+      ? course.teachingKit.instructorChecklist
+      : []
+    const hasChecklistQuickstart = currentChecklist.some((item) =>
+      item.includes('/antigravity-quickstart')
+    )
+
+    const currentDemoSteps = Array.isArray(course.teachingKit.liveDemoSteps)
+      ? course.teachingKit.liveDemoSteps
+      : []
+    const hasDemoQuickstart = currentDemoSteps.some((step) =>
+      step.includes('/antigravity-quickstart')
+    )
+
+    let mergedChecklist = currentChecklist
+    if (!hasChecklistQuickstart) {
+      const quickChecklist = fresh.teachingKit.instructorChecklist.filter(
+        (item) => item.includes('/antigravity-quickstart') && !currentChecklist.includes(item)
+      )
+      mergedChecklist =
+        currentChecklist.length > 0
+          ? [currentChecklist[0], ...quickChecklist, ...currentChecklist.slice(1)]
+          : quickChecklist
+    }
+
+    let mergedDemoSteps = currentDemoSteps
+    if (!hasDemoQuickstart) {
+      const quickDemos = fresh.teachingKit.liveDemoSteps.filter(
+        (step) => step.includes('/antigravity-quickstart') && !currentDemoSteps.includes(step)
+      )
+      const presenterIdx = currentDemoSteps.findIndex((step) =>
+        step.includes('[Presenter Mode]')
+      )
+      mergedDemoSteps =
+        presenterIdx >= 0
+          ? [
+              ...currentDemoSteps.slice(0, presenterIdx + 1),
+              ...quickDemos,
+              ...currentDemoSteps.slice(presenterIdx + 1),
+            ]
+          : [...quickDemos, ...currentDemoSteps]
+    }
+
+    if (!hasChecklistQuickstart || !hasDemoQuickstart) {
+      nextTeachingKit = {
+        ...course.teachingKit,
+        instructorChecklist: mergedChecklist,
+        liveDemoSteps: mergedDemoSteps,
+      }
+      changed = true
+    }
+  }
+
+  if (!changed) {
+    return { course, changed: false }
+  }
+
+  return {
+    course: {
+      ...course,
+      sessions: nextSessions,
+      teachingKit: nextTeachingKit,
+    },
+    changed: true,
+  }
+}
+
 export async function getCourses(): Promise<CourseProject[]> {
   await ensureDbDir()
   if (!existsSync(COURSES_FILE)) {
-    const seed = [createFlagshipPrototypeCourse(), createMinimalistSelfpreneurCourse()]
+    const seed = [
+      createFlagshipPrototypeCourse(),
+      createMinimalistSelfpreneurCourse(),
+      createMinimalistVideoCourse(),
+      createThreeBrainAcademyCourse(),
+    ]
     await writeCourses(seed)
     await markCourseMigrationApplied(MINIMALIST_COURSE_MIGRATION_V1_KEY, {
       courseId: MINIMALIST_SELFPRENEUR_COURSE_ID,
+    })
+    await markCourseMigrationApplied(MINIMALIST_VIDEO_COURSE_MIGRATION_V1_KEY, {
+      courseId: MINIMALIST_VIDEO_COURSE_ID,
+    })
+    await markCourseMigrationApplied(THREE_BRAIN_COURSE_MIGRATION_V1_KEY, {
+      courseId: THREE_BRAIN_COURSE_ID,
+    })
+    await markCourseMigrationApplied(THREE_BRAIN_COURSE_MIGRATION_V2_KEY, {
+      courseId: THREE_BRAIN_COURSE_ID,
+      updated: false,
     })
     return seed
   }
@@ -61,10 +215,25 @@ export async function getCourses(): Promise<CourseProject[]> {
     const raw = await readFile(COURSES_FILE, 'utf-8')
     const parsed = JSON.parse(raw) as CourseProject[]
     if (!Array.isArray(parsed) || parsed.length === 0) {
-      const seed = [createFlagshipPrototypeCourse(), createMinimalistSelfpreneurCourse()]
+      const seed = [
+        createFlagshipPrototypeCourse(),
+        createMinimalistSelfpreneurCourse(),
+        createMinimalistVideoCourse(),
+        createThreeBrainAcademyCourse(),
+      ]
       await writeCourses(seed)
       await markCourseMigrationApplied(MINIMALIST_COURSE_MIGRATION_V1_KEY, {
         courseId: MINIMALIST_SELFPRENEUR_COURSE_ID,
+      })
+      await markCourseMigrationApplied(MINIMALIST_VIDEO_COURSE_MIGRATION_V1_KEY, {
+        courseId: MINIMALIST_VIDEO_COURSE_ID,
+      })
+      await markCourseMigrationApplied(THREE_BRAIN_COURSE_MIGRATION_V1_KEY, {
+        courseId: THREE_BRAIN_COURSE_ID,
+      })
+      await markCourseMigrationApplied(THREE_BRAIN_COURSE_MIGRATION_V2_KEY, {
+        courseId: THREE_BRAIN_COURSE_ID,
+        updated: false,
       })
       return seed
     }
@@ -225,8 +394,55 @@ export async function getCourses(): Promise<CourseProject[]> {
       })
     }
 
+    // Idempotent one-time migration: seed Minimalist Selfpreneur 18-Episode Companion Video Course
+    if (!migrationState[MINIMALIST_VIDEO_COURSE_MIGRATION_V1_KEY]) {
+      const alreadyExists = nextCourses.some((c) => c.id === MINIMALIST_VIDEO_COURSE_ID)
+      if (!alreadyExists) {
+        nextCourses.unshift(createMinimalistVideoCourse())
+        migrated = true
+      }
+      await markCourseMigrationApplied(MINIMALIST_VIDEO_COURSE_MIGRATION_V1_KEY, {
+        courseId: MINIMALIST_VIDEO_COURSE_ID,
+        inserted: !alreadyExists,
+      })
+    }
+
+    // Idempotent one-time migration: seed 3-Brain OS Interactive Academy course
+    if (!migrationState[THREE_BRAIN_COURSE_MIGRATION_V1_KEY]) {
+      const alreadyExists = nextCourses.some((c) => c.id === THREE_BRAIN_COURSE_ID)
+      if (!alreadyExists) {
+        nextCourses.unshift(createThreeBrainAcademyCourse())
+        migrated = true
+      }
+      await markCourseMigrationApplied(THREE_BRAIN_COURSE_MIGRATION_V1_KEY, {
+        courseId: THREE_BRAIN_COURSE_ID,
+        inserted: !alreadyExists,
+      })
+    }
+
+    // Idempotent one-time migration v2: enrich tb-ch1 & teachingKit with 15-min Quickstart references without overwriting user edits
+    let v2Updated = false
+    if (!migrationState[THREE_BRAIN_COURSE_MIGRATION_V2_KEY]) {
+      const targetIdx = nextCourses.findIndex((c) => c.id === THREE_BRAIN_COURSE_ID)
+      if (targetIdx >= 0) {
+        const res = applyThreeBrainQuickstartV2Migration(nextCourses[targetIdx])
+        if (res.changed) {
+          nextCourses[targetIdx] = res.course
+          migrated = true
+          v2Updated = true
+        }
+      }
+    }
+
     if (migrated) {
       await writeCourses(nextCourses)
+    }
+
+    if (!migrationState[THREE_BRAIN_COURSE_MIGRATION_V2_KEY]) {
+      await markCourseMigrationApplied(THREE_BRAIN_COURSE_MIGRATION_V2_KEY, {
+        courseId: THREE_BRAIN_COURSE_ID,
+        updated: v2Updated,
+      })
     }
 
     return nextCourses.sort(
@@ -234,7 +450,12 @@ export async function getCourses(): Promise<CourseProject[]> {
         new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime()
     )
   } catch {
-    const seed = [createFlagshipPrototypeCourse(), createMinimalistSelfpreneurCourse()]
+    const seed = [
+      createFlagshipPrototypeCourse(),
+      createMinimalistSelfpreneurCourse(),
+      createMinimalistVideoCourse(),
+      createThreeBrainAcademyCourse(),
+    ]
     await writeCourses(seed)
     return seed
   }

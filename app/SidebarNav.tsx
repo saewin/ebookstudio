@@ -16,6 +16,9 @@ import {
   Brain,
   BookMarked,
   Network,
+  Gamepad2,
+  Rocket,
+  Calculator,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -31,6 +34,12 @@ const productionLinks: { href: string; icon: LucideIcon; label: string; badge?: 
   { href: '/export', icon: BookUp, label: 'โรงงานประกอบเล่ม' },
   { href: '/course-studio', icon: Presentation, label: 'สร้างคอร์ส', badge: 'PRO' },
   { href: '/course-builder', icon: GraduationCap, label: 'สร้างบทเรียน' },
+]
+
+const threeBrainLinks: { href: string; icon: LucideIcon; label: string; badge?: string }[] = [
+  { href: '/antigravity-quickstart', icon: Rocket, label: 'คู่มือ Antigravity 15 นาที', badge: 'START' },
+  { href: '/mini-profit-desk', icon: Calculator, label: 'Mini Profit & Idea Desk', badge: 'DEMO' },
+  { href: '/three-brain-academy', icon: Gamepad2, label: '3-Brain Academy', badge: 'PLAY' },
 ]
 
 const financialLinks = [
@@ -62,6 +71,25 @@ export default function SidebarNav({ onNavigate }: { onNavigate?: () => void }) 
         </div>
         <div className="space-y-0.5">
           {productionLinks.map((item) => (
+            <NavLink
+              key={item.href}
+              href={item.href}
+              icon={item.icon}
+              label={item.label}
+              badge={item.badge}
+              active={isActive(item.href)}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-3 px-3">
+          3-Brain OS &amp; Antigravity
+        </div>
+        <div className="space-y-0.5">
+          {threeBrainLinks.map((item) => (
             <NavLink
               key={item.href}
               href={item.href}

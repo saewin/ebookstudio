@@ -15,31 +15,45 @@ import { BRAIN_STUDIO_PARA_CH5 } from './books/brainStudioPara/ch5';
 import { BRAIN_STUDIO_PARA_CH6 } from './books/brainStudioPara/ch6';
 import { BRAIN_STUDIO_PARA_CH7 } from './books/brainStudioPara/ch7';
 import { BRAIN_STUDIO_PARA_CH8 } from './books/brainStudioPara/ch8';
+import { BRAIN_STUDIO_PARA_CH9 } from './books/brainStudioPara/ch9';
+import { BRAIN_STUDIO_PARA_CH10 } from './books/brainStudioPara/ch10';
+import { BRAIN_STUDIO_PARA_CH11 } from './books/brainStudioPara/ch11';
+import { BRAIN_STUDIO_PARA_CH12 } from './books/brainStudioPara/ch12';
 
 export const BRAIN_STUDIO_PARA_BOOK_ID = '2026bs05-9a4a-4b20-9000-000000002026';
 export const BRAIN_STUDIO_PARA_MIGRATION_V1_KEY = 'brain_studio_para_book_seed_v1';
+export const BRAIN_STUDIO_PARA_MIGRATION_V2_KEY = 'brain_studio_para_book_seed_v2_3brain_os';
 
 export const BRAIN_STUDIO_PARA_COVER_URL = '/api/uploads/brain-studio-para-cover.png';
 
-export const BRAIN_STUDIO_PARA_ASSET_FILENAMES = ['brain-studio-para-cover.png'];
+export const BRAIN_STUDIO_PARA_ASSET_FILENAMES = [
+    'brain-studio-para-cover.png',
+    'three-brain-os-master-diagram.svg',
+    'project-to-area-orchestrator-rag.svg',
+];
+
+const VIBE_CODING_SHARED_ASSET_FILENAMES = [
+    'step-01-antigravity-workspace.png',
+    'step-01b-antigravity-accept-run.png',
+];
 
 export const BRAIN_STUDIO_PARA_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt' | 'lastEditedTime'> = {
     id: BRAIN_STUDIO_PARA_BOOK_ID,
-    title: 'สร้างสมองที่ 2 (P.A.R.A.) ยุคใหม่ด้วย AI Agents: บริหารสมองให้มีไว้คิด ไม่ได้มีไว้จำ พร้อมพิมพ์เขียว BrainStudio, AGENTS.md และ SKILL.md',
+    title: 'ระบบปฏิบัติการสมอง 3 ชั้นบน Google Antigravity IDE (3-Brain OS)',
     status: 'Reviewing',
     theme:
-        'คู่มือปฏิบัติการสร้างสมองที่ 2 ยุค AI สำหรับผู้ประกอบการคนเดียว: สถาปัตยกรรม Inbox + P.A.R.A. และ Master Context, ถอดรหัส 7 บุคลิก AI Agent ประจำ BrainStudio 2.0, สูตรเขียน Prompt ระดับโปรดักชัน 5 ชั้น, ถอดเข็มทิศชีวิต-Brand Bible-SOP, คู่มือเขียน AGENTS.md และ SKILL.md พร้อมแจกชุด Prompt 5 ขั้นตอนสั่ง AI สร้างระบบเอง',
+        'คู่มือผู้เริ่มต้นถึงระดับ CEO: ใช้ Google Antigravity IDE สร้างสมองที่ 1 เก็บความจำและไอเดีย (Inbox + P.A.R.A.), สมองที่ 2 ระดับเถ้าแก่ เอาความรู้และไอเดียไปผลิตงานจริง (Project Agents + AGENTS.md + SKILL.md) และสมองที่ 3 ระดับ CEO สร้างงานอย่างมีระบบแบบแผน (Area Orchestrator + RAG)',
     audience:
-        'ผู้ประกอบการคนเดียว (OnePersonCEO), เจ้าของแบรนด์, ฟรีแลนซ์, นักเขียน และผู้บริหารที่ต้องการเคลียร์สมอง จัดระเบียบความรู้ และใช้ AI Agents ทำงานแทนอย่างเป็นระบบโดยไม่ต้องเรียนจบสายโปรแกรมเมอร์',
-    tone: 'Pragmatic Veteran — กระชับ จริงใจ เหมือนรุ่นพี่ในสนามธุรกิจเปิดหลังบ้านให้ดูจริง พร้อม Prompt แม่แบบ AGENTS.md / SKILL.md และขั้นตอนที่ลงมือทำตามได้ทันที',
+        'ผู้ประกอบการคนเดียว (OnePersonCEO), เจ้าของแบรนด์, ฟรีแลนซ์, นักเขียน และผู้บริหารที่ไม่ใช่สายโปรแกรมเมอร์ แต่อยากใช้ Google Antigravity IDE เชื่อมสมองทั้ง 3 ชั้นตั้งแต่เก็บไอเดีย ผลิตงานขายจริง ยันคุมระบบแบบ CEO',
+    tone: 'Pragmatic Veteran — กระชับ จริงใจ เหมือนรุ่นพี่ในสนามธุรกิจ 25+ ปีเปิดหลังบ้านให้ดูจริง พร้อมแผนภาพ 3-Brain OS แม่แบบ AGENTS.md / SKILL.md และชุดคำสั่ง Google Antigravity IDE ที่ลงมือทำตามได้ทันที',
     coverImageUrl: BRAIN_STUDIO_PARA_COVER_URL,
     backCoverUrl: null,
     extraInfo: {
-        roleOfBook: 'Book 5 — AI Second Brain & Agent Architecture Playbook (OnePersonCEO)',
+        roleOfBook: 'Book 5 — 3-Brain Operating System on Google Antigravity IDE (OnePersonCEO)',
         coreMessage:
-            'สมองมนุษย์มีไว้คิดและตัดสินใจ ไม่ได้มีไว้จำ — เปลี่ยนคลังโน้ต P.A.R.A. ที่เคยเป็นสุสานไฟล์ ให้กลายเป็นสมองปฏิบัติการที่มี AI Agents 7 บุคลิกพร้อมรัฐธรรมนูญ AGENTS.md และคู่มือ SKILL.md ทำงานแทนคุณทุกวัน',
+            'สร้างสมองทั้ง 3 ชั้นในโรงงานเดียวด้วย Google Antigravity IDE: สมองที่ 1 เคลียร์หัวเก็บความจำ-ไอเดียลง Inbox + P.A.R.A. และคุมเข็มทิศ 20%, สมองที่ 2 ระดับเถ้าแก่เอาความรู้และไอเดียไปผลิตอีบุ๊ก-คอร์ส-คอนเทนต์จริงใต้ AGENTS.md + SKILL.md, และสมองที่ 3 ระดับ CEO เลื่อนขั้นงานที่นิ่งแล้วเป็น Area Orchestrator + คลังความจำ RAG คุมทั้งธุรกิจอย่างมีระบบแบบแผน',
         antiGoals:
-            'ไม่สอนจดโน้ตสวยงามแล้วทิ้งไว้เฉยๆ และไม่สอนเขียนโค้ดเชิงทฤษฎีสำหรับวิศวกรซอฟต์แวร์ แต่สอนสถาปัตยกรรมและชุดคำสั่งจริงที่เจ้าของธุรกิจนำไปสร้างและใช้งานได้ทันที',
+            'ไม่สอนจดโน้ตสวยงามแล้วทิ้งเป็นสุสานไฟล์ และไม่สอนเขียนโค้ดเชิงทฤษฎีสำหรับวิศวกรซอฟต์แวร์ แต่สอนพิมพ์เขียวสร้างและเดินเครื่องระบบสมอง 3 ชั้นบน Google Antigravity IDE ที่เจ้าของธุรกิจคนเดียวใช้งานได้จริงทุกวัน',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
     },
 };
@@ -54,13 +68,18 @@ export const BRAIN_STUDIO_PARA_CHAPTERS: SeedBookChapterData[] = [
     BRAIN_STUDIO_PARA_CH6,
     BRAIN_STUDIO_PARA_CH7,
     BRAIN_STUDIO_PARA_CH8,
+    BRAIN_STUDIO_PARA_CH9,
+    BRAIN_STUDIO_PARA_CH10,
+    BRAIN_STUDIO_PARA_CH11,
+    BRAIN_STUDIO_PARA_CH12,
 ];
 
 const CHAPTER_CTA_PRESET_MAP: Record<number, string[]> = {
-    2: ['ebooks'],
-    5: ['ceo2'],
-    7: ['consult'],
-    8: ['ceo2', 'articles'],
+    3: ['ebooks'],
+    6: ['ceo2'],
+    9: ['ceo2'],
+    11: ['consult'],
+    12: ['ceo2', 'articles'],
 };
 
 async function buildPresetCtaHtml(presetId: string): Promise<string> {
@@ -103,22 +122,43 @@ export async function attachBrainStudioParaCtas(chapterNo: number, content: stri
 
 export async function syncBrainStudioParaImagesToUploads(dbDir: string): Promise<number> {
     const uploadsDir = path.dirname(dbDir);
-    const sourceDir = path.resolve(dbDir, '..', '..', 'images', 'brain-studio-para');
-    if (!existsSync(sourceDir)) return 0;
+    const relSourceDir = path.resolve(dbDir, '..', '..', 'images', 'brain-studio-para');
+    const sourceDir = existsSync(relSourceDir)
+        ? relSourceDir
+        : path.join(process.cwd(), 'public', 'images', 'brain-studio-para');
+
+    const relVibeDir = path.resolve(dbDir, '..', '..', 'images', 'vibe-coding-content-book');
+    const vibeSourceDir = existsSync(relVibeDir)
+        ? relVibeDir
+        : path.join(process.cwd(), 'public', 'images', 'vibe-coding-content-book');
 
     if (!existsSync(uploadsDir)) {
         await mkdir(uploadsDir, { recursive: true });
     }
 
     let copied = 0;
-    for (const filename of BRAIN_STUDIO_PARA_ASSET_FILENAMES) {
-        const src = path.join(sourceDir, filename);
-        const dest = path.join(uploadsDir, filename);
-        if (existsSync(src) && !existsSync(dest)) {
-            await copyFile(src, dest);
-            copied++;
+    if (existsSync(sourceDir)) {
+        for (const filename of BRAIN_STUDIO_PARA_ASSET_FILENAMES) {
+            const src = path.join(sourceDir, filename);
+            const dest = path.join(uploadsDir, filename);
+            if (existsSync(src) && !existsSync(dest)) {
+                await copyFile(src, dest);
+                copied++;
+            }
         }
     }
+
+    if (existsSync(vibeSourceDir)) {
+        for (const filename of VIBE_CODING_SHARED_ASSET_FILENAMES) {
+            const src = path.join(vibeSourceDir, filename);
+            const dest = path.join(uploadsDir, filename);
+            if (existsSync(src) && !existsSync(dest)) {
+                await copyFile(src, dest);
+                copied++;
+            }
+        }
+    }
+
     return copied;
 }
 
@@ -262,6 +302,216 @@ export async function runBrainStudioParaBookSeedMigration(dbDir: string): Promis
         applied: true,
         projectId: BRAIN_STUDIO_PARA_BOOK_ID,
         createdChapterCount,
+        copiedAssetsCount,
+    };
+}
+
+export interface BrainStudioParaV2Result {
+    applied: boolean;
+    reason?: string;
+    projectId: string;
+    createdChapterCount: number;
+    updatedChapterCount: number;
+    skippedCustomEdits: string[];
+    copiedAssetsCount: number;
+}
+
+/**
+ * Idempotent v2 migration to upgrade Book 5 to the 13-chapter
+ * "ระบบปฏิบัติการสมอง 3 ชั้นบน Google Antigravity IDE (3-Brain OS)"
+ * without ever overwriting custom user edits.
+ */
+export async function runBrainStudioParaBookV2Migration(dbDir: string): Promise<BrainStudioParaV2Result> {
+    const migrationsFile = path.join(dbDir, 'migrations_state.json');
+    const projectsFile = path.join(dbDir, 'projects.json');
+    const chaptersIndexFile = path.join(dbDir, 'chapters_index.json');
+    const chaptersDir = path.join(dbDir, 'chapters');
+
+    if (!existsSync(dbDir)) {
+        await mkdir(dbDir, { recursive: true });
+    }
+    if (!existsSync(chaptersDir)) {
+        await mkdir(chaptersDir, { recursive: true });
+    }
+
+    let migrationState: Record<string, any> = {};
+    try {
+        if (existsSync(migrationsFile)) {
+            migrationState = JSON.parse(await readFile(migrationsFile, 'utf-8')) || {};
+        }
+    } catch {
+        migrationState = {};
+    }
+
+    if (migrationState[BRAIN_STUDIO_PARA_MIGRATION_V2_KEY]) {
+        return {
+            applied: false,
+            reason: 'already_applied_v2',
+            projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+            createdChapterCount: 0,
+            updatedChapterCount: 0,
+            skippedCustomEdits: [],
+            copiedAssetsCount: 0,
+        };
+    }
+
+    const copiedAssetsCount = await syncBrainStudioParaImagesToUploads(dbDir);
+    const v1AppliedAt: string | undefined = migrationState[BRAIN_STUDIO_PARA_MIGRATION_V1_KEY]?.appliedAt;
+
+    const now = new Date().toISOString();
+    const projects = await readJsonArraySafe<Project>(projectsFile);
+    const existingProjIdx = projects.findIndex((p) => p.id === BRAIN_STUDIO_PARA_BOOK_ID);
+
+    if (existingProjIdx < 0) {
+        const newProject: Project = {
+            ...BRAIN_STUDIO_PARA_PROJECT_TEMPLATE,
+            lastEditedTime: now,
+            createdAt: now,
+            updatedAt: now,
+        };
+        await writeFile(projectsFile, JSON.stringify([newProject, ...projects], null, 2), 'utf-8');
+    } else {
+        const proj = projects[existingProjIdx];
+        const shouldUpdateProject =
+            !v1AppliedAt ||
+            proj.updatedAt === v1AppliedAt ||
+            proj.title.startsWith('สร้างสมองที่ 2 (P.A.R.A.) ยุคใหม่ด้วย AI Agents');
+
+        if (shouldUpdateProject) {
+            projects[existingProjIdx] = {
+                ...proj,
+                title: BRAIN_STUDIO_PARA_PROJECT_TEMPLATE.title,
+                theme: BRAIN_STUDIO_PARA_PROJECT_TEMPLATE.theme,
+                audience: BRAIN_STUDIO_PARA_PROJECT_TEMPLATE.audience,
+                tone: BRAIN_STUDIO_PARA_PROJECT_TEMPLATE.tone,
+                coverImageUrl: proj.coverImageUrl || BRAIN_STUDIO_PARA_COVER_URL,
+                backCoverUrl:
+                    proj.backCoverUrl !== undefined ? proj.backCoverUrl : BRAIN_STUDIO_PARA_PROJECT_TEMPLATE.backCoverUrl,
+                extraInfo: {
+                    ...(proj.extraInfo || {}),
+                    ...BRAIN_STUDIO_PARA_PROJECT_TEMPLATE.extraInfo,
+                },
+                lastEditedTime: now,
+                updatedAt: now,
+            };
+            await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
+        }
+    }
+
+    const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
+    let createdChapterCount = 0;
+    let updatedChapterCount = 0;
+    const skippedCustomEdits: string[] = [];
+
+    for (const seedChap of BRAIN_STUDIO_PARA_CHAPTERS) {
+        const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
+        const contentWithCtas = await attachBrainStudioParaCtas(seedChap.chapterNo, seedChap.content);
+        const cleanedContent = sanitizeBookContent(contentWithCtas);
+        const cleanedTakeaways = sanitizeBookContent(seedChap.keyTakeaways);
+        const cleanedTerminology = sanitizeBookContent(seedChap.keyTerminology);
+
+        let savedChapter: Chapter;
+
+        if (!existsSync(chapterFilePath)) {
+            const chapterRecord: Chapter = {
+                id: seedChap.id,
+                projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+                title: seedChap.title,
+                chapterNo: seedChap.chapterNo,
+                status: 'Reviewing',
+                content: cleanedContent,
+                hasContent: Boolean(cleanedContent.trim()),
+                keyTakeaways: cleanedTakeaways,
+                keyTerminology: cleanedTerminology,
+                createdAt: now,
+                updatedAt: now,
+            };
+
+            await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
+            createdChapterCount++;
+            savedChapter = chapterRecord;
+        } else {
+            let existing: Chapter | null = null;
+            try {
+                existing = JSON.parse(await readFile(chapterFilePath, 'utf-8')) as Chapter;
+            } catch {
+                existing = null;
+            }
+
+            if (existing && v1AppliedAt && existing.updatedAt === v1AppliedAt) {
+                const updatedChapter: Chapter = {
+                    ...existing,
+                    projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+                    title: seedChap.title,
+                    chapterNo: seedChap.chapterNo,
+                    content: cleanedContent,
+                    hasContent: Boolean(cleanedContent.trim()),
+                    keyTakeaways: cleanedTakeaways,
+                    keyTerminology: cleanedTerminology,
+                    updatedAt: now,
+                };
+                await writeFile(chapterFilePath, JSON.stringify(updatedChapter, null, 2), 'utf-8');
+                updatedChapterCount++;
+                savedChapter = updatedChapter;
+            } else {
+                skippedCustomEdits.push(seedChap.id);
+                savedChapter = existing || {
+                    id: seedChap.id,
+                    projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+                    title: seedChap.title,
+                    chapterNo: seedChap.chapterNo,
+                    status: 'Reviewing',
+                    content: '',
+                    hasContent: false,
+                    updatedAt: now,
+                };
+            }
+        }
+
+        const idxEntry = index.find((item) => item.id === seedChap.id);
+        const actualHasContent =
+            savedChapter.hasContent !== undefined ? savedChapter.hasContent : Boolean(savedChapter.content?.trim());
+        const actualUpdatedAt = savedChapter.updatedAt || now;
+
+        if (!idxEntry) {
+            index.push({
+                id: seedChap.id,
+                projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+                chapterNo: savedChapter.chapterNo,
+                title: savedChapter.title,
+                status: savedChapter.status || 'Reviewing',
+                hasContent: actualHasContent,
+                updatedAt: actualUpdatedAt,
+            });
+        } else {
+            idxEntry.projectId = BRAIN_STUDIO_PARA_BOOK_ID;
+            idxEntry.chapterNo = savedChapter.chapterNo;
+            idxEntry.title = savedChapter.title;
+            idxEntry.status = savedChapter.status || idxEntry.status;
+            idxEntry.hasContent = actualHasContent;
+            idxEntry.updatedAt = actualUpdatedAt;
+        }
+    }
+
+    await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
+
+    migrationState[BRAIN_STUDIO_PARA_MIGRATION_V2_KEY] = {
+        appliedAt: now,
+        projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+        createdChapterCount,
+        updatedChapterCount,
+        skippedCustomEdits,
+        copiedAssetsCount,
+        totalChapters: BRAIN_STUDIO_PARA_CHAPTERS.length,
+    };
+    await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
+
+    return {
+        applied: true,
+        projectId: BRAIN_STUDIO_PARA_BOOK_ID,
+        createdChapterCount,
+        updatedChapterCount,
+        skippedCustomEdits,
         copiedAssetsCount,
     };
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import {
   Presentation,
   Save,
@@ -14,7 +15,8 @@ import {
   Copy,
   Trash2,
   Sparkles,
-  BookOpen,
+  Gamepad2,
+  type LucideIcon,
 } from 'lucide-react'
 import type { CourseProject } from '@/lib/courseStudioTypes'
 import OutlineTab from './components/OutlineTab'
@@ -22,7 +24,6 @@ import SlideDeckTab from './components/SlideDeckTab'
 import SalesLaunchTab from './components/SalesLaunchTab'
 import StarterKitTab from './components/StarterKitTab'
 import TeachingKitTab from './components/TeachingKitTab'
-import ConvertToEbookModal from './components/ConvertToEbookModal'
 
 type StudioTab = 'outline' | 'slides' | 'sales' | 'starter-kit' | 'teaching-kit'
 
@@ -48,7 +49,6 @@ export default function CourseStudioClient({
   const [newBigIdea, setNewBigIdea] = useState('')
   const [newMode, setNewMode] = useState<'clone-prototype' | 'blank'>('clone-prototype')
   const [creating, setCreating] = useState(false)
-  const [showConvertEbookModal, setShowConvertEbookModal] = useState(false)
 
   const activeCourse =
     courses.find((c) => c.id === activeId) || courses[0]
@@ -140,7 +140,7 @@ export default function CourseStudioClient({
     )
   }
 
-  const tabs: { id: StudioTab; label: string; icon: any; count?: number }[] = [
+  const tabs: { id: StudioTab; label: string; icon: LucideIcon; count?: number }[] = [
     {
       id: 'outline',
       label: 'Course Outline',
@@ -199,6 +199,15 @@ export default function CourseStudioClient({
 
         {/* Course Selector + Actions */}
         <div className="flex flex-wrap items-center gap-2">
+          {activeCourse?.id === 'course-three-brain-os-academy' && (
+            <Link
+              href="/three-brain-academy?mode=presenter"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors"
+            >
+              <Gamepad2 size={14} /> เปิดห้องเรียน Interactive (Presenter)
+            </Link>
+          )}
+
           <select
             value={activeCourse.id}
             onChange={(e) => setActiveId(e.target.value)}
@@ -219,15 +228,6 @@ export default function CourseStudioClient({
             <Plus size={14} /> คอร์สใหม่
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowConvertEbookModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-700 cursor-pointer transition-colors"
-            title="แปลงโครงสร้างและสไลด์คอร์สนี้เป็นโปรเจกต์ E-book Draft ใน Ebook Creator Studio"
-          >
-            <BookOpen size={14} /> แปลงเป็น E-book
-          </button>
-
           {courses.length > 1 && (
             <button
               type="button"
@@ -243,13 +243,12 @@ export default function CourseStudioClient({
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              savedToast
-                ? 'bg-emerald-600 text-white'
-                : dirty
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
-                  : 'bg-slate-900 hover:bg-slate-800 text-white'
-            }`}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${savedToast
+              ? 'bg-emerald-600 text-white'
+              : dirty
+                ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                : 'bg-slate-900 hover:bg-slate-800 text-white'
+              }`}
           >
             {savedToast ? (
               <>
@@ -275,21 +274,19 @@ export default function CourseStudioClient({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                isActive
-                  ? 'bg-white text-blue-700 shadow-xs border border-blue-100'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${isActive
+                ? 'bg-white text-blue-700 shadow-xs border border-blue-100'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                }`}
             >
               <Icon size={14} className={isActive ? 'text-blue-600' : 'text-slate-400'} />
               <span>{tab.label}</span>
               {typeof tab.count === 'number' && (
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                    isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'bg-slate-200/80 text-slate-600'
-                  }`}
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isActive
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'bg-slate-200/80 text-slate-600'
+                    }`}
                 >
                   {tab.count}
                 </span>
@@ -370,11 +367,10 @@ export default function CourseStudioClient({
                 <button
                   type="button"
                   onClick={() => setNewMode('clone-prototype')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    newMode === 'clone-prototype'
-                      ? 'border-blue-600 bg-blue-50/50'
-                      : 'border-slate-200 hover:bg-slate-50'
-                  }`}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${newMode === 'clone-prototype'
+                    ? 'border-blue-600 bg-blue-50/50'
+                    : 'border-slate-200 hover:bg-slate-50'
+                    }`}
                 >
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Copy size={13} className="text-blue-600" /> คัดลอกจากต้นแบบ Flagship
@@ -386,11 +382,10 @@ export default function CourseStudioClient({
                 <button
                   type="button"
                   onClick={() => setNewMode('blank')}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    newMode === 'blank'
-                      ? 'border-blue-600 bg-blue-50/50'
-                      : 'border-slate-200 hover:bg-slate-50'
-                  }`}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${newMode === 'blank'
+                    ? 'border-blue-600 bg-blue-50/50'
+                    : 'border-slate-200 hover:bg-slate-50'
+                    }`}
                 >
                   <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Plus size={13} className="text-slate-600" /> เริ่มจากโครงเปล่า
@@ -420,14 +415,6 @@ export default function CourseStudioClient({
             </div>
           </form>
         </div>
-      )}
-
-      {/* Convert Course to E-book Draft Modal */}
-      {showConvertEbookModal && (
-        <ConvertToEbookModal
-          course={activeCourse}
-          onClose={() => setShowConvertEbookModal(false)}
-        />
       )}
     </div>
   )
