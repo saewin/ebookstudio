@@ -51,8 +51,10 @@ import {
 import {
     BRAIN_STUDIO_PARA_MIGRATION_V1_KEY,
     BRAIN_STUDIO_PARA_MIGRATION_V2_KEY,
+    BRAIN_STUDIO_PARA_MIGRATION_V3_KEY,
     runBrainStudioParaBookSeedMigration,
     runBrainStudioParaBookV2Migration,
+    runBrainStudioParaBookV3Migration,
 } from './brainStudioParaBookSeed';
 import {
     OPENSOFT_MANUAL_MIGRATION_V3_KEY,
@@ -837,13 +839,15 @@ async function ensureBrainStudioParaBookSeed(): Promise<void> {
             try {
                 await runBrainStudioParaBookSeedMigration(DB_DIR);
                 await runBrainStudioParaBookV2Migration(DB_DIR);
+                await runBrainStudioParaBookV3Migration(DB_DIR);
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
                     if (
                         parsed &&
                         parsed[BRAIN_STUDIO_PARA_MIGRATION_V1_KEY] &&
-                        parsed[BRAIN_STUDIO_PARA_MIGRATION_V2_KEY]
+                        parsed[BRAIN_STUDIO_PARA_MIGRATION_V2_KEY] &&
+                        parsed[BRAIN_STUDIO_PARA_MIGRATION_V3_KEY]
                     ) {
                         brainStudioParaDoneInMemory = true;
                     }
