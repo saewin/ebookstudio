@@ -7,11 +7,14 @@ import type { SeedBookChapterData } from './books/profitEngine/types';
 import { OPENSOFT_MANUAL_CH0 } from './books/opensoftManual/ch0';
 import { OPENSOFT_MANUAL_CH1 } from './books/opensoftManual/ch1';
 import { OPENSOFT_MANUAL_CH2 } from './books/opensoftManual/ch2';
+import { OPENSOFT_MANUAL_CH3 } from './books/opensoftManual/ch3';
+import { OPENSOFT_MANUAL_CH4 } from './books/opensoftManual/ch4';
 
 export const OPENSOFT_MANUAL_BOOK_ID = '2026os01-1800-4000-9000-000000000001';
 export const OPENSOFT_MANUAL_MIGRATION_V1_KEY = 'opensoft_manual_book_seed_v1';
 export const OPENSOFT_MANUAL_MIGRATION_V2_KEY = 'opensoft_manual_book_seed_v2_blurred_screenshots';
 export const OPENSOFT_MANUAL_MIGRATION_V3_KEY = 'opensoft_manual_book_seed_v3_cache_bust';
+export const OPENSOFT_MANUAL_MIGRATION_V4_KEY = 'opensoft_manual_book_seed_v4_ch3_ch4';
 export const OPENSOFT_MANUAL_COVER_URL = '/api/uploads/opensoft-manual-cover.png?v=2';
 
 export const OPENSOFT_MANUAL_ASSET_FILENAMES = [
@@ -38,6 +41,17 @@ export const OPENSOFT_MANUAL_ASSET_FILENAMES = [
     'opensoft-manual-apm140.png',
     'opensoft-manual-apm150.png',
     'opensoft-manual-apm136.png',
+    'opensoft-manual-sys3-flow.png',
+    'opensoft-manual-sys4-flow.png',
+    'opensoft-manual-apm260c.png',
+    'opensoft-manual-apm270c.png',
+    'opensoft-manual-apm210c.png',
+    'opensoft-manual-app210c.png',
+    'opensoft-manual-apq110c.png',
+    'opensoft-manual-apr310c.png',
+    'opensoft-manual-apr320c.png',
+    'opensoft-manual-apr330c.png',
+    'opensoft-manual-apr380c.png',
 ];
 
 export const OPENSOFT_MANUAL_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt' | 'lastEditedTime'> = {
@@ -45,7 +59,7 @@ export const OPENSOFT_MANUAL_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'upda
     title: 'คู่มือการใช้งานระบบบัญชีและการผลิต OpSoft ครบ 18 ระบบ',
     status: 'Reviewing',
     theme:
-        'คู่มือปฏิบัติงานฉบับมาตรฐานครบทั้ง 18 ระบบของ OpSoft (opensoft.aimar.cloud) — เน้นแผนภาพ Flow การทำงาน ขั้นตอนหน้าจอบันทึกข้อมูลหลักทีละขั้นพร้อมภาพหน้าจอจริง และตารางสรุปรายงานตรวจสอบประจำวัน (ฉบับต้นแบบนำร่อง: บทนำ + ระบบ 1 กำหนดค่าเริ่มต้น + ระบบ 2 จัดซื้อและรับสินค้า)',
+        'คู่มือปฏิบัติงานฉบับมาตรฐานครบทั้ง 18 ระบบของ OpSoft (opensoft.aimar.cloud) — เน้นแผนภาพ Flow การทำงาน ขั้นตอนหน้าจอบันทึกข้อมูลหลักทีละขั้นพร้อมภาพหน้าจอจริง และตารางสรุปรายงานตรวจสอบประจำวัน (บทนำ + ระบบ 1–4: ตั้งค่าระบบ, จัดซื้อและรับสินค้า, ตั้งเบิกและจ่ายเงิน, เจ้าหนี้การค้า)',
     audience:
         'พนักงานปฏิบัติงานทุกแผนก (จัดซื้อ คลังสินค้า ขาย ทะเบียน การเงิน บัญชี ภาษี) หัวหน้าแผนก และผู้บริหารที่ใช้งานระบบ OpSoft',
     tone: 'คู่มือปฏิบัติงานมืออาชีพ — กระชับ ชัดเจน เป็นลำดับขั้น อ้างอิงชื่อเมนูและปุ่มจริงบนหน้าจอภาษาไทย 100%',
@@ -64,6 +78,8 @@ export const OPENSOFT_MANUAL_CHAPTERS: SeedBookChapterData[] = [
     OPENSOFT_MANUAL_CH0,
     OPENSOFT_MANUAL_CH1,
     OPENSOFT_MANUAL_CH2,
+    OPENSOFT_MANUAL_CH3,
+    OPENSOFT_MANUAL_CH4,
 ];
 
 export async function syncOpensoftManualImagesToUploads(
@@ -137,10 +153,10 @@ export async function runOpensoftManualBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[OPENSOFT_MANUAL_MIGRATION_V3_KEY]) {
+    if (migrationState[OPENSOFT_MANUAL_MIGRATION_V4_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v3',
+            reason: 'already_applied_v4',
             projectId: OPENSOFT_MANUAL_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -198,17 +214,33 @@ export async function runOpensoftManualBookSeedMigration(
             createdChapterCount++;
         } else {
             // Bust browser 1-year immutable cache on /api/uploads/opensoft-manual-*.png without overwriting user prose
+            // Also surgically update ch0 TOC status for Chapters 3 & 4 if still marked pending
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 if (existing.content) {
-                    const busted = existing.content.replace(
+                    let updatedContent = existing.content.replace(
                         /(\/api\/uploads\/opensoft-manual-[a-z0-9-]+\.png)(?!\?v=2)/g,
                         '$1?v=2'
                     );
-                    if (busted !== existing.content) {
+                    if (seedChap.id === OPENSOFT_MANUAL_CH0.id) {
+                        updatedContent = updatedContent
+                            .replace(
+                                'ได้จัดทำ **บทนำ + บทที่ 1–2** เสร็จสมบูรณ์พร้อมภาพหน้าจอจริง',
+                                'ได้จัดทำ **บทนำ + บทที่ 1–4** เสร็จสมบูรณ์พร้อมภาพหน้าจอจริงที่เบลอข้อมูลส่วนบุคคลแล้ว'
+                            )
+                            .replace(
+                                '| บทที่ 3 | ระบบตั้งเบิกและจ่ายเงิน | เตรียมจัดทำเฟสถัดไป |',
+                                '| บทที่ 3 | ระบบตั้งเบิกและจ่ายเงิน (4 หน้าจอบันทึก + 3 รายงานประจำวัน) | **พร้อมใช้งาน** |'
+                            )
+                            .replace(
+                                '| บทที่ 4 | ระบบเจ้าหนี้การค้า | เตรียมจัดทำเฟสถัดไป |',
+                                '| บทที่ 4 | ระบบเจ้าหนี้การค้า (1 หน้าจอสอบถาม 11 มุมมอง + 8 รายงาน) | **พร้อมใช้งาน** |'
+                            );
+                    }
+                    if (updatedContent !== existing.content) {
                         await writeFile(
                             chapterFilePath,
-                            JSON.stringify({ ...existing, content: busted, updatedAt: now }, null, 2),
+                            JSON.stringify({ ...existing, content: updatedContent, updatedAt: now }, null, 2),
                             'utf-8'
                         );
                     }
@@ -242,7 +274,11 @@ export async function runOpensoftManualBookSeedMigration(
         appliedAt: now,
         projectId: OPENSOFT_MANUAL_BOOK_ID,
     };
-    migrationState[OPENSOFT_MANUAL_MIGRATION_V3_KEY] = {
+    migrationState[OPENSOFT_MANUAL_MIGRATION_V3_KEY] = migrationState[OPENSOFT_MANUAL_MIGRATION_V3_KEY] || {
+        appliedAt: now,
+        projectId: OPENSOFT_MANUAL_BOOK_ID,
+    };
+    migrationState[OPENSOFT_MANUAL_MIGRATION_V4_KEY] = {
         appliedAt: now,
         projectId: OPENSOFT_MANUAL_BOOK_ID,
         createdChapterCount,

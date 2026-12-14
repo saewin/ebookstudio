@@ -57,7 +57,7 @@ import {
     runBrainStudioParaBookV3Migration,
 } from './brainStudioParaBookSeed';
 import {
-    OPENSOFT_MANUAL_MIGRATION_V3_KEY,
+    OPENSOFT_MANUAL_MIGRATION_V4_KEY,
     runOpensoftManualBookSeedMigration,
 } from './opensoftManualBookSeed';
 import {
@@ -871,7 +871,7 @@ async function ensureOpensoftManualBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[OPENSOFT_MANUAL_MIGRATION_V3_KEY]) {
+                    if (parsed && parsed[OPENSOFT_MANUAL_MIGRATION_V4_KEY]) {
                         opensoftManualDoneInMemory = true;
                     }
                 }
