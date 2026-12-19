@@ -10,6 +10,18 @@ import {
     MINIMALIST_CH6_AI_LEVERAGE,
     MINIMALIST_CH7_REAL_LIFE_EXECUTION,
 } from './books/minimalistSelfpreneur/newChapters';
+import {
+    MINIMALIST_PART1_ASSETS,
+    MINIMALIST_PART1_CHAPTERS,
+} from './books/minimalistSelfpreneur/part1Chapters';
+import {
+    MINIMALIST_PART2_ASSETS,
+    MINIMALIST_PART2_CHAPTERS,
+} from './books/minimalistSelfpreneur/part2Chapters';
+import {
+    MINIMALIST_PART3_ASSETS,
+    MINIMALIST_PART3_CHAPTERS,
+} from './books/minimalistSelfpreneur/part3Chapters';
 
 export const MINIMALIST_SELFPRENEUR_BOOK_ID = '5d8a4b21-7e3c-4f90-b128-9c6e2f4a2025';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V1_KEY = 'minimalist_selfpreneur_epub_import_v1';
@@ -23,10 +35,14 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY = 'minimalist_selfpreneur_t
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY = 'minimalist_selfpreneur_front_cover_tones_v9';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY = 'minimalist_selfpreneur_links_b1kit_sync_v10';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY = 'minimalist_selfpreneur_b1kit_desc_v11';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V12_PART1_KEY = 'minimalist_selfpreneur_bestseller_v12_part1';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V13_PART2_KEY = 'minimalist_selfpreneur_bestseller_v13_part2';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V14_FINAL_KEY = 'minimalist_selfpreneur_bestseller_v14_final';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY = 'minimalist_selfpreneur_bestseller_v15_readability_polish';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
-export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v6.png';
-export const MINIMALIST_COVER_BACK_FILE = 'minimalist-cover-back-minimal-v5.png';
+export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v7.png';
+export const MINIMALIST_COVER_BACK_FILE = 'minimalist-cover-back-minimal-v6.png';
 export const MINIMALIST_COVER_FRONT_URL = `/api/uploads/${MINIMALIST_COVER_FRONT_FILE}`;
 export const MINIMALIST_COVER_BACK_URL = `/api/uploads/${MINIMALIST_COVER_BACK_FILE}`;
 
@@ -39,28 +55,21 @@ interface Book1SeedChapter {
     keyTerminology?: string;
 }
 
+const PART1_CHAPTER_IDS = new Set(MINIMALIST_PART1_CHAPTERS.map((c) => c.id));
+const PART2_CHAPTER_IDS = new Set(MINIMALIST_PART2_CHAPTERS.map((c) => c.id));
+const PART3_CHAPTER_IDS = new Set(MINIMALIST_PART3_CHAPTERS.map((c) => c.id));
+
 function getOrderedBook1Chapters(): Book1SeedChapter[] {
-    const base = minimalistBookData.chapters.map((c) => ({
-        id: c.id,
-        chapterNo: c.id === 'ms-ch6-conclusion' ? 8 : c.chapterNo,
-        title: c.title,
-        content: c.content || '',
-        keyTakeaways: '',
-        keyTerminology: '',
-    }));
-
-    const preConclusion = base.filter((c) => c.id !== 'ms-ch6-conclusion');
-    const conclusion = base.find((c) => c.id === 'ms-ch6-conclusion');
-
-    const result: Book1SeedChapter[] = [
-        ...preConclusion,
-        MINIMALIST_CH6_AI_LEVERAGE,
-        MINIMALIST_CH7_REAL_LIFE_EXECUTION,
-    ];
-    if (conclusion) {
-        result.push({ ...conclusion, chapterNo: 8 });
-    }
-    return result.sort((a, b) => a.chapterNo - b.chapterNo);
+    return [...MINIMALIST_PART1_CHAPTERS, ...MINIMALIST_PART2_CHAPTERS, ...MINIMALIST_PART3_CHAPTERS]
+        .map((c) => ({
+            id: c.id,
+            chapterNo: c.chapterNo,
+            title: c.title,
+            content: c.content || '',
+            keyTakeaways: c.keyTakeaways || '',
+            keyTerminology: c.keyTerminology || '',
+        }))
+        .sort((a, b) => a.chapterNo - b.chapterNo);
 }
 
 export const MINIMALIST_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt' | 'lastEditedTime'> = {
@@ -68,18 +77,18 @@ export const MINIMALIST_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt
     title: 'Minimalist Selfpreneur: สร้างธุรกิจที่เรียบง่ายแต่ทรงพลังด้วย Digital Marketing ในยุค AI',
     status: 'Reviewing',
     theme:
-        'แนวคิดธุรกิจจัดการเดี่ยว (Selfpreneur) ผสาน Minimalism, Digital Marketing (Buyer Persona, Funnel, Keyword, SEO+GEO, Ads, Content), พลังของ AI (Second Brain, RFM), ระบบคานงัดยุค AI และแผนเดินเกมตามจังหวะชีวิตจริง (3 หมุดหมาย · จังหวะรายสัปดาห์ · การทดลองจิ๋ว) เพื่อสร้างธุรกิจที่ไม่เป็นภาระแต่ทำรายได้สม่ำเสมอ',
+        'ฉบับสมบูรณ์ 3 ภาค 12 บท (+ คำนำ & บทสรุป = 14 ส่วน, 21 ภาพประกอบ Swiss-Warm Editorial): แนวคิดธุรกิจจัดการเดี่ยว (Selfpreneur) ผสาน Minimalism, สะพานข้ามฝั่งปลอดภัย, สินค้าตัวเบา & สมการกำไรหนึ่งชิ้น (Unit-First), กฎ 80/20, Digital Marketing (Persona, 12 Brand Archetypes, Funnel, Owned Audience, StoryBrand SB7, SEO+GEO, 5 สูตรคำโฆษณา), คูเมืองมนุษย์ & บทเรียนลูกปัดแอฟริกา, สมองที่สอง P.A.R.A. + 4+1 AI + RFM 12 กลุ่ม, คานงัด & เงินสด 4 กอง, พลังแห่งปัจจุบันขณะ & จิตวิทยาคน Introvert, จังหวะชีวิตจริง และ 5 พิมพ์เขียวคนไทย — อ่านได้ตลอด 10–20 ปีไม่ล้าสมัย',
     audience:
-        'มนุษย์เงินเดือนที่อยากเป็นนายตัวเอง, ผู้ประกอบการคนเดียว (One-Person Business) และเจ้าของ SME ที่ต้องการลดความซับซ้อน เพิ่มกำไร และมีอิสระในการใช้ชีวิต',
-    tone: 'Warm Pragmatic Mentor — อบอุ่น จริงใจ กลั่นจากประสบการณ์ตรง อ่านง่ายและลงมือทำได้จริง',
+        'มนุษย์เงินเดือนที่อยากสร้างสะพานปลอดภัย, ฟรีแลนซ์และสาย Introvert ที่อยากเลิกขายเวลา, ผู้ประกอบการคนเดียว (One-Person Business) และเจ้าของ SME ที่ต้องการลดขนาดเพื่อเพิ่มกำไรและมีอิสระในการใช้ชีวิต',
+    tone: 'Warm Pragmatic Mentor — อบอุ่น จริงใจ กลั่นจากประสบการณ์ตรงกว่า 25 ปี อ่านง่ายและลงมือทำได้จริง',
     coverImageUrl: MINIMALIST_COVER_FRONT_URL,
     backCoverUrl: MINIMALIST_COVER_BACK_URL,
     extraInfo: {
-        roleOfBook: 'Book 1 of Selfpreneur Trilogy (Evergreen Expanded Edition — 9 Chapters)',
+        roleOfBook: 'Book 1 of Selfpreneur Trilogy (Evergreen Bestseller Complete Edition — 12 Chapters + 21 Visuals)',
         coreMessage:
-            'ลดทอนความยุ่งยากด้วย Minimalism เพิ่มพูนความรู้สู่ธุรกิจจัดการเดี่ยว เปิดทางความยั่งยืนด้วย Digital Marketing ปลดล็อกความกลัวด้วย AI และเดินเกมตามจังหวะชีวิตจริง',
+            'ลดทอนความยุ่งยากด้วย Minimalism เพิ่มพูนความรู้สู่ธุรกิจจัดการเดี่ยว เปิดทางความยั่งยืนด้วย Digital Marketing ปลดล็อกความกลัวด้วย AI และทำอิคิไกอย่างสบายใจในเวลาอันจำกัด',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        importedFrom: 'selfpreneurR1.epub (Evergreen Expanded Edition — Added Ch 6 & Ch 7)',
+        importedFrom: 'selfpreneurR1.epub (Evergreen Bestseller Overhaul v14 Complete Edition)',
     },
 };
 
@@ -182,6 +191,16 @@ export async function syncMinimalistImagesToUploads(dbDir: string): Promise<numb
         }
     }
 
+    // Always sync all 21 Swiss-Warm Editorial assets (Parts 1, 2 & 3) so refreshed PNGs take effect immediately
+    for (const filename of [...MINIMALIST_PART1_ASSETS, ...MINIMALIST_PART2_ASSETS, ...MINIMALIST_PART3_ASSETS]) {
+        const src = path.join(sourceDir, filename);
+        const dest = path.join(uploadsDir, filename);
+        if (existsSync(src)) {
+            await copyFile(src, dest);
+            copied++;
+        }
+    }
+
     // Also write distinct versioned cover filenames so browser/CDN `immutable` cache serves fresh PNGs immediately
     const frontSrc = path.join(sourceDir, 'minimalist-cover-front.png');
     const backSrc = path.join(sourceDir, 'minimalist-cover-back.png');
@@ -242,10 +261,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v11',
+            reason: 'already_applied_v15_polish',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -299,6 +318,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
 
     const v4AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V4_KEY]);
     const v6AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V6_KEY]);
+    const v12Part1AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V12_PART1_KEY]);
+    const v13Part2AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V13_PART2_KEY]);
+    const v14FinalAlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V14_FINAL_KEY]);
+    const v15PolishAlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY]);
     const allChapters = getOrderedBook1Chapters();
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
@@ -306,6 +329,9 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
 
     for (const seedChap of allChapters) {
         const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
+        const isPart1Upgrade = PART1_CHAPTER_IDS.has(seedChap.id);
+        const isPart2Upgrade = PART2_CHAPTER_IDS.has(seedChap.id);
+        const isPart3Upgrade = PART3_CHAPTER_IDS.has(seedChap.id);
         const isNewExtraChapter =
             seedChap.id === MINIMALIST_CH6_AI_LEVERAGE.id ||
             seedChap.id === MINIMALIST_CH7_REAL_LIFE_EXECUTION.id;
@@ -333,7 +359,14 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
-        } else if (!v4AlreadyRan || (!v6AlreadyRan && isNewExtraChapter)) {
+        } else if (
+            !v15PolishAlreadyRan ||
+            (!v12Part1AlreadyRan && isPart1Upgrade) ||
+            (!v13Part2AlreadyRan && isPart2Upgrade) ||
+            (!v14FinalAlreadyRan && isPart3Upgrade) ||
+            !v4AlreadyRan ||
+            (!v6AlreadyRan && isNewExtraChapter)
+        ) {
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 const contentWithCtas = await attachBook1Ctas(seedChap.id, seedChap.content);
@@ -391,7 +424,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 // skip safely
             }
         } else if (isCh4) {
-            // Surgical update of outdated selfpreneur.club link & typo in Ch 4 without touching user edits
+            // Surgical update of outdated selfpreneur.club link, typo & chapterNo shift without touching user edits
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 let patched = existing.content || '';
@@ -406,9 +439,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                         '<a href="https://onepersonceo.com/go/ebooks" target="_blank" rel="noopener noreferrer">https://onepersonceo.com/go/ebooks</a>'
                     )
                     .replace(/https:\/\/selfpreneur\.club\/?/gi, 'https://onepersonceo.com/go/ebooks');
-                if (patched !== (existing.content || '')) {
+                if (patched !== (existing.content || '') || existing.chapterNo !== seedChap.chapterNo) {
                     const updated: Chapter = {
                         ...existing,
+                        chapterNo: seedChap.chapterNo,
                         content: sanitizeBookContent(patched),
                         updatedAt: now,
                     };
@@ -418,15 +452,17 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             } catch {
                 // skip safely
             }
-        } else if (isCh7) {
-            // Surgical append of /go/cases QR CTA box at the end of Ch 7 without touching user edits
+        } else if (isNewExtraChapter) {
+            // Shift chapterNo for Ch 6 -> 7, Ch 7 -> 8 (and preserve /go/cases QR on Ch 8) without overwriting user edits
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
-                const withCases = await attachBook1Ctas(seedChap.id, existing.content || '');
-                if (withCases.trim() !== (existing.content || '').trim()) {
+                const withCases = isCh7 ? await attachBook1Ctas(seedChap.id, existing.content || '') : (existing.content || '');
+                const contentChanged = withCases.trim() !== (existing.content || '').trim();
+                if (contentChanged || existing.chapterNo !== seedChap.chapterNo) {
                     const updated: Chapter = {
                         ...existing,
-                        content: sanitizeBookContent(withCases),
+                        chapterNo: seedChap.chapterNo,
+                        content: contentChanged ? sanitizeBookContent(withCases) : existing.content,
                         updatedAt: now,
                     };
                     await writeFile(chapterFilePath, JSON.stringify(updated, null, 2), 'utf-8');
@@ -436,7 +472,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 // skip safely
             }
         } else if (isCh5) {
-            // Surgical segue & broken paragraph merge only — preserves any custom user edits in Ch 5
+            // Surgical segue, broken paragraph merge & chapterNo shift only — preserves any custom user edits
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 let patched = existing.content || '';
@@ -444,9 +480,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                     patched = patched.replace(OLD_CH5_BRIDGE_FRAGMENT, NEW_CH5_BRIDGE_FRAGMENT);
                 }
                 patched = patched.replace('ตัดสินใจ และ</p>\n\n<p>แก้ปัญหาต่างๆ ได้', 'ตัดสินใจ และแก้ปัญหาต่างๆ ได้');
-                if (patched !== (existing.content || '')) {
+                if (patched !== (existing.content || '') || existing.chapterNo !== seedChap.chapterNo) {
                     const updated: Chapter = {
                         ...existing,
+                        chapterNo: seedChap.chapterNo,
                         content: sanitizeBookContent(patched),
                         updatedAt: now,
                     };
@@ -457,7 +494,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 // skip safely
             }
         } else if (isConclusion) {
-            // Shift chapterNo from 6 -> 8, sync b1-kit CTA copy to live page, and ensure AI casing without wiping user edits
+            // Shift chapterNo to seedChap.chapterNo (9), sync b1-kit CTA copy to live page, and ensure AI casing without wiping user edits
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 let patchedText = (existing.content || '').replace('ส่วนของ Ai ', 'ส่วนของ AI ');
@@ -483,7 +520,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
                 const withCtas = await attachBook1Ctas(seedChap.id, patchedText);
                 const updated: Chapter = {
                     ...existing,
-                    chapterNo: 8,
+                    chapterNo: seedChap.chapterNo,
                     content: sanitizeBookContent(withCtas),
                     updatedAt: now,
                 };
@@ -513,6 +550,14 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         }
     }
 
+    // Keep this book's index entries sorted cleanly by chapterNo while preserving all other projects
+    index.sort((a, b) => {
+        if (a.projectId === MINIMALIST_SELFPRENEUR_BOOK_ID && b.projectId === MINIMALIST_SELFPRENEUR_BOOK_ID) {
+            return (a.chapterNo ?? 0) - (b.chapterNo ?? 0);
+        }
+        return 0;
+    });
+
     await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
 
     for (const key of [
@@ -525,6 +570,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V8_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V9_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V10_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V12_PART1_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V13_PART2_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V14_FINAL_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -533,7 +582,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V11_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,
