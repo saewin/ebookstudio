@@ -24,7 +24,7 @@ import {
 import { PROFIT_ENGINE_BOOK_MIGRATION_V3_KEY, runProfitEngineBookSeedMigration } from './profitEngineBookSeed';
 import { CEO20_BOOK_MIGRATION_V3_KEY, runCeo20BookSeedMigration } from './ceo20BookSeed';
 import {
-    MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY,
+    MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
 } from './minimalistSelfpreneurBookSeed';
 import {
@@ -65,7 +65,7 @@ import {
     runVibeCodingContentBookSeedMigration,
 } from './vibeCodingContentBookSeed';
 import {
-    SAEW_2082_MIGRATION_V1_COMPLETE_KEY,
+    SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY,
     runSaewin2082BookSeedMigration,
 } from './saewin2082BookSeed';
 
@@ -712,7 +712,7 @@ async function ensureMinimalistSelfpreneurBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY]) {
+                    if (parsed && parsed[MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY]) {
                         minimalistMigrationDoneInMemory = true;
                     }
                 }
@@ -926,7 +926,7 @@ async function ensureSaewin2082BookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[SAEW_2082_MIGRATION_V1_COMPLETE_KEY]) {
+                    if (parsed && parsed[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY]) {
                         saewin2082DoneInMemory = true;
                     }
                 }

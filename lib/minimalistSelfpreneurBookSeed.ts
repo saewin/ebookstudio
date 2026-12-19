@@ -39,6 +39,7 @@ export const MINIMALIST_SELFPRENEUR_MIGRATION_V12_PART1_KEY = 'minimalist_selfpr
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V13_PART2_KEY = 'minimalist_selfpreneur_bestseller_v13_part2';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V14_FINAL_KEY = 'minimalist_selfpreneur_bestseller_v14_final';
 export const MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY = 'minimalist_selfpreneur_bestseller_v15_readability_polish';
+export const MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY = 'minimalist_selfpreneur_bestseller_v16_200pages_16sections';
 
 // Distinct versioned filenames bypass `Cache-Control: immutable` on CDN/browsers cleanly
 export const MINIMALIST_COVER_FRONT_FILE = 'minimalist-cover-front-minimal-v7.png';
@@ -77,18 +78,18 @@ export const MINIMALIST_PROJECT_TEMPLATE: Omit<Project, 'createdAt' | 'updatedAt
     title: 'Minimalist Selfpreneur: สร้างธุรกิจที่เรียบง่ายแต่ทรงพลังด้วย Digital Marketing ในยุค AI',
     status: 'Reviewing',
     theme:
-        'ฉบับสมบูรณ์ 3 ภาค 12 บท (+ คำนำ & บทสรุป = 14 ส่วน, 21 ภาพประกอบ Swiss-Warm Editorial): แนวคิดธุรกิจจัดการเดี่ยว (Selfpreneur) ผสาน Minimalism, สะพานข้ามฝั่งปลอดภัย, สินค้าตัวเบา & สมการกำไรหนึ่งชิ้น (Unit-First), กฎ 80/20, Digital Marketing (Persona, 12 Brand Archetypes, Funnel, Owned Audience, StoryBrand SB7, SEO+GEO, 5 สูตรคำโฆษณา), คูเมืองมนุษย์ & บทเรียนลูกปัดแอฟริกา, สมองที่สอง P.A.R.A. + 4+1 AI + RFM 12 กลุ่ม, คานงัด & เงินสด 4 กอง, พลังแห่งปัจจุบันขณะ & จิตวิทยาคน Introvert, จังหวะชีวิตจริง และ 5 พิมพ์เขียวคนไทย — อ่านได้ตลอด 10–20 ปีไม่ล้าสมัย',
+        'ฉบับสมบูรณ์ 16 ส่วน (คำนำ + 14 บท + บทสรุป · 25 ภาพประกอบ Swiss-Warm Editorial · 225–240 หน้า A5): แนวคิดธุรกิจจัดการเดี่ยว (Selfpreneur) ผสาน Minimalism, สะพานข้ามฝั่งปลอดภัย, สินค้าตัวเบา & สมการกำไรหนึ่งชิ้น (Unit-First), กฎ 80/20, Digital Marketing (Persona, 12 Brand Archetypes, Funnel, Owned Audience, StoryBrand SB7, SEO+GEO, 5 สูตรคำโฆษณา), คูเมืองมนุษย์ & บทเรียนลูกปัดแอฟริกา, สมองที่สอง P.A.R.A. + 4+1 AI + RFM 12 กลุ่ม, คานงัด & เงินสด 4 กอง, บทที่ 10 (Vibe Coding สร้างเครื่องมือเองไม่ต้องเขียนโค้ด), จิตวิทยาคน Introvert & พลังแห่งปัจจุบันขณะ, จังหวะชีวิตจริง, 5 พิมพ์เขียวคนไทย และบทที่ 14 (อิคิไกในเวลาอันจำกัด & ชีวิต 20 ปี) — อ่านได้ตลอด 10–20 ปีไม่ล้าสมัย',
     audience:
         'มนุษย์เงินเดือนที่อยากสร้างสะพานปลอดภัย, ฟรีแลนซ์และสาย Introvert ที่อยากเลิกขายเวลา, ผู้ประกอบการคนเดียว (One-Person Business) และเจ้าของ SME ที่ต้องการลดขนาดเพื่อเพิ่มกำไรและมีอิสระในการใช้ชีวิต',
     tone: 'Warm Pragmatic Mentor — อบอุ่น จริงใจ กลั่นจากประสบการณ์ตรงกว่า 25 ปี อ่านง่ายและลงมือทำได้จริง',
     coverImageUrl: MINIMALIST_COVER_FRONT_URL,
     backCoverUrl: MINIMALIST_COVER_BACK_URL,
     extraInfo: {
-        roleOfBook: 'Book 1 of Selfpreneur Trilogy (Evergreen Bestseller Complete Edition — 12 Chapters + 21 Visuals)',
+        roleOfBook: 'Book 1 of Selfpreneur Trilogy (Evergreen Bestseller Complete Edition — 16 Sections: คำนำ + 14 บท + บทสรุป · 25 Visuals · 225–240 A5 Pages)',
         coreMessage:
             'ลดทอนความยุ่งยากด้วย Minimalism เพิ่มพูนความรู้สู่ธุรกิจจัดการเดี่ยว เปิดทางความยั่งยืนด้วย Digital Marketing ปลดล็อกความกลัวด้วย AI และทำอิคิไกอย่างสบายใจในเวลาอันจำกัด',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        importedFrom: 'selfpreneurR1.epub (Evergreen Bestseller Overhaul v14 Complete Edition)',
+        importedFrom: 'selfpreneurR1.epub (Evergreen Bestseller Overhaul v16 Complete 200+ Page Edition — 16 Sections & 25 Visuals)',
     },
 };
 
@@ -191,7 +192,7 @@ export async function syncMinimalistImagesToUploads(dbDir: string): Promise<numb
         }
     }
 
-    // Always sync all 21 Swiss-Warm Editorial assets (Parts 1, 2 & 3) so refreshed PNGs take effect immediately
+    // Always sync all 25 Swiss-Warm Editorial assets (Parts 1, 2 & 3) so refreshed PNGs take effect immediately
     for (const filename of [...MINIMALIST_PART1_ASSETS, ...MINIMALIST_PART2_ASSETS, ...MINIMALIST_PART3_ASSETS]) {
         const src = path.join(sourceDir, filename);
         const dest = path.join(uploadsDir, filename);
@@ -231,10 +232,11 @@ const NEW_CH5_BRIDGE_FRAGMENT =
     'แต่การมี AI และข้อมูลลูกค้าอยู่ในมือยังไม่พอ หากคุณยังแบกทุกงานไว้คนเดียวเหมือนเดิม ในบทถัดไปเราจะเปลี่ยนเครื่องมือเหล่านี้ให้กลายเป็น “ระบบคานงัด” ที่ช่วยให้คุณทำงานน้อยลง แต่ธุรกิจเดินหน้าได้เองครับ</p>';
 
 /**
- * Idempotent migration for Minimalist Selfpreneur (Book 1) — v6:
- * Adds new Chapter 6 (AI Leverage System) and Chapter 7 (Real-Life Execution:
- * 3 Milestones + Weekly Rhythm + Micro-Experiments), shifts บทสรุป to Chapter 8,
- * and updates Ch 5 segue cleanly without overwriting custom edits on existing chapters.
+ * Idempotent migration for Minimalist Selfpreneur (Book 1) — v16:
+ * Complete 16-section edition (คำนำ + 14 บท + บทสรุป, chapterNo 0..15) with 25 Swiss-Warm
+ * Editorial figures (ms-fig-01..25) plus new Ch 10 (Vibe Coding) and Ch 14 (Ikigai 20 Years),
+ * keeping /go/cases CTA on ms-ch7-real-life-execution (chapterNo 12) and /go/b1-kit + /go/ebooks
+ * CTAs on ms-ch6-conclusion (chapterNo 15).
  */
 export async function runMinimalistSelfpreneurBookSeedMigration(
     dbDir: string
@@ -261,10 +263,10 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY]) {
+    if (migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v15_polish',
+            reason: 'already_applied_v16_200pages',
             projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -322,6 +324,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
     const v13Part2AlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V13_PART2_KEY]);
     const v14FinalAlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V14_FINAL_KEY]);
     const v15PolishAlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY]);
+    const v16_200PagesAlreadyRan = Boolean(migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY]);
     const allChapters = getOrderedBook1Chapters();
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
@@ -360,6 +363,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
         } else if (
+            !v16_200PagesAlreadyRan ||
             !v15PolishAlreadyRan ||
             (!v12Part1AlreadyRan && isPart1Upgrade) ||
             (!v13Part2AlreadyRan && isPart2Upgrade) ||
@@ -550,15 +554,16 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         }
     }
 
-    // Keep this book's index entries sorted cleanly by chapterNo while preserving all other projects
-    index.sort((a, b) => {
-        if (a.projectId === MINIMALIST_SELFPRENEUR_BOOK_ID && b.projectId === MINIMALIST_SELFPRENEUR_BOOK_ID) {
-            return (a.chapterNo ?? 0) - (b.chapterNo ?? 0);
-        }
-        return 0;
-    });
+    // Keep this book's index entries sorted cleanly by chapterNo while preserving all other projects' relative positions
+    const msSorted = index
+        .filter((item) => item.projectId === MINIMALIST_SELFPRENEUR_BOOK_ID)
+        .sort((a, b) => (a.chapterNo ?? 0) - (b.chapterNo ?? 0));
+    let msCursor = 0;
+    const sortedIndex = index.map((item) =>
+        item.projectId === MINIMALIST_SELFPRENEUR_BOOK_ID ? msSorted[msCursor++] : item
+    );
 
-    await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
+    await writeFile(chaptersIndexFile, JSON.stringify(sortedIndex, null, 2), 'utf-8');
 
     for (const key of [
         MINIMALIST_SELFPRENEUR_MIGRATION_V2_KEY,
@@ -574,6 +579,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
         MINIMALIST_SELFPRENEUR_MIGRATION_V12_PART1_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V13_PART2_KEY,
         MINIMALIST_SELFPRENEUR_MIGRATION_V14_FINAL_KEY,
+        MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY,
     ]) {
         if (!migrationState[key]) {
             migrationState[key] = {
@@ -582,7 +588,7 @@ export async function runMinimalistSelfpreneurBookSeedMigration(
             };
         }
     }
-    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V15_POLISH_KEY] = {
+    migrationState[MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY] = {
         appliedAt: now,
         projectId: MINIMALIST_SELFPRENEUR_BOOK_ID,
         createdChapterCount,

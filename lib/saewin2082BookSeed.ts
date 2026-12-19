@@ -12,9 +12,10 @@ import { SAEW_2082_PART3_ASSETS, SAEW_2082_PART3_CHAPTERS } from './books/saewin
 
 export const SAEW_2082_BOOK_ID = '2082sw01-56yr-4111-9000-000000002082';
 export const SAEW_2082_MIGRATION_V1_COMPLETE_KEY = 'saewin_2082_scifi_novel_v1_complete';
+export const SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY = 'saewin_2084_scifi_novel_v2_timeline_2084';
 
-export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2082-cover-front-v1.png';
-export const SAEW_2082_COVER_BACK_FILE = 'saewin-2082-cover-back-v1.png';
+export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v2.png';
+export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
 export const SAEW_2082_COVER_FRONT_URL = `/api/uploads/${SAEW_2082_COVER_FRONT_FILE}`;
 export const SAEW_2082_COVER_BACK_URL = `/api/uploads/${SAEW_2082_COVER_BACK_FILE}`;
 
@@ -31,10 +32,10 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     'createdAt' | 'updatedAt' | 'lastEditedTime'
 > = {
     id: SAEW_2082_BOOK_ID,
-    title: 'เสวิญ 2082: 56 ปีจากยูนิคอร์นตัวคนเดียว สู่ความหมายชีวิตในวัย 111 ปี',
+    title: 'เสวิญ 2084: 58 ปีจากจุดเริ่มต้นในวัย 53 สู่ความหมายชีวิตในวัย 111 ปี',
     status: 'Reviewing',
     theme:
-        'นิยายวิทยาศาสตร์ขนาดยาวที่ทอดข้าม 56 ปี (2026–2082) จากเด็กหนุ่มบาร์เทนเดอร์วัย 16 ที่ต้องดิ้นรนใต้แรงกดดันและหัวใจเต้นผิดจังหวะในวัย 50 สู่การตื่นรู้ด้วย Vibe Coding และอาณาจักรยูนิคอร์นตัวคนเดียวในวัย 55 ก่อนทะลุความเร็วหลุดพ้นแห่งอายุขัยเข้าไปติดอยู่ในกรงกำมะหยี่ของ AI เมืองสีขาวไร้แรงเสียดทาน แฝดดิจิทัลที่สมบูรณ์แบบเกินมนุษย์ และต้องสลายอาณาจักรพันล้านเพื่อค้นพบหุบเขาไมซีเลียมแบบ Solarpunk และอิสรภาพทางจิตวิญญาณที่ชื่อว่า “เสวิญ” ในวัย 111 ปี',
+        'นิยายวิทยาศาสตร์ขนาดยาวที่ทอดข้าม 58 ปี (ค.ศ. 2026–2084 / พ.ศ. 2569–2627 · ฐานปีเกิด พ.ศ. 2516) จากเด็กหนุ่มบาร์เทนเดอร์วัย 16 ที่ต้องดิ้นรนใต้แรงกดดันและหัวใจเต้นผิดจังหวะในวัย 50 สู่การจุดประกาย AI เอเจนต์และ Vibe Coding ในวัย 53 (ปี 2026) และอาณาจักรยูนิคอร์นตัวคนเดียวในวัย 55 (ปี 2028 / พ.ศ. 2571) ก่อนทะลุความเร็วหลุดพ้นแห่งอายุขัยเข้าไปติดอยู่ในกรงกำมะหยี่ของ AI เมืองสีขาวไร้แรงเสียดทาน แฝดดิจิทัลที่สมบูรณ์แบบเกินมนุษย์ และต้องสลายอาณาจักรพันล้านเพื่อค้นพบหุบเขาไมซีเลียมแบบ Solarpunk และอิสรภาพทางจิตวิญญาณที่ชื่อว่า “เสวิญ” ในวัย 111 ปี',
     audience:
         'ผู้อ่านทั่วไปที่ชอบนิยายวิทยาศาสตร์สนุกเข้าใจง่าย ผู้ประกอบการคนเดียว สาย Introvert และคนที่สนใจอนาคตของ AI, Longevity และความหมายของชีวิต',
     tone: 'Literary Sci-Fi Page-Turner — อ่านสนุก เข้าใจง่าย ตื่นเต้น ลึกลับ ผจญภัย แฝงปรัชญาชีวิตและงานวิจัยจริงตลอดเล่ม',
@@ -43,7 +44,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'Complete Edition v1 (14 sections + 14 illustrations + Front/Back Covers)',
+        edition: 'Complete Edition v2 — Saewin 2084 (birth year 2516/1973 timeline, 14 sections + 14 illustrations + v2 Covers)',
     },
 };
 
@@ -132,12 +133,13 @@ export interface Saewin2082SeedResult {
     reason?: string;
     projectId: string;
     createdChapterCount: number;
+    upgradedChapterCount: number;
     copiedAssetsCount: number;
 }
 
 /**
- * Idempotent one-time migration to seed the Sci-Fi novel "เสวิญ 2082"
- * without overwriting custom user edits.
+ * Idempotent one-time migration to seed/upgrade the Sci-Fi novel "เสวิญ 2084"
+ * (birth-year 2516/1973 timeline) without overwriting custom user edits after v2.
  */
 export async function runSaewin2082BookSeedMigration(
     dbDir: string
@@ -146,6 +148,7 @@ export async function runSaewin2082BookSeedMigration(
     const projectsFile = path.join(dbDir, 'projects.json');
     const chaptersIndexFile = path.join(dbDir, 'chapters_index.json');
     const chaptersDir = path.join(dbDir, 'chapters');
+    const coversFile = path.join(path.dirname(dbDir), 'project-covers.json');
 
     if (!existsSync(dbDir)) {
         await mkdir(dbDir, { recursive: true });
@@ -163,12 +166,14 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[SAEW_2082_MIGRATION_V1_COMPLETE_KEY]) {
+    const v2Timeline2084AlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY]);
+    if (v2Timeline2084AlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v1',
+            reason: 'already_applied_v2_timeline_2084',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
+            upgradedChapterCount: 0,
             copiedAssetsCount: 0,
         };
     }
@@ -189,21 +194,39 @@ export async function runSaewin2082BookSeedMigration(
         await writeFile(projectsFile, JSON.stringify([newProject, ...projects], null, 2), 'utf-8');
     } else {
         const existingProj = projects[existingProjIdx];
-        const nextFront = existingProj.coverImageUrl || SAEW_2082_COVER_FRONT_URL;
-        const nextBack = existingProj.backCoverUrl || SAEW_2082_COVER_BACK_URL;
-        if (nextFront !== existingProj.coverImageUrl || nextBack !== existingProj.backCoverUrl) {
-            projects[existingProjIdx] = {
-                ...existingProj,
-                coverImageUrl: nextFront,
-                backCoverUrl: nextBack,
-                updatedAt: now,
-            };
-            await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
+        projects[existingProjIdx] = {
+            ...existingProj,
+            title: SAEW_2082_PROJECT_TEMPLATE.title,
+            theme: SAEW_2082_PROJECT_TEMPLATE.theme,
+            coverImageUrl: SAEW_2082_COVER_FRONT_URL,
+            backCoverUrl: SAEW_2082_COVER_BACK_URL,
+            extraInfo: {
+                ...(existingProj.extraInfo || {}),
+                ...SAEW_2082_PROJECT_TEMPLATE.extraInfo,
+            },
+            updatedAt: now,
+        };
+        await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
+    }
+
+    // Update project-covers.json to point to v2 2084 covers cleanly
+    try {
+        let coversMap: Record<string, { frontCoverUrl?: string | null; backCoverUrl?: string | null }> = {};
+        if (existsSync(coversFile)) {
+            coversMap = JSON.parse(await readFile(coversFile, 'utf-8')) || {};
         }
+        coversMap[SAEW_2082_BOOK_ID] = {
+            frontCoverUrl: SAEW_2082_COVER_FRONT_URL,
+            backCoverUrl: SAEW_2082_COVER_BACK_URL,
+        };
+        await writeFile(coversFile, JSON.stringify(coversMap, null, 2), 'utf-8');
+    } catch {
+        // non-fatal
     }
 
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
     let createdChapterCount = 0;
+    let upgradedChapterCount = 0;
 
     for (const seedChap of SAEW_2082_CHAPTERS) {
         const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`);
@@ -229,6 +252,24 @@ export async function runSaewin2082BookSeedMigration(
 
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
+        } else {
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                const upgraded: Chapter = {
+                    ...existing,
+                    title: seedChap.title,
+                    chapterNo: seedChap.chapterNo,
+                    content: cleanedContent,
+                    hasContent: Boolean(cleanedContent.trim()),
+                    keyTakeaways: cleanedTakeaways,
+                    keyTerminology: cleanedTerminology,
+                    updatedAt: now,
+                };
+                await writeFile(chapterFilePath, JSON.stringify(upgraded, null, 2), 'utf-8');
+                upgradedChapterCount++;
+            } catch {
+                // skip corrupted file safely
+            }
         }
 
         const idxEntry = index.find((item) => item.id === seedChap.id);
@@ -242,15 +283,27 @@ export async function runSaewin2082BookSeedMigration(
                 hasContent: Boolean(cleanedContent.trim()),
                 updatedAt: now,
             });
+        } else {
+            idxEntry.chapterNo = seedChap.chapterNo;
+            idxEntry.title = seedChap.title;
+            idxEntry.hasContent = Boolean(cleanedContent.trim());
+            idxEntry.updatedAt = now;
         }
     }
 
     await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
 
-    migrationState[SAEW_2082_MIGRATION_V1_COMPLETE_KEY] = {
+    if (!migrationState[SAEW_2082_MIGRATION_V1_COMPLETE_KEY]) {
+        migrationState[SAEW_2082_MIGRATION_V1_COMPLETE_KEY] = {
+            appliedAt: now,
+            projectId: SAEW_2082_BOOK_ID,
+        };
+    }
+    migrationState[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY] = {
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,
+        upgradedChapterCount,
         copiedAssetsCount,
     };
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
@@ -259,6 +312,7 @@ export async function runSaewin2082BookSeedMigration(
         applied: true,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,
+        upgradedChapterCount,
         copiedAssetsCount,
     };
 }
