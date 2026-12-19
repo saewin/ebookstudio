@@ -13,6 +13,7 @@ import { SAEW_2082_PART3_ASSETS, SAEW_2082_PART3_CHAPTERS } from './books/saewin
 export const SAEW_2082_BOOK_ID = '2082sw01-56yr-4111-9000-000000002082';
 export const SAEW_2082_MIGRATION_V1_COMPLETE_KEY = 'saewin_2082_scifi_novel_v1_complete';
 export const SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY = 'saewin_2084_scifi_novel_v2_timeline_2084';
+export const SAEW_2082_MIGRATION_V3_BESTSELLER_POLISH_KEY = 'saewin_2084_scifi_novel_v3_bestseller_polish';
 
 export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v2.png';
 export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
@@ -44,7 +45,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'Complete Edition v2 — Saewin 2084 (birth year 2516/1973 timeline, 14 sections + 14 illustrations + v2 Covers)',
+        edition: 'Bestseller Master Edition v3 — Saewin 2084 (190k+ chars, 48k+ words, ~185 A5 pages, 14 sections + 14 illustrations + v2 Covers)',
     },
 };
 
@@ -166,11 +167,11 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    const v2Timeline2084AlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY]);
-    if (v2Timeline2084AlreadyRan) {
+    const v3BestsellerAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V3_BESTSELLER_POLISH_KEY]);
+    if (v3BestsellerAlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v2_timeline_2084',
+            reason: 'already_applied_v3_bestseller_polish',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -299,7 +300,13 @@ export async function runSaewin2082BookSeedMigration(
             projectId: SAEW_2082_BOOK_ID,
         };
     }
-    migrationState[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY] = {
+    if (!migrationState[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY]) {
+        migrationState[SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY] = {
+            appliedAt: now,
+            projectId: SAEW_2082_BOOK_ID,
+        };
+    }
+    migrationState[SAEW_2082_MIGRATION_V3_BESTSELLER_POLISH_KEY] = {
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,
