@@ -64,6 +64,10 @@ import {
     VIBE_CODING_CONTENT_MIGRATION_V2_KEY,
     runVibeCodingContentBookSeedMigration,
 } from './vibeCodingContentBookSeed';
+import {
+    SAEW_2082_MIGRATION_V1_COMPLETE_KEY,
+    runSaewin2082BookSeedMigration,
+} from './saewin2082BookSeed';
 
 export interface Project {
     id: string;
@@ -149,6 +153,8 @@ let opensoftManualMigrationPromise: Promise<void> | null = null;
 let opensoftManualDoneInMemory = false;
 let vibeCodingContentMigrationPromise: Promise<void> | null = null;
 let vibeCodingContentDoneInMemory = false;
+let saewin2082MigrationPromise: Promise<void> | null = null;
+let saewin2082DoneInMemory = false;
 
 async function ensureDirs(): Promise<void> {
     if (!existsSync(DB_DIR)) {
@@ -208,6 +214,9 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!vibeCodingContentDoneInMemory) {
         await ensureVibeCodingContentBookSeed();
+    }
+    if (!saewin2082DoneInMemory) {
+        await ensureSaewin2082BookSeed();
     }
     try {
         if (!existsSync(PROJECTS_FILE)) return [];
@@ -908,6 +917,29 @@ async function ensureVibeCodingContentBookSeed(): Promise<void> {
     await vibeCodingContentMigrationPromise;
 }
 
+async function ensureSaewin2082BookSeed(): Promise<void> {
+    if (saewin2082DoneInMemory) return;
+    if (!saewin2082MigrationPromise) {
+        saewin2082MigrationPromise = (async () => {
+            try {
+                await runSaewin2082BookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[SAEW_2082_MIGRATION_V1_COMPLETE_KEY]) {
+                        saewin2082DoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[Saewin 2082 Book Seed Migration] Error:', err);
+            } finally {
+                saewin2082MigrationPromise = null;
+            }
+        })();
+    }
+    await saewin2082MigrationPromise;
+}
+
 export async function getChapters(projectId?: string): Promise<Chapter[]> {
     await ensureDirs();
     if (!ceoOs2026MigrationDoneInMemory) {
@@ -948,6 +980,9 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!vibeCodingContentDoneInMemory) {
         await ensureVibeCodingContentBookSeed();
+    }
+    if (!saewin2082DoneInMemory) {
+        await ensureSaewin2082BookSeed();
     }
     const index = await getChaptersIndex();
     const filteredIndex = projectId ? index.filter(i => i.projectId === projectId) : index;
@@ -1002,6 +1037,9 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!vibeCodingContentDoneInMemory) {
         await ensureVibeCodingContentBookSeed();
+    }
+    if (!saewin2082DoneInMemory) {
+        await ensureSaewin2082BookSeed();
     }
     const filePath = path.join(CHAPTERS_DIR, `${chapterId}.json`);
     try {
