@@ -15,6 +15,7 @@ export const SAEW_2082_MIGRATION_V1_COMPLETE_KEY = 'saewin_2082_scifi_novel_v1_c
 export const SAEW_2082_MIGRATION_V2_TIMELINE_2084_KEY = 'saewin_2084_scifi_novel_v2_timeline_2084';
 export const SAEW_2082_MIGRATION_V3_BESTSELLER_POLISH_KEY = 'saewin_2084_scifi_novel_v3_bestseller_polish';
 export const SAEW_2082_MIGRATION_V3_1_CH6_ANCHOR_CLARITY_KEY = 'saewin_2084_v3_1_cover_v3_and_ch6_clarity';
+export const SAEW_2082_MIGRATION_V4_HUMAN_LITERARY_MEB_KEY = 'saewin_2084_v4_human_literary_meb';
 
 export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v3.jpg';
 export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
@@ -46,7 +47,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'Bestseller Master Edition v3 — Saewin 2084 (190k+ chars, 48k+ words, ~185 A5 pages, 14 sections + 14 illustrations + v2 Covers)',
+        edition: 'Human Literary Edition v4 (MEB-Ready) — Saewin 2084 (198k chars, 14 sections + 14 illustrations + v3 Digital Twin Cover)',
     },
 };
 
@@ -168,91 +169,15 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    const v3BestsellerAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V3_BESTSELLER_POLISH_KEY]);
-    const v31AnchorClarityAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V3_1_CH6_ANCHOR_CLARITY_KEY]);
-    if (v3BestsellerAlreadyRan && v31AnchorClarityAlreadyRan) {
+    const v4HumanLiteraryAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V4_HUMAN_LITERARY_MEB_KEY]);
+    if (v4HumanLiteraryAlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v3_1_ch6_anchor_clarity',
+            reason: 'already_applied_v4_human_literary_meb',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
             copiedAssetsCount: 0,
-        };
-    }
-
-    // Surgical one-time patch for v3 -> v3.1 (updates front cover to v3 Digital Twin + exact Ch6 anchor-note sentence without overwriting user edits)
-    if (v3BestsellerAlreadyRan && !v31AnchorClarityAlreadyRan) {
-        const nowPatch = new Date().toISOString();
-        const copiedPatchAssets = await syncSaewin2082ImagesToUploads(dbDir);
-
-        // 1. Update front cover in projects.json
-        try {
-            const existingProjects = await readJsonArraySafe<Project>(projectsFile);
-            const pIdx = existingProjects.findIndex((p) => p.id === SAEW_2082_BOOK_ID);
-            if (pIdx >= 0) {
-                existingProjects[pIdx] = {
-                    ...existingProjects[pIdx],
-                    coverImageUrl: SAEW_2082_COVER_FRONT_URL,
-                    updatedAt: nowPatch,
-                };
-                await writeFile(projectsFile, JSON.stringify(existingProjects, null, 2), 'utf-8');
-            }
-        } catch {
-            // non-fatal
-        }
-
-        // 2. Update front cover in project-covers.json
-        try {
-            let coversMap: Record<string, { frontCoverUrl?: string | null; backCoverUrl?: string | null }> = {};
-            if (existsSync(coversFile)) {
-                coversMap = JSON.parse(await readFile(coversFile, 'utf-8')) || {};
-            }
-            coversMap[SAEW_2082_BOOK_ID] = {
-                ...(coversMap[SAEW_2082_BOOK_ID] || {}),
-                frontCoverUrl: SAEW_2082_COVER_FRONT_URL,
-                backCoverUrl: coversMap[SAEW_2082_BOOK_ID]?.backCoverUrl || SAEW_2082_COVER_BACK_URL,
-            };
-            await writeFile(coversFile, JSON.stringify(coversMap, null, 2), 'utf-8');
-        } catch {
-            // non-fatal
-        }
-
-        // 3. Patch exact Ch6 sentence without overwriting other edits
-        const ch6Path = path.join(chaptersDir, 'sw-ch6-engram-vault.json');
-        let patchedCount = 0;
-        const oldSentence =
-            'ผลคืนวันที่ยี่สิบเอ็ดทำเอามือผมเย็นเฉียบ เนื้อเรื่องยังจำได้คร่าวๆ แต่รสชาติอารมณ์หายเกลี้ยง';
-        const newSentence =
-            'ผลคืนวันที่ยี่สิบเอ็ดทำเอามือผมเย็นเฉียบ ลายมือบนกระดาษยังอยู่ครบทุกคำว่าวันนั้นผมโกรธและเศร้าแค่ไหน แต่พอหันกลับมาถามใจตัวเองในวันนี้ เนื้อเรื่องยังจำได้คร่าวๆ ทว่ารสชาติอารมณ์กลับหายเกลี้ยง';
-        if (existsSync(ch6Path)) {
-            try {
-                const existing: Chapter = JSON.parse(await readFile(ch6Path, 'utf-8'));
-                if (typeof existing.content === 'string' && existing.content.includes(oldSentence)) {
-                    existing.content = existing.content.replace(oldSentence, newSentence);
-                    existing.updatedAt = nowPatch;
-                    await writeFile(ch6Path, JSON.stringify(existing, null, 2), 'utf-8');
-                    patchedCount = 1;
-                }
-            } catch {
-                // non-fatal
-            }
-        }
-        migrationState[SAEW_2082_MIGRATION_V3_1_CH6_ANCHOR_CLARITY_KEY] = {
-            appliedAt: nowPatch,
-            projectId: SAEW_2082_BOOK_ID,
-            patchedCount,
-            copiedAssetsCount: copiedPatchAssets,
-            frontCoverUrl: SAEW_2082_COVER_FRONT_URL,
-        };
-        await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
-        return {
-            applied: true,
-            reason: 'applied_v3_1_cover_v3_and_ch6_clarity',
-            projectId: SAEW_2082_BOOK_ID,
-            createdChapterCount: 0,
-            upgradedChapterCount: patchedCount,
-            copiedAssetsCount: copiedPatchAssets,
         };
     }
 
@@ -394,6 +319,14 @@ export async function runSaewin2082BookSeedMigration(
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         patchedCount: 1,
+    };
+    migrationState[SAEW_2082_MIGRATION_V4_HUMAN_LITERARY_MEB_KEY] = {
+        appliedAt: now,
+        projectId: SAEW_2082_BOOK_ID,
+        createdChapterCount,
+        upgradedChapterCount,
+        copiedAssetsCount,
+        frontCoverUrl: SAEW_2082_COVER_FRONT_URL,
     };
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8');
 
