@@ -20,6 +20,7 @@ import {
   Rocket,
   Calculator,
   Clapperboard,
+  Gift,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -53,7 +54,14 @@ const financialLinks = [
   },
 ]
 
-const systemLinks: { href: string; icon: LucideIcon; label: string; badge?: string }[] = [
+const systemLinks: { href: string; icon: LucideIcon; label: string; badge?: string; external?: boolean }[] = [
+  {
+    href: 'https://dashboard.aimar.cloud/dashboard/courses-lms',
+    icon: Gift,
+    label: 'ทดสอบชวนเพื่อน (LMS)',
+    badge: 'TEST',
+    external: true,
+  },
   { href: '/settings', icon: Settings, label: 'ตั้งค่า' },
 ]
 
@@ -136,6 +144,7 @@ export default function SidebarNav({ onNavigate }: { onNavigate?: () => void }) 
               icon={item.icon}
               label={item.label}
               badge={item.badge}
+              external={item.external}
               active={isActive(item.href)}
               onNavigate={onNavigate}
             />
@@ -152,6 +161,7 @@ function NavLink({
   label,
   active,
   badge,
+  external,
   onNavigate,
 }: {
   href: string
@@ -159,18 +169,16 @@ function NavLink({
   label: string
   active?: boolean
   badge?: string
+  external?: boolean
   onNavigate?: () => void
 }) {
-  return (
-    <Link
-      href={href}
-      onClick={onNavigate}
-      className={`group flex items-center justify-between px-3 py-2 rounded-md transition-all duration-200 ${
-        active
-          ? 'bg-blue-50 text-blue-700 font-semibold shadow-xs border border-blue-100'
-          : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50/50'
-      }`}
-    >
+  const cls = `group flex items-center justify-between px-3 py-2 rounded-md transition-all duration-200 ${
+    active
+      ? 'bg-blue-50 text-blue-700 font-semibold shadow-xs border border-blue-100'
+      : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50/50'
+  }`
+  const inner = (
+    <>
       <span className="flex items-center min-w-0">
         <Icon
           size={16}
@@ -191,6 +199,18 @@ function NavLink({
           {badge}
         </span>
       )}
+    </>
+  )
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={cls}>
+        {inner}
+      </a>
+    )
+  }
+  return (
+    <Link href={href} onClick={onNavigate} className={cls}>
+      {inner}
     </Link>
   )
 }
