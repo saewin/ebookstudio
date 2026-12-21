@@ -23,7 +23,7 @@ import {
 } from './book3BioAccuracyMigration';
 import { PROFIT_ENGINE_BOOK_MIGRATION_V3_KEY, runProfitEngineBookSeedMigration } from './profitEngineBookSeed';
 import { CEO20_BOOK_MIGRATION_V3_KEY, runCeo20BookSeedMigration } from './ceo20BookSeed';
-import { CHAT_TO_CASH_MIGRATION_V3_KEY, runChatToCashBookSeedMigration } from './chatToCashBookSeed';
+import { CHAT_TO_CASH_MIGRATION_V4_KEY, runChatToCashBookSeedMigration } from './chatToCashBookSeed';
 import {
     MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
@@ -718,7 +718,7 @@ async function ensureChatToCashBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[CHAT_TO_CASH_MIGRATION_V3_KEY]) {
+                    if (parsed && parsed[CHAT_TO_CASH_MIGRATION_V4_KEY]) {
                         chatToCashMigrationDoneInMemory = true;
                     }
                 }

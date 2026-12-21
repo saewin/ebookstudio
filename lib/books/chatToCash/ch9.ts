@@ -76,6 +76,8 @@ export const CHAT_TO_CASH_CH9: SeedBookChapterData = {
 
 ลองมาลงรายละเอียดของแต่ละโหมดเพื่อให้คุณหยิบไปวางแผนลงมือทำจริงได้ทันทีในร้านตัวเองครับ
 
+<figure class="my-6 text-center"><img src="/api/uploads/chat-to-cash-hybrid-2min-sla.png" alt="แผนภาพ 3 โหมดสลับไม้ระหว่างคนกับ AI และกฎรับไม้ต่อ 2 นาที (Hybrid 2-Minute SLA)" class="mx-auto rounded-xl max-w-full" /><figcaption class="text-sm text-slate-500 mt-2">3 โหมดการทำงาน: Study / Shadow → Hybrid 2-Min SLA (คนตอบก่อน ช้าเกิน 2 นาที AI รับไม้ทันที) → Full AI 24/7 พร้อม HITL และ Circuit Breaker</figcaption></figure>
+
 ### โหมด Study / Shadow: ลงทุน 7–14 วันแรกเพื่อสร้าง AI ที่พูดภาษาเดียวกับคุณ
 
 กลไกของ **Shadow Mode** (โหมดเงาคู่ขนาน) คือการเปลี่ยนทุกแชทที่คุณตอบอยู่แล้วทุกวันให้กลายเป็น **หลักสูตรฝึกอบรม AI ฟรี** โดยที่ลูกค้าจริงไม่เคยได้รับความเสี่ยงจากคำตอบผิดพลาดเลยแม้แต่ครั้งเดียว

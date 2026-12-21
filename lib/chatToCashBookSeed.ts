@@ -9,8 +9,16 @@ export const CHAT_TO_CASH_BOOK_ID = '2026c2c4-b00k-4a20-9000-000000000004'
 export const CHAT_TO_CASH_MIGRATION_V1_KEY = 'chat_to_cash_book_seed_v1'
 export const CHAT_TO_CASH_MIGRATION_V2_KEY = 'chat_to_cash_book_title_cover_v2'
 export const CHAT_TO_CASH_MIGRATION_V3_KEY = 'chat_to_cash_book_title_v3'
+export const CHAT_TO_CASH_MIGRATION_V4_KEY = 'chat_to_cash_book_align_v4'
 
-export const CHAT_TO_CASH_COVER_FILENAME = 'chat-to-cash-cover-bg.jpg'
+export const CHAT_TO_CASH_ASSET_FILENAMES = [
+  'chat-to-cash-cover-front.png',
+  'chat-to-cash-4act-map.png',
+  'chat-to-cash-hybrid-2min-sla.png',
+  'chat-to-cash-self-improving-loop.png',
+] as const
+
+export const CHAT_TO_CASH_COVER_FILENAME = 'chat-to-cash-cover-front.png'
 export const CHAT_TO_CASH_COVER_URL = `/api/uploads/${CHAT_TO_CASH_COVER_FILENAME}`
 
 export const CHAT_TO_CASH_PROJECT_TEMPLATE: Omit<
@@ -57,9 +65,8 @@ export interface ChatToCashSeedResult {
 }
 
 /**
- * Idempotent one-time migration (v1: 14 sections — Preface + Ch.1–12 + Appendix)
- * for Book 4: "ปิดการขาย & ปลุกลูกค้าเก่าในแชทด้วย AI".
- * Locks with CHAT_TO_CASH_MIGRATION_V1_KEY so future user edits are never overwritten.
+ * Idempotent one-time migration (v4: locked title + finished cover + 3 diagram figures in ch0/ch9/ch10/ch13)
+ * for Book 4: "เปลี่ยนแชทให้เป็นเงินสดและลูกค้าตลอดชีพ แบบอัตโนมัติ".
  */
 export async function runChatToCashBookSeedMigration(
   dbDir: string
@@ -85,20 +92,23 @@ export async function runChatToCashBookSeedMigration(
     migrationState = {}
   }
 
+  // Always copy all 4 visual assets from public/images/ -> public/uploads/ if missing
   const uploadsDir = path.dirname(dbDir)
-  const coverSrc = path.join(process.cwd(), 'public', 'images', CHAT_TO_CASH_COVER_FILENAME)
-  const coverDest = path.join(uploadsDir, CHAT_TO_CASH_COVER_FILENAME)
   if (!existsSync(uploadsDir)) {
     await mkdir(uploadsDir, { recursive: true })
   }
-  if (existsSync(coverSrc) && !existsSync(coverDest)) {
-    await copyFile(coverSrc, coverDest)
+  for (const filename of CHAT_TO_CASH_ASSET_FILENAMES) {
+    const src = path.join(process.cwd(), 'public', 'images', filename)
+    const dest = path.join(uploadsDir, filename)
+    if (existsSync(src) && !existsSync(dest)) {
+      await copyFile(src, dest)
+    }
   }
 
-  if (migrationState[CHAT_TO_CASH_MIGRATION_V3_KEY]) {
+  if (migrationState[CHAT_TO_CASH_MIGRATION_V4_KEY]) {
     return {
       applied: false,
-      reason: 'already_applied_v3',
+      reason: 'already_applied_v4',
       projectId: CHAT_TO_CASH_BOOK_ID,
       createdChapterCount: 0,
       upgradedChapterCount: 0,
@@ -124,38 +134,96 @@ export async function runChatToCashBookSeedMigration(
     )
   } else {
     const existing = projects[existingProjIdx]
-    const needsTitleUpgrade =
-      !existing.title ||
-      existing.title === 'ปิดการขาย & ปลุกลูกค้าเก่าในแชทด้วย AI' ||
-      existing.title === 'ปิดการขาย & ปลุกลูกค้าเก่าในแชทด้วย AI: เปลี่ยนแชทให้เป็นเงินสดและลูกค้าตลอดชีพ แบบอัตโนมัติ'
     projects[existingProjIdx] = {
       ...existing,
-      title: needsTitleUpgrade ? CHAT_TO_CASH_PROJECT_TEMPLATE.title : existing.title,
-      coverImageUrl: existing.coverImageUrl || CHAT_TO_CASH_COVER_URL,
+      title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+      coverImageUrl: CHAT_TO_CASH_COVER_URL,
       theme: CHAT_TO_CASH_PROJECT_TEMPLATE.theme,
       audience: CHAT_TO_CASH_PROJECT_TEMPLATE.audience,
       tone: CHAT_TO_CASH_PROJECT_TEMPLATE.tone,
+      extraInfo: {
+        ...(existing.extraInfo || {}),
+        ...CHAT_TO_CASH_PROJECT_TEMPLATE.extraInfo,
+      },
       updatedAt: now,
       lastEditedTime: now,
     }
     await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8')
   }
 
-  // If v1 already seeded chapters, lock v3 title upgrade without overwriting user chapter edits.
+  // If v1 already seeded chapters, refresh only ch0/ch9/ch10/ch13 (new diagram figures + aligned title)
   if (v1Done) {
-    migrationState[CHAT_TO_CASH_MIGRATION_V3_KEY] = {
+    const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile)
+    const refreshChapterNos = new Set([0, 9, 10, 13])
+    let upgradedChapterCount = 0
+
+    for (const seedChap of chatToCashChapters) {
+      if (!refreshChapterNos.has(seedChap.chapterNo)) continue
+      const chapterFilePath = path.join(chaptersDir, `${seedChap.id}.json`)
+      const cleanedContent = sanitizeBookContent(seedChap.content)
+      const cleanedTakeaways = sanitizeBookContent(seedChap.keyTakeaways)
+      const cleanedTerminology = sanitizeBookContent(seedChap.keyTerminology)
+
+      let existingChapter: Chapter | null = null
+      if (existsSync(chapterFilePath)) {
+        try {
+          existingChapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'))
+        } catch {
+          existingChapter = null
+        }
+      }
+
+      const chapterRecord: Chapter = {
+        ...(existingChapter || {}),
+        id: seedChap.id,
+        projectId: CHAT_TO_CASH_BOOK_ID,
+        title: seedChap.title,
+        chapterNo: seedChap.chapterNo,
+        status: existingChapter?.status || 'Reviewing',
+        content: cleanedContent,
+        hasContent: Boolean(cleanedContent.trim()),
+        keyTakeaways: cleanedTakeaways,
+        keyTerminology: cleanedTerminology,
+        createdAt: existingChapter?.createdAt || now,
+        updatedAt: now,
+      }
+
+      await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8')
+      upgradedChapterCount++
+
+      const existingIdx = index.findIndex((i) => i.id === seedChap.id)
+      const indexEntry: ChapterIndexItem = {
+        id: chapterRecord.id,
+        projectId: chapterRecord.projectId,
+        chapterNo: chapterRecord.chapterNo,
+        title: chapterRecord.title,
+        status: chapterRecord.status,
+        hasContent: chapterRecord.hasContent,
+        updatedAt: now,
+      }
+      if (existingIdx >= 0) {
+        index[existingIdx] = indexEntry
+      } else {
+        index.push(indexEntry)
+      }
+    }
+
+    await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8')
+    migrationState[CHAT_TO_CASH_MIGRATION_V4_KEY] = {
       appliedAt: now,
       projectId: CHAT_TO_CASH_BOOK_ID,
       title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
       coverImageUrl: CHAT_TO_CASH_COVER_URL,
+      refreshedChapterNos: [0, 9, 10, 13],
+      upgradedChapterCount,
     }
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8')
     return {
       applied: true,
-      reason: 'upgraded_title_v3',
+      reason: 'aligned_v4_cover_and_diagrams',
       projectId: CHAT_TO_CASH_BOOK_ID,
       createdChapterCount: 0,
-      upgradedChapterCount: 0,
+      upgradedChapterCount,
     }
   }
 
@@ -243,6 +311,13 @@ export async function runChatToCashBookSeedMigration(
     projectId: CHAT_TO_CASH_BOOK_ID,
     title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
     coverImageUrl: CHAT_TO_CASH_COVER_URL,
+  }
+  migrationState[CHAT_TO_CASH_MIGRATION_V4_KEY] = {
+    appliedAt: now,
+    projectId: CHAT_TO_CASH_BOOK_ID,
+    title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+    coverImageUrl: CHAT_TO_CASH_COVER_URL,
+    refreshedChapterNos: [0, 9, 10, 13],
   }
   await writeFile(
     migrationsFile,
