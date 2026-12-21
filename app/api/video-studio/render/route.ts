@@ -87,6 +87,7 @@ async function renderWithGeminiOmniRest(params: {
   }
 
   // Create interaction via Gemini Interactions API (gemini-omni-1.2-flash)
+  const clampedSec = Math.min(15, Math.max(3, Math.round(durationSec)))
   const createRes = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`,
     {
@@ -95,13 +96,12 @@ async function renderWithGeminiOmniRest(params: {
       body: JSON.stringify({
         model: 'gemini-omni-1.2-flash',
         input: inputParts,
-        response_modalities: ['video'],
-        generation_config: {
-          video: {
-            aspect_ratio: aspectRatio,
-            resolution,
-            duration_seconds: Math.min(15, Math.max(3, durationSec)),
-          },
+        response_format: {
+          type: 'video',
+          delivery: 'uri',
+          aspect_ratio: aspectRatio,
+          duration: `${clampedSec}s`,
+          resolution,
         },
         background: true,
       }),
@@ -116,6 +116,7 @@ async function renderWithGeminiOmniRest(params: {
   let interaction = (await createRes.json()) as {
     id?: string
     status?: string
+    output_video?: { uri?: string; data?: string; mime_type?: string }
     outputs?: Array<{ type?: string; data?: string; uri?: string; mime_type?: string }>
     error?: { message?: string }
   }
@@ -145,9 +146,11 @@ async function renderWithGeminiOmniRest(params: {
     throw new Error(interaction.error?.message || 'Gemini Omni rendering failed')
   }
 
-  const videoOutput = (interaction.outputs || []).find(
-    (o) => o.type === 'video' || o.mime_type?.startsWith('video/')
-  )
+  const videoOutput =
+    interaction.output_video ||
+    (interaction.outputs || []).find(
+      (o) => o.type === 'video' || o.mime_type?.startsWith('video/')
+    )
   if (!videoOutput) {
     throw new Error('โมเดลไม่ได้ส่งไฟล์วิดีโอกลับมา (ตรวจสอบสิทธิ์ใช้งาน gemini-omni-1.2-flash ของ API Key หรือสลับไปใช้โหมด Colab L4)')
   }
@@ -158,9 +161,13 @@ async function renderWithGeminiOmniRest(params: {
   }
 
   if (videoOutput.uri) {
-    const downloadUrl = videoOutput.uri.includes('?')
-      ? `${videoOutput.uri}&key=${encodeURIComponent(apiKey)}`
-      : `${videoOutput.uri}?key=${encodeURIComponent(apiKey)}`
+    let downloadUrl = videoOutput.uri
+    if (!downloadUrl.includes('alt=media') && downloadUrl.includes('generativelanguage.googleapis.com')) {
+      downloadUrl += downloadUrl.includes('?') ? '&alt=media' : '?alt=media'
+    }
+    downloadUrl += downloadUrl.includes('?')
+      ? `&key=${encodeURIComponent(apiKey)}`
+      : `?key=${encodeURIComponent(apiKey)}`
     const dlRes = await fetch(downloadUrl)
     if (!dlRes.ok) throw new Error(`ดาวน์โหลดวิดีโอไม่สำเร็จ (${dlRes.status})`)
     const arrBuf = await dlRes.arrayBuffer()
@@ -206,8 +213,13 @@ export async function POST(req: NextRequest) {
     }
 
     // MODE 2: Cloud API (Gemini Omni 1.2 Flash via REST Interactions API)
-    const apiKey = process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY_2 || process.env.GEMINI_API_KEY_3
-    if (!apiKey) {
+    const apiKeys = [
+      process.env.GEMINI_API_KEY,
+      process.env.GEMINI_API_KEY_2,
+      process.env.GEMINI_API_KEY_3,
+    ].filter((k): k is string => Boolean(k && k.trim()))
+
+    if (apiKeys.length === 0) {
       return NextResponse.json({ error: 'ไม่พบ GEMINI_API_KEY ใน Environment' }, { status: 500 })
     }
 
@@ -234,15 +246,36 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      await renderWithGeminiOmniRest({
-        apiKey,
-        prompt: fullPrompt,
-        aspectRatio: project.aspectRatio,
-        resolution: project.resolution,
-        durationSec: shot.durationSec,
-        referenceImageLocalPath: refLocalPath,
-        outputPath: outFile,
-      })
+      let lastErr: unknown = null
+      let rendered = false
+      for (const apiKey of apiKeys) {
+        try {
+          await renderWithGeminiOmniRest({
+            apiKey,
+            prompt: fullPrompt,
+            aspectRatio: project.aspectRatio,
+            resolution: project.resolution,
+            durationSec: shot.durationSec,
+            referenceImageLocalPath: refLocalPath,
+            outputPath: outFile,
+          })
+          rendered = true
+          break
+        } catch (err) {
+          lastErr = err
+          const msg = err instanceof Error ? err.message : String(err)
+          if (!msg.includes('(429)')) break
+        }
+      }
+      if (!rendered) {
+        const rawMsg = lastErr instanceof Error ? lastErr.message : String(lastErr)
+        if (rawMsg.includes('(429)') && rawMsg.toLowerCase().includes('free tier')) {
+          throw new Error(
+            'Gemini API Key ที่ผูกอยู่เป็น Free Tier (โควตาสร้างวิดีโอ 0 ครั้ง/วัน) — กรุณาเปิด Billing (Paid Tier) ที่ https://aistudio.google.com/rate-limit หรือกดปุ่ม "ส่งเข้าคิว Colab L4" เพื่อเรนเดอร์ผ่าน Google Colab แทนครับ'
+          )
+        }
+        throw lastErr
+      }
 
       const qaReport = await runAutoQa(outFile)
       const latest = await readVideoStudioState()
