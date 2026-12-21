@@ -23,7 +23,7 @@ import {
 } from './book3BioAccuracyMigration';
 import { PROFIT_ENGINE_BOOK_MIGRATION_V3_KEY, runProfitEngineBookSeedMigration } from './profitEngineBookSeed';
 import { CEO20_BOOK_MIGRATION_V3_KEY, runCeo20BookSeedMigration } from './ceo20BookSeed';
-import { CHAT_TO_CASH_MIGRATION_V4_KEY, runChatToCashBookSeedMigration } from './chatToCashBookSeed';
+import { CHAT_TO_CASH_MIGRATION_V5_KEY, runChatToCashBookSeedMigration } from './chatToCashBookSeed';
 import {
     MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
@@ -66,7 +66,7 @@ import {
     runVibeCodingContentBookSeedMigration,
 } from './vibeCodingContentBookSeed';
 import {
-    SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY,
+    SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY,
     runSaewin2082BookSeedMigration,
 } from './saewin2082BookSeed';
 
@@ -718,7 +718,7 @@ async function ensureChatToCashBookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[CHAT_TO_CASH_MIGRATION_V4_KEY]) {
+                    if (parsed && parsed[CHAT_TO_CASH_MIGRATION_V5_KEY]) {
                         chatToCashMigrationDoneInMemory = true;
                     }
                 }
@@ -955,7 +955,7 @@ async function ensureSaewin2082BookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY]) {
+                    if (parsed && parsed[SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY]) {
                         saewin2082DoneInMemory = true;
                     }
                 }

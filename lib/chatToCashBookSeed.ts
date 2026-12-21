@@ -10,6 +10,7 @@ export const CHAT_TO_CASH_MIGRATION_V1_KEY = 'chat_to_cash_book_seed_v1'
 export const CHAT_TO_CASH_MIGRATION_V2_KEY = 'chat_to_cash_book_title_cover_v2'
 export const CHAT_TO_CASH_MIGRATION_V3_KEY = 'chat_to_cash_book_title_v3'
 export const CHAT_TO_CASH_MIGRATION_V4_KEY = 'chat_to_cash_book_align_v4'
+export const CHAT_TO_CASH_MIGRATION_V5_KEY = 'chat_to_cash_book_preface_v5'
 
 export const CHAT_TO_CASH_ASSET_FILENAMES = [
   'chat-to-cash-cover-front.png',
@@ -105,10 +106,10 @@ export async function runChatToCashBookSeedMigration(
     }
   }
 
-  if (migrationState[CHAT_TO_CASH_MIGRATION_V4_KEY]) {
+  if (migrationState[CHAT_TO_CASH_MIGRATION_V5_KEY]) {
     return {
       applied: false,
-      reason: 'already_applied_v4',
+      reason: 'already_applied_v5',
       projectId: CHAT_TO_CASH_BOOK_ID,
       createdChapterCount: 0,
       upgradedChapterCount: 0,
@@ -217,10 +218,18 @@ export async function runChatToCashBookSeedMigration(
       refreshedChapterNos: [0, 9, 10, 13],
       upgradedChapterCount,
     }
+    migrationState[CHAT_TO_CASH_MIGRATION_V5_KEY] = {
+      appliedAt: now,
+      projectId: CHAT_TO_CASH_BOOK_ID,
+      title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+      coverImageUrl: CHAT_TO_CASH_COVER_URL,
+      refreshedChapterNos: [0, 9, 10, 13],
+      upgradedChapterCount,
+    }
     await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8')
     return {
       applied: true,
-      reason: 'aligned_v4_cover_and_diagrams',
+      reason: 'aligned_v5_preface_and_diagrams',
       projectId: CHAT_TO_CASH_BOOK_ID,
       createdChapterCount: 0,
       upgradedChapterCount,
