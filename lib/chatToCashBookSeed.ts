@@ -337,6 +337,20 @@ export async function runChatToCashBookSeedMigration(
     coverImageUrl: CHAT_TO_CASH_COVER_URL,
     refreshedChapterNos: [0, 9, 10, 13],
   }
+  migrationState[CHAT_TO_CASH_MIGRATION_V5_KEY] = {
+    appliedAt: now,
+    projectId: CHAT_TO_CASH_BOOK_ID,
+    title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+    coverImageUrl: CHAT_TO_CASH_COVER_URL,
+    refreshedChapterNos: [0, 9, 10, 13],
+  }
+  migrationState[CHAT_TO_CASH_MIGRATION_V6_KEY] = {
+    appliedAt: now,
+    projectId: CHAT_TO_CASH_BOOK_ID,
+    title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+    coverImageUrl: CHAT_TO_CASH_COVER_URL,
+    refreshedChapterNos: [0, 9, 10, 12, 13],
+  }
   await writeFile(
     migrationsFile,
     JSON.stringify(migrationState, null, 2),
