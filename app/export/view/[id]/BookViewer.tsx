@@ -818,6 +818,10 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
         : 'executive';
     const [themePreset, setThemePreset] = useState<'executive' | 'classic' | 'tech' | 'minimal'>(initialTheme);
 
+    const isNovel =
+        project?.id === '2082sw01-56yr-4111-9000-000000002082' ||
+        /novel|นิยาย/i.test(String(project?.extraInfo?.roleOfBook || ''));
+
     // Copyright & CIP Page Customization
     const rawSavedCopyright = project?.extraInfo?.copyright || {};
     const initialCopyright: CopyrightSettings = {
@@ -1321,20 +1325,22 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
             tocUsedPx += rowPx;
         });
 
-        // Reserve space for "เกี่ยวกับผู้เขียน (About the Author)" at the end of TOC
-        const appendixPx = pageSize === 'a4' ? 46 : 42;
-        const lastBudget = tocBuckets.length === 1 ? firstTocBudgetPx : nextTocBudgetPx;
-        if (tocBuckets[tocBuckets.length - 1].length > 0 && tocUsedPx + appendixPx > lastBudget) {
-            tocBuckets.push([]);
+        // Reserve space for "เกี่ยวกับผู้เขียน (About the Author)" at the end of TOC (non-fiction books only)
+        if (!isNovel) {
+            const appendixPx = pageSize === 'a4' ? 46 : 42;
+            const lastBudget = tocBuckets.length === 1 ? firstTocBudgetPx : nextTocBudgetPx;
+            if (tocBuckets[tocBuckets.length - 1].length > 0 && tocUsedPx + appendixPx > lastBudget) {
+                tocBuckets.push([]);
+            }
+            tocBuckets[tocBuckets.length - 1].push({
+                kind: 'appendix',
+                id: 'about-author',
+                chapterNo: 999,
+                title: 'เกี่ยวกับผู้เขียน (About the Author)',
+                rawTitle: 'เกี่ยวกับผู้เขียน',
+                pageNumber: 0,
+            });
         }
-        tocBuckets[tocBuckets.length - 1].push({
-            kind: 'appendix',
-            id: 'about-author',
-            chapterNo: 999,
-            title: 'เกี่ยวกับผู้เขียน (About the Author)',
-            rawTitle: 'เกี่ยวกับผู้เขียน',
-            pageNumber: 0,
-        });
 
         // 2. Now paginate chapters knowing exact tocBuckets.length
         let currentPage = tocStartPage + tocBuckets.length;
@@ -1410,7 +1416,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
             }
         });
 
-        const aboutAuthorPage = currentPage++;
+        const aboutAuthorPage = isNovel ? currentPage : currentPage++;
         const total = currentPage; // including Back Cover
 
         // Fill resolved page numbers back into TOC buckets & flat list
@@ -1885,7 +1891,53 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 </div>
 
                 {/* 2. HALF-TITLE & IMPRINT / COPYRIGHT & CIP PAGE (Page 2) */}
-                {showCopyright && (
+                {showCopyright && isNovel ? (
+                    <div
+                        id="book-imprint"
+                        data-page-num="2"
+                        data-chapter-full-header="หน้าลิขสิทธิ์"
+                        className={`book-page relative ${pageSize === 'a4' ? 'page-a4' : 'page-a5'} ${viewMode === 'pages' ? 'page-sheet shadow-2xl mb-8' : 'w-full mb-12'} bg-white text-slate-800 ${pageSize === 'a5' ? 'p-8 md:p-10' : 'p-12 md:p-16 lg:p-20'} flex flex-col justify-between`}
+                        style={{ breakAfter: 'page', pageBreakAfter: 'always' }}
+                    >
+                        <div className={`${pageSize === 'a5' ? 'pt-6' : 'pt-12'} text-center`}>
+                            <h2 className={`${pageSize === 'a5' ? 'text-xl' : 'text-3xl'} font-bold tracking-tight text-slate-900 font-serif`}>
+                                {copyrightSettings.bookTitle || cleanProjectTitle}
+                            </h2>
+                            <div className="w-10 h-0.5 bg-slate-300 mx-auto mt-3 theme-accent-rule" />
+                        </div>
+
+                        <div className={`max-w-md mx-auto w-full my-auto ${pageSize === 'a5' ? 'space-y-4 text-xs' : 'space-y-6 text-sm'} text-slate-700 leading-relaxed`}>
+                            <div className="space-y-1.5 text-center">
+                                <p className="font-semibold text-slate-900">ผู้เขียน: เสวิญ</p>
+                                <p className="text-slate-600">พิมพ์ครั้งที่ 1 พ.ศ. 2569 (2026)</p>
+                                {cleanValidIsbn(copyrightSettings.isbn) && (
+                                    <p className="font-mono text-slate-700 tracking-wider pt-1">
+                                        ISBN {cleanValidIsbn(copyrightSettings.isbn)}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="border-t border-slate-200 pt-4 space-y-3 text-slate-600 text-left">
+                                <p className="font-semibold text-slate-800">
+                                    สงวนลิขสิทธิ์ตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537
+                                </p>
+                                <p>
+                                    ห้ามคัดลอก ดัดแปลง ทำซ้ำ หรือเผยแพร่ส่วนหนึ่งส่วนใดหรือทั้งหมดของหนังสือเล่มนี้ในรูปแบบใดๆ โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจากผู้เขียน
+                                </p>
+                                <p className="text-slate-500">
+                                    นิยายเรื่องนี้แต่งขึ้นจากจินตนาการ ชื่อบุคคลและสถานที่บางแห่งถูกสมมติขึ้นเพื่อความสมจริงของเนื้อเรื่อง
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="book-page-footer mt-auto pt-2.5 border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 select-none">
+                            <span>{copyrightSettings.bookTitle || cleanProjectTitle}</span>
+                            <span className="tabular-nums font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded border border-slate-200">
+                                หน้า 2
+                            </span>
+                        </div>
+                    </div>
+                ) : showCopyright && (
                     <div 
                         id="book-imprint"
                         data-page-num="2"
@@ -2059,12 +2111,20 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                             href={`#chapter-${item.id}`}
                                             className={`group flex items-baseline justify-between gap-2 text-slate-700 hover:text-blue-600 transition-colors ${pageSize === 'a5' ? 'py-[3px]' : 'py-1'} border-b border-dotted border-slate-200 cursor-pointer`}
                                         >
-                                            <span className={`font-bold ${pageSize === 'a5' ? 'text-[11px] min-w-[46px]' : 'text-sm min-w-[68px]'} shrink-0 text-blue-800 group-hover:text-blue-600 whitespace-nowrap`}>
-                                                {formatChapterLabel(item.chapterNo, item.title)}:
-                                            </span>
-                                            <span className={`${pageSize === 'a5' ? 'text-[11px]' : 'text-sm'} font-medium text-slate-800 group-hover:text-blue-600 flex-1 leading-snug`}>
-                                                {item.title}
-                                            </span>
+                                            {/^ปัจฉิมลิขิต/.test((item.rawTitle || item.title || '').trim()) ? (
+                                                <span className={`${pageSize === 'a5' ? 'text-[11px]' : 'text-sm'} font-bold text-slate-800 group-hover:text-blue-600 flex-1 leading-snug`}>
+                                                    {(item.rawTitle || item.title || '').trim()}
+                                                </span>
+                                            ) : (
+                                                <>
+                                                    <span className={`font-bold ${pageSize === 'a5' ? 'text-[11px] min-w-[46px]' : 'text-sm min-w-[68px]'} shrink-0 text-blue-800 group-hover:text-blue-600 whitespace-nowrap`}>
+                                                        {formatChapterLabel(item.chapterNo, item.rawTitle || item.title)}:
+                                                    </span>
+                                                    <span className={`${pageSize === 'a5' ? 'text-[11px]' : 'text-sm'} font-medium text-slate-800 group-hover:text-blue-600 flex-1 leading-snug`}>
+                                                        {item.title}
+                                                    </span>
+                                                </>
+                                            )}
                                             <span className={`font-mono ${pageSize === 'a5' ? 'text-[10.5px] px-1.5 py-0' : 'text-xs px-2 py-0.5'} font-bold text-slate-600 bg-slate-50 group-hover:bg-blue-50 group-hover:text-blue-600 rounded border border-slate-200 transition-colors shrink-0 tabular-nums`}>
                                                 {item.pageNumber}
                                             </span>
@@ -2277,7 +2337,8 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                     );
                 })}
 
-                {/* 5. BACK MATTER: ABOUT THE AUTHOR (ท้ายเล่ม) */}
+                {/* 5. BACK MATTER: ABOUT THE AUTHOR (ท้ายเล่ม — non-fiction books only) */}
+                {!isNovel && (
                 <div 
                     id="about-author"
                     data-page-num={aboutAuthorPageNumber}
@@ -2332,6 +2393,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                         </span>
                     </div>
                 </div>
+                )}
 
                 {/* 6. BACK COVER (ปกหลัง) */}
                 <div 

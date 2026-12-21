@@ -20,6 +20,7 @@ export const SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY = 'saewin_2084_v5_meb
 export const SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY = 'saewin_2084_v6_full_2x_novel';
 export const SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY = 'saewin_2084_v7_meb_final_approval';
 export const SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY = 'saewin_2084_v8_no_captions_human_polish';
+export const SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY = 'saewin_2084_v9_pure_novel_meb';
 
 export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v3.jpg';
 export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
@@ -51,7 +52,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'MEB Human-Polished Edition v8 — Saewin 2084',
+        edition: 'MEB Pure Novel Edition v9 — Saewin 2084',
     },
 };
 
@@ -172,11 +173,11 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    const v8AlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY]);
-    if (v8AlreadyRan) {
+    const v9AlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY]);
+    if (v9AlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v8_no_captions_human_polish',
+            reason: 'already_applied_v9_pure_novel_meb',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -362,7 +363,16 @@ export async function runSaewin2082BookSeedMigration(
             copiedAssetsCount,
         };
     }
-    migrationState[SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY] = {
+    if (!migrationState[SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY]) {
+        migrationState[SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY] = {
+            appliedAt: now,
+            projectId: SAEW_2082_BOOK_ID,
+            createdChapterCount,
+            upgradedChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY] = {
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,

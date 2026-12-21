@@ -582,12 +582,39 @@ a {
     }
 
     // 5. Imprint / CIP Page XHTML (if enabled)
+    const isNovel =
+        project.id === '2082sw01-56yr-4111-9000-000000002082' ||
+        /novel|นิยาย/i.test(String(project.extraInfo?.roleOfBook || ''))
     const showImprint = copyrightSettings?.showCopyrightPage !== false
     if (showImprint) {
         manifestItems.push(`<item id="imprint" href="imprint.xhtml" media-type="application/xhtml+xml"/>`)
         spineItems.push(`<itemref idref="imprint"/>`)
 
-        const imprintXhtml = `<?xml version="1.0" encoding="UTF-8"?>
+        const imprintXhtml = isNovel
+            ? `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="th">
+<head>
+    <title>หน้าลิขสิทธิ์</title>
+    <link rel="stylesheet" type="text/css" href="styles.css"/>
+</head>
+<body epub:type="colophon">
+    <h1 style="text-align: center; border: none;">${escapeXml(bookTitle)}</h1>
+
+    <div class="colophon-meta" style="text-align: center;">
+        <p class="no-indent"><strong>ผู้เขียน:</strong> เสวิญ</p>
+        <p class="no-indent">พิมพ์ครั้งที่ 1 พ.ศ. 2569 (2026)</p>
+        ${isbn ? `<p class="no-indent" style="margin-top: 0.6em; font-weight: bold;">ISBN ${escapeXml(isbn)}</p>` : ''}
+    </div>
+
+    <div class="legal-notice">
+        <p class="no-indent"><strong>สงวนลิขสิทธิ์ตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537</strong></p>
+        <p class="no-indent">ห้ามคัดลอก ดัดแปลง ทำซ้ำ หรือเผยแพร่ส่วนหนึ่งส่วนใดหรือทั้งหมดของหนังสือเล่มนี้ในรูปแบบใดๆ โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษรจากผู้เขียน</p>
+        <p class="no-indent" style="margin-top: 0.8em;">นิยายเรื่องนี้แต่งขึ้นจากจินตนาการ ชื่อบุคคลและสถานที่บางแห่งถูกสมมติขึ้นเพื่อความสมจริงของเนื้อเรื่อง</p>
+    </div>
+</body>
+</html>`
+            : `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="th">
 <head>
