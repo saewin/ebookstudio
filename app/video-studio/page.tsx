@@ -20,6 +20,7 @@ import {
   RefreshCw,
   HardDrive,
 } from 'lucide-react'
+import Motion2DRenderer from './Motion2DRenderer'
 import type {
   VideoStudioState,
   VideoProject,
@@ -304,6 +305,9 @@ export default function VideoStudioPage() {
           </button>
         </div>
       )}
+
+      {/* Zero-Cost Built-in 2D Viral Motion Graphics Renderer */}
+      <Motion2DRenderer />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: AI Director + Project List */}
