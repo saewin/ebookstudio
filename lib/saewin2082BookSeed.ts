@@ -18,6 +18,7 @@ export const SAEW_2082_MIGRATION_V3_1_CH6_ANCHOR_CLARITY_KEY = 'saewin_2084_v3_1
 export const SAEW_2082_MIGRATION_V4_HUMAN_LITERARY_MEB_KEY = 'saewin_2084_v4_human_literary_meb';
 export const SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY = 'saewin_2084_v5_meb_clarity_master';
 export const SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY = 'saewin_2084_v6_full_2x_novel';
+export const SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY = 'saewin_2084_v7_meb_final_approval';
 
 export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v3.jpg';
 export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
@@ -49,7 +50,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'MEB Full-Length 2x Master Edition v6 — Saewin 2084',
+        edition: 'MEB Final Approval Edition v7 — Saewin 2084',
     },
 };
 
@@ -59,9 +60,8 @@ export const SAEW_2082_CHAPTERS: SeedBookChapterData[] = [
     ...SAEW_2082_PART3_CHAPTERS,
 ].sort((a, b) => a.chapterNo - b.chapterNo);
 
-const CHAPTER_CTA_PRESET_MAP: Record<string, string[]> = {
-    'sw-ch13-science-dossier': ['ebooks', 'articles'],
-};
+// Fiction ebook: no promotional CTA/QR boxes (MEB rejects them).
+const CHAPTER_CTA_PRESET_MAP: Record<string, string[]> = {};
 
 async function buildPresetCtaHtml(presetId: string): Promise<string> {
     const preset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === presetId);
@@ -171,11 +171,11 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    const v6Full2xNovelAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY]);
-    if (v6Full2xNovelAlreadyRan) {
+    const v7FinalApprovalAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY]);
+    if (v7FinalApprovalAlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v6_full_2x_novel',
+            reason: 'already_applied_v7_meb_final_approval',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -343,7 +343,16 @@ export async function runSaewin2082BookSeedMigration(
             title: SAEW_2082_PROJECT_TEMPLATE.title,
         };
     }
-    migrationState[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY] = {
+    if (!migrationState[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY]) {
+        migrationState[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY] = {
+            appliedAt: now,
+            projectId: SAEW_2082_BOOK_ID,
+            createdChapterCount,
+            upgradedChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY] = {
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,
