@@ -23,6 +23,7 @@ import {
 } from './book3BioAccuracyMigration';
 import { PROFIT_ENGINE_BOOK_MIGRATION_V3_KEY, runProfitEngineBookSeedMigration } from './profitEngineBookSeed';
 import { CEO20_BOOK_MIGRATION_V3_KEY, runCeo20BookSeedMigration } from './ceo20BookSeed';
+import { CHAT_TO_CASH_MIGRATION_V1_KEY, runChatToCashBookSeedMigration } from './chatToCashBookSeed';
 import {
     MINIMALIST_SELFPRENEUR_MIGRATION_V16_200PAGES_KEY,
     runMinimalistSelfpreneurBookSeedMigration,
@@ -65,7 +66,7 @@ import {
     runVibeCodingContentBookSeedMigration,
 } from './vibeCodingContentBookSeed';
 import {
-    SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY,
+    SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY,
     runSaewin2082BookSeedMigration,
 } from './saewin2082BookSeed';
 
@@ -135,6 +136,8 @@ let profitEngineMigrationPromise: Promise<void> | null = null;
 let profitEngineMigrationDoneInMemory = false;
 let ceo20MigrationPromise: Promise<void> | null = null;
 let ceo20MigrationDoneInMemory = false;
+let chatToCashMigrationPromise: Promise<void> | null = null;
+let chatToCashMigrationDoneInMemory = false;
 let minimalistMigrationPromise: Promise<void> | null = null;
 let minimalistMigrationDoneInMemory = false;
 let promptMarketingMigrationPromise: Promise<void> | null = null;
@@ -187,6 +190,9 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!ceo20MigrationDoneInMemory) {
         await ensureCeo20BookSeed();
+    }
+    if (!chatToCashMigrationDoneInMemory) {
+        await ensureChatToCashBookSeed();
     }
     if (!minimalistMigrationDoneInMemory) {
         await ensureMinimalistSelfpreneurBookSeed();
@@ -703,6 +709,29 @@ async function ensureCeo20BookSeed(): Promise<void> {
     await ceo20MigrationPromise;
 }
 
+async function ensureChatToCashBookSeed(): Promise<void> {
+    if (chatToCashMigrationDoneInMemory) return;
+    if (!chatToCashMigrationPromise) {
+        chatToCashMigrationPromise = (async () => {
+            try {
+                await runChatToCashBookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[CHAT_TO_CASH_MIGRATION_V1_KEY]) {
+                        chatToCashMigrationDoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[Chat-to-Cash Book Seed Migration] Error:', err);
+            } finally {
+                chatToCashMigrationPromise = null;
+            }
+        })();
+    }
+    await chatToCashMigrationPromise;
+}
+
 async function ensureMinimalistSelfpreneurBookSeed(): Promise<void> {
     if (minimalistMigrationDoneInMemory) return;
     if (!minimalistMigrationPromise) {
@@ -926,7 +955,7 @@ async function ensureSaewin2082BookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY]) {
+                    if (parsed && parsed[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY]) {
                         saewin2082DoneInMemory = true;
                     }
                 }
@@ -953,6 +982,9 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!ceo20MigrationDoneInMemory) {
         await ensureCeo20BookSeed();
+    }
+    if (!chatToCashMigrationDoneInMemory) {
+        await ensureChatToCashBookSeed();
     }
     if (!minimalistMigrationDoneInMemory) {
         await ensureMinimalistSelfpreneurBookSeed();
@@ -1010,6 +1042,9 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!ceo20MigrationDoneInMemory) {
         await ensureCeo20BookSeed();
+    }
+    if (!chatToCashMigrationDoneInMemory) {
+        await ensureChatToCashBookSeed();
     }
     if (!minimalistMigrationDoneInMemory) {
         await ensureMinimalistSelfpreneurBookSeed();

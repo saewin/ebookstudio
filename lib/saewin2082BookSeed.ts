@@ -17,6 +17,7 @@ export const SAEW_2082_MIGRATION_V3_BESTSELLER_POLISH_KEY = 'saewin_2084_scifi_n
 export const SAEW_2082_MIGRATION_V3_1_CH6_ANCHOR_CLARITY_KEY = 'saewin_2084_v3_1_cover_v3_and_ch6_clarity';
 export const SAEW_2082_MIGRATION_V4_HUMAN_LITERARY_MEB_KEY = 'saewin_2084_v4_human_literary_meb';
 export const SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY = 'saewin_2084_v5_meb_clarity_master';
+export const SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY = 'saewin_2084_v6_full_2x_novel';
 
 export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v3.jpg';
 export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
@@ -48,7 +49,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'MEB Clarity Master Edition v5 — Saewin 2084',
+        edition: 'MEB Full-Length 2x Master Edition v6 — Saewin 2084',
     },
 };
 
@@ -170,11 +171,11 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    const v5MebClarityMasterAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY]);
-    if (v5MebClarityMasterAlreadyRan) {
+    const v6Full2xNovelAlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY]);
+    if (v6Full2xNovelAlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v5_meb_clarity_master',
+            reason: 'already_applied_v6_full_2x_novel',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -331,7 +332,18 @@ export async function runSaewin2082BookSeedMigration(
             frontCoverUrl: SAEW_2082_COVER_FRONT_URL,
         };
     }
-    migrationState[SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY] = {
+    if (!migrationState[SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY]) {
+        migrationState[SAEW_2082_MIGRATION_V5_MEB_CLARITY_MASTER_KEY] = {
+            appliedAt: now,
+            projectId: SAEW_2082_BOOK_ID,
+            createdChapterCount,
+            upgradedChapterCount,
+            copiedAssetsCount,
+            frontCoverUrl: SAEW_2082_COVER_FRONT_URL,
+            title: SAEW_2082_PROJECT_TEMPLATE.title,
+        };
+    }
+    migrationState[SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY] = {
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,
