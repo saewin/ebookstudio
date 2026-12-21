@@ -1,0 +1,14 @@
+# Security: Never commit real API keys or customer data
+.env
+.env.local
+.env.*.local
+
+# Real customer exports
+customer-real-*.csv
+real-orders-*.csv
+correction-log-*.md
+
+# OS & Logs
+.DS_Store
+*.log
+node_modules/

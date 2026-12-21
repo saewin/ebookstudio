@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OnePersonCEO · Chat-to-Cash Local Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">1P</div>
+        <div>
+          <div class="brand-title">Chat-to-Cash Local Workbench</div>
+          <div class="brand-subtitle">OnePersonCEO · เสวิญ · ทำงานบนเครื่องของคุณแบบ Local-First</div>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-gold" id="active-mode-badge">โหมด: Study / Shadow</span>
+        <span class="pill pill-safe" id="circuit-badge">DRY-RUN SAFE</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="เครื่องมือหลัก">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="rfm">
+        📊 CSV → RFM &amp; RSV
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="scripts">
+        💬 Script Builder (7-Beat)
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sandbox">
+        🛡️ Sandbox / 3 โหมด &amp; Correction Log
+      </button>
+    </nav>
+
+    <main class="workspace">
+      <!-- TAB 1: CSV -> RFM -->
+      <section class="tab-panel active" id="panel-rfm" role="tabpanel">
+        <div class="card controls-card">
+          <div class="card-header">
+            <div>
+              <h2>นำเข้าไฟล์ CSV และคำนวณกลุ่มลูกค้า</h2>
+              <p class="muted">ใช้รหัสลูกค้าแทนชื่อ/เบอร์โทรจริง · รองรับคอลัมน์ <code>customer_id, order_date, order_count, total_spent, last_chat_hours</code></p>
+            </div>
+            <div class="btn-row">
+              <label class="btn btn-secondary file-label">
+                อัปโหลด CSV
+                <input type="file" id="csv-file-input" accept=".csv,text/csv" hidden />
+              </label>
+              <button type="button" class="btn btn-primary" id="btn-load-sample">
+                โหลดข้อมูลจำลอง (25 ราย)
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="cycle-days-input">รอบซื้อซ้ำเฉลี่ย (วัน)</label>
+              <input type="number" id="cycle-days-input" min="7" max="180" value="30" />
+            </div>
+            <div class="field">
+              <label for="repeat-profit-input">กำไรสุทธิต่อออเดอร์ซื้อซ้ำ (บาท)</label>
+              <input type="number" id="repeat-profit-input" min="1" value="600" />
+            </div>
+            <div class="field">
+              <label for="rfm-segment-filter">กรองกลุ่ม RFM</label>
+              <select id="rfm-segment-filter">
+                <option value="ALL">ทุกกลุ่ม</option>
+                <option value="Champions">Champions</option>
+                <option value="Loyal">Loyal</option>
+                <option value="Potential Loyalist">Potential Loyalist</option>
+                <option value="New">New</option>
+                <option value="At Risk">At Risk</option>
+                <option value="Lost/Hibernating">Lost/Hibernating</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rfm-temp-filter">กรองอุณหภูมิแชท</label>
+              <select id="rfm-temp-filter">
+                <option value="ALL">ทุกอุณหภูมิ</option>
+                <option value="Hot">Hot (≤ 24 ชม.)</option>
+                <option value="Warm">Warm (25–168 ชม.)</option>
+                <option value="Cold">Cold (&gt; 168 ชม.)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rfm-search-input">ค้นหารหัส / หมายเหตุ</label>
+              <input type="text" id="rfm-search-input" placeholder="เช่น C007 หรือ RSV" />
+            </div>
+            <div class="field field-actions">
+              <label>ส่งออกแผนหน้างาน</label>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-rfm-csv">Export .csv</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-rfm-md">Export .md</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="rfm-kpis">
+          <div class="kpi-card">
+            <div class="kpi-label">ลูกค้าทั้งหมด</div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <div class="kpi-sub">รายในตาราง</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hot (อยู่ในหน้าต่าง 24 ชม.)</div>
+            <div class="kpi-value text-green" id="kpi-hot">0</div>
+            <div class="kpi-sub">ปิดการขายตรงได้ทันที</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">RSV Due Now (ถึงรอบซื้อซ้ำ)</div>
+            <div class="kpi-value text-gold" id="kpi-rsv-due">0</div>
+            <div class="kpi-sub">เน้นกลุ่มนี้ก่อนช่วยลดเสี่ยงบล็อก</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">At Risk / Lost (มูลค่าสูงที่เงียบ)</div>
+            <div class="kpi-value text-amber" id="kpi-at-risk">0</div>
+            <div class="kpi-sub">ควรปลุกแบบ Link-Free Value Drop</div>
+          </div>
+          <div class="kpi-card kpi-highlight">
+            <div class="kpi-label">กำไรคาดการณ์ถ้าดึงกลับมาได้ 10%</div>
+            <div class="kpi-value text-gold" id="kpi-est-profit">฿0</div>
+            <div class="kpi-sub" id="kpi-est-detail">คิดจาก Due Now + At Risk (บาทจริง)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>ตารางจัดกลุ่ม RFM (1–5) · อุณหภูมิแชท · RSV</h3>
+            <span class="muted" id="rfm-row-count">แสดง 0 รายการ</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>รหัส</th>
+                  <th>กลุ่ม RFM</th>
+                  <th>R/F/M</th>
+                  <th>ซื้อล่าสุด (วัน)</th>
+                  <th>ยอดสะสม (บ.)</th>
+                  <th>อุณหภูมิแชท</th>
+                  <th>RSV Bucket</th>
+                  <th>แนวทางทักที่ปลอดภัย</th>
+                </tr>
+              </thead>
+              <tbody id="rfm-table-body">
+                <tr>
+                  <td colspan="8" class="empty-cell">กด “โหลดข้อมูลจำลอง (25 ราย)” หรืออัปโหลด CSV ของคุณเพื่อเริ่มคำนวณ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCRIPT BUILDER -->
+      <section class="tab-panel" id="panel-scripts" role="tabpanel">
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>สร้างสคริปต์แชทมือถือ (Call Center → Messenger)</h2>
+                <p class="muted">1 บับเบิล = 1 ไอเดีย · สั้น อ่านจบเร็ว แปลความคุ้มค่าเป็นบาทจริง</p>
+              </div>
+            </div>
+
+            <div class="preset-row" id="script-presets">
+              <button type="button" class="chip active" data-preset="seven-beat">7-Beat Full Close</button>
+              <button type="button" class="chip" data-preset="link-free">Link-Free Value Drop</button>
+              <button type="button" class="chip" data-preset="objection-price">แก้ข้อโต้แย้ง: แพงไปไหม</button>
+              <button type="button" class="chip" data-preset="objection-think">แก้ข้อโต้แย้ง: ขอคิดดูก่อน</button>
+            </div>
+
+            <div class="controls-grid two-col">
+              <div class="field">
+                <label for="script-brand">ชื่อร้าน / แบรนด์</label>
+                <input type="text" id="script-brand" value="ร้านสมดุลดี" />
+              </div>
+              <div class="field">
+                <label for="script-product">สินค้าหลัก</label>
+                <input type="text" id="script-product" value="ชุดเติมสมดุลผัก" />
+              </div>
+              <div class="field">
+                <label for="script-price">ราคาเซตแนะนำ (บาท)</label>
+                <input type="number" id="script-price" value="890" />
+              </div>
+              <div class="field">
+                <label for="script-days">ใช้ได้กี่วัน (เพื่อคิดบาท/วัน)</label>
+                <input type="number" id="script-days" value="30" min="1" />
+              </div>
+              <div class="field">
+                <label for="script-keyword">คีย์เวิร์ดเปิดหน้าต่าง 24 ชม.</label>
+                <input type="text" id="script-keyword" value="อ่าน" />
+              </div>
+              <div class="field">
+                <label for="script-particle">คำลงท้าย</label>
+                <select id="script-particle">
+                  <option value="ครับ">ครับ</option>
+                  <option value="ค่ะ">ค่ะ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field mt-16">
+              <label for="script-editor">แก้ไขข้อความทีละบับเบิล (แยกบับเบิลด้วยบรรทัดว่าง)</label>
+              <textarea id="script-editor" rows="12" spellcheck="false"></textarea>
+            </div>
+
+            <div class="btn-row mt-12">
+              <button type="button" class="btn btn-primary" id="btn-apply-script-vars">รีเซ็ตจากตัวแปรด้านบน</button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-script">คัดลอกทั้งหมด</button>
+              <button type="button" class="btn btn-secondary" id="btn-export-script-md">Export .md</button>
+            </div>
+            <p class="inline-feedback" id="script-feedback"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>พรีวิวหน้าจอมือถือ (Messenger Bubbles)</h3>
+                <p class="muted" id="script-safety-summary">กำลังตรวจความยาวและลิงก์...</p>
+              </div>
+              <span class="pill" id="script-link-pill">Link-Free ✓</span>
+            </div>
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="dot-online"></span>
+                <span id="preview-brand-name">ร้านสมดุลดี</span>
+              </div>
+              <div class="chat-stream" id="chat-preview-stream"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SANDBOX / MODE SIMULATOR & CORRECTION LOG -->
+      <section class="tab-panel" id="panel-sandbox" role="tabpanel">
+        <div class="card mb-16">
+          <div class="card-header">
+            <div>
+              <h2>เลือกโหมดทำงาน (3 Operating Modes)</h2>
+              <p class="muted">เริ่มจาก Study → ขยับสู่ Hybrid 2-Min SLA → ค่อยเปิด Full AI เมื่อ Correction Log นิ่งแล้ว</p>
+            </div>
+            <button type="button" class="btn btn-danger-outline" id="btn-toggle-368">
+              จำลอง Error 368 Circuit Breaker: ปิดอยู่
+            </button>
+          </div>
+          <div class="mode-grid" id="mode-selector">
+            <button type="button" class="mode-card active" data-mode="study">
+              <div class="mode-title">1. Study / Shadow</div>
+              <div class="mode-desc">AI ร่างคำตอบอย่างเดียว ไม่ส่งออกจริง ให้แอดมินตรวจ แก้ และเก็บลง Correction Log</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="hybrid">
+              <div class="mode-title">2. Hybrid 2-Min SLA</div>
+              <div class="mode-desc">เคสง่าย AI ช่วยตอบใน 24 ชม. · เคสอ่อนไหวส่งต่อคนจริงพร้อมนับถอยหลัง 2 นาที</div>
+            </button>
+            <button type="button" class="mode-card" data-mode="full">
+              <div class="mode-title">3. Full AI</div>
+              <div class="mode-desc">ตอบอัตโนมัติในหน้าต่าง 24 ชม. เมื่อผ่านด่าน Safety ครบทุกข้อ (ยังมี HITL ยืนยันสลิป)</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>ทดสอบสถานการณ์แชท (Safety Simulator)</h3>
+            </div>
+            <div class="preset-row" id="sandbox-quick-cases">
+              <button type="button" class="chip" data-msg="ราคาเท่าไหร่ครับ สั่งยังไง" data-hours="4" data-tag="NONE" data-draft="ชุดละ 890 บาท ส่งฟรีครับ ตกวันละประมาณ 30 บาท รับแบบโอนหรือเก็บปลายทางดีครับ?">เคสง่าย (4 ชม.)</button>
+              <button type="button" class="chip" data-msg="ใช้แล้วแพ้ค่ะ ขอคืนเงิน" data-hours="2" data-tag="NONE" data-draft="ขออภัยมากครับ เดี๋ยวทีมงานรีบช่วยตรวจสอบให้นะครับ">เคสอ่อนไหว (Escalate)</button>
+              <button type="button" class="chip" data-msg="เคยทักไว้นานแล้ว" data-hours="48" data-tag="POST_PURCHASE_UPDATE" data-draft="แจ้งโปรพิเศษลดวันนี้ครับ กดดูได้ที่ https://bit.ly/promo">นอก 24 ชม. + Tag เลิกใช้ + ลิงก์</button>
+              <button type="button" class="chip" data-msg="หยุดส่งข้อความมานะครับ" data-hours="1" data-tag="NONE" data-draft="รับทราบครับ ขอขอบคุณและขออภัยที่รบกวน ทางร้านหยุดส่งข้อความแล้วครับ">ขอยกเลิก (Opt-Out)</button>
+            </div>
+
+            <div class="field">
+              <label for="sim-customer-msg">ข้อความจากลูกค้า</label>
+              <input type="text" id="sim-customer-msg" value="ราคาเท่าไหร่ครับ สั่งยังไง" />
+            </div>
+
+            <div class="controls-grid two-col mt-12">
+              <div class="field">
+                <label for="sim-hours">เวลาที่ผ่านไปจากข้อความล่าสุด (ชั่วโมง)</label>
+                <input type="number" id="sim-hours" min="0" max="2000" value="4" />
+              </div>
+              <div class="field">
+                <label for="sim-tag">Message Tag ที่ต้องการแนบ</label>
+                <select id="sim-tag">
+                  <option value="NONE">NONE (ส่งปกติใน 24 ชม.)</option>
+                  <option value="HUMAN_AGENT">HUMAN_AGENT (คนจริงซัพพอร์ต 7 วัน)</option>
+                  <option value="POST_PURCHASE_UPDATE">POST_PURCHASE_UPDATE (เลิกใช้ปี 2026)</option>
+                  <option value="CONFIRMED_EVENT_UPDATE">CONFIRMED_EVENT_UPDATE (เลิกใช้ปี 2026)</option>
+                  <option value="ACCOUNT_UPDATE">ACCOUNT_UPDATE (เลิกใช้ปี 2026)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field mt-12">
+              <label for="sim-ai-draft">ร่างคำตอบของ AI</label>
+              <textarea id="sim-ai-draft" rows="3">ชุดละ 890 บาท ส่งฟรีครับ ตกวันละประมาณ 30 บาท รับแบบโอนหรือเก็บปลายทางดีครับ?</textarea>
+            </div>
+
+            <div class="btn-row mt-12">
+              <button type="button" class="btn btn-primary" id="btn-run-sim">ตรวจความปลอดภัย &amp; จำลองคำตัดสิน</button>
+            </div>
+
+            <div class="verdict-box mt-16" id="sim-verdict-box">
+              <div class="verdict-top">
+                <span class="verdict-badge" id="verdict-badge">DRAFT ONLY</span>
+                <span class="sla-timer hidden" id="sla-timer">SLA คนจริง: 02:00</span>
+              </div>
+              <p class="verdict-summary" id="verdict-summary">กด “ตรวจความปลอดภัย &amp; จำลองคำตัดสิน” เพื่อรันด่านตรวจทั้ง 5 ข้อ</p>
+              <ul class="check-list" id="verdict-checks"></ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Self-Improving Correction Log</h3>
+                <p class="muted">แก้คำตอบ AI ให้ดีขึ้นแล้วบันทึกไว้ในเครื่อง — สัปดาห์ละครั้ง Export ไปใช้กับ <code>Prompt 13</code></p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-log-md">Export Log (.md)</button>
+            </div>
+
+            <div class="field">
+              <label for="log-human-reply">คำตอบที่ถูกต้อง / คำตอบที่เจ้าของอนุมัติ</label>
+              <textarea id="log-human-reply" rows="3" placeholder="เขียนคำตอบเวอร์ชันที่กระชับ อบอุ่น และปลอดภัยกว่า..."></textarea>
+            </div>
+            <div class="controls-grid two-col mt-12">
+              <div class="field">
+                <label for="log-reason">เหตุผลที่แก้ AI</label>
+                <select id="log-reason">
+                  <option value="โทนแข็ง">โทนแข็ง / ไม่เป็นธรรมชาติ</option>
+                  <option value="ยาวเกินไป">ยาวเกินไปสำหรับมือถือ</option>
+                  <option value="ผิดนโยบาย">ผิดนโยบาย / เสี่ยงโดนบล็อก</option>
+                  <option value="พลาดข้อมูลสินค้า">พลาดข้อมูลสินค้า / ราคา</option>
+                  <option value="ยังไม่คลายข้อโต้แย้ง">ยังไม่คลายข้อโต้แย้ง</option>
+                  <option value="ควรส่งให้คนจริง">ควรส่งให้คนจริง</option>
+                </select>
+              </div>
+              <div class="field field-actions">
+                <label>&nbsp;</label>
+                <button type="button" class="btn btn-primary" id="btn-save-log">บันทึกลง Correction Log</button>
+              </div>
+            </div>
+            <p class="inline-feedback" id="log-feedback"></p>
+
+            <div class="log-header-bar mt-12">
+              <span class="muted" id="log-count-label">บันทึกแล้ว 0 เคส</span>
+              <button type="button" class="btn-link-danger" id="btn-clear-log">ล้างทั้งหมด</button>
+            </div>
+            <div class="log-list" id="log-list">
+              <div class="empty-log">ยังไม่มีรายการ Correction Log — ลองแก้คำตอบด้านบนแล้วกดบันทึกครับ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      OnePersonCEO Chat-to-Cash Local Starter Kit · เสวิญ &amp; อาจารย์โอ๋ · Zero-Dependency · ห้ามใส่ API Key หรือข้อมูลลูกค้าจริงลงไฟล์หน้าบ้าน
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
