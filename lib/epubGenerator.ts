@@ -632,7 +632,7 @@ a {
         manifestItems.push(`<item id="${fileId}" href="${fileName}" media-type="application/xhtml+xml"/>`)
         spineItems.push(`<itemref idref="${fileId}"/>`)
 
-        const chapLabel = chap.chapterNo === 0 ? 'คำนำ' : `บทที่ ${chap.chapterNo}`
+        const chapLabel = chap.chapterNo === 0 ? (/^บทนำ/.test(chap.title || '') ? 'บทนำ' : 'คำนำ') : `บทที่ ${chap.chapterNo}`
         const chapTitle = chap.title || chapLabel
         const parsedContent = await parseAndCleanToXhtml(chap.content || '<p>เนื้อหาอยู่ระหว่างการจัดทำ</p>')
         const bodyContent = await embedInlineImagesInXhtml(
@@ -681,7 +681,7 @@ a {
 
     // 7. Navigation Document (OEBPS/nav.xhtml - EPUB 3 Standard)
     const navItems = sortedChapters.map((c, i) => {
-        const label = c.chapterNo === 0 ? 'คำนำ' : `บทที่ ${c.chapterNo}`
+        const label = c.chapterNo === 0 ? (/^บทนำ/.test(c.title || '') ? 'บทนำ' : 'คำนำ') : `บทที่ ${c.chapterNo}`
         return `<li><a href="chapter_${i + 1}.xhtml">${escapeXml(c.title || label)}</a></li>`
     }).join('\n            ')
 
@@ -716,7 +716,7 @@ a {
         playOrder++
     }
     sortedChapters.forEach((c, i) => {
-        const label = c.chapterNo === 0 ? 'คำนำ' : `บทที่ ${c.chapterNo}`
+        const label = c.chapterNo === 0 ? (/^บทนำ/.test(c.title || '') ? 'บทนำ' : 'คำนำ') : `บทที่ ${c.chapterNo}`
         ncxPoints.push(`
     <navPoint id="navpoint-${playOrder}" playOrder="${playOrder}">
       <navLabel><text>${escapeXml(c.title || label)}</text></navLabel>

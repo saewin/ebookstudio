@@ -120,19 +120,23 @@ function cleanChapterTitle(title: string): string {
 }
 
 // Format chapter label for badges and TOC
-function formatChapterLabel(chapterNo: number): string {
-    if (chapterNo === 0) return 'คำนำ';
+function formatChapterLabel(chapterNo: number, title: string = ''): string {
+    const t = (title || '').trim();
+    if (/^ปัจฉิมลิขิต/.test(t)) return 'ปัจฉิมลิขิต';
+    if (chapterNo === 0) return /^บทนำ/.test(t) ? 'บทนำ' : 'คำนำ';
     return `บทที่ ${chapterNo}`;
 }
 
 // Full descriptive header for running headers/footers
 function getFullChapterHeader(chapterNo: number, title: string): string {
     const clean = cleanChapterTitle(title);
+    if (/^ปัจฉิมลิขิต/.test((title || '').trim())) return (title || '').trim();
     if (chapterNo === 0) {
+        const isNovelPrologue = /^บทนำ/.test((title || '').trim());
         if (!clean || clean === 'คำนำ' || clean === 'บทนำ' || clean === '(Introduction)') {
-            return 'คำนำ (Preface)';
+            return isNovelPrologue ? 'บทนำ' : 'คำนำ (Preface)';
         }
-        return `คำนำ: ${clean}`;
+        return `${isNovelPrologue ? 'บทนำ' : 'คำนำ'}: ${clean}`;
     }
     return `บทที่ ${chapterNo}: ${clean || title}`;
 }
@@ -1192,12 +1196,12 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                 // Measure exact chapter hero header + hero image height outside .prose (matches real page DOM 1:1)
                 const heroHtml = [
                     `<div class="chapter-hero-header ${pageSize === 'a5' ? 'mb-2' : 'mb-4'} text-center shrink-0">`,
-                    `<div class="flex items-center justify-center gap-2 mb-1"><span class="inline-block ${pageSize === 'a5' ? 'px-3 py-0.5 text-[11px]' : 'px-3.5 py-0.5 text-xs'} font-bold rounded-full uppercase tracking-wider border">${formatChapterLabel(chap.chapterNo)}</span></div>`,
+                    `<div class="flex items-center justify-center gap-2 mb-1"><span class="inline-block ${pageSize === 'a5' ? 'px-3 py-0.5 text-[11px]' : 'px-3.5 py-0.5 text-xs'} font-bold rounded-full uppercase tracking-wider border">${formatChapterLabel(chap.chapterNo, chap.title)}</span></div>`,
                     `<h2 class="${headingScale.h1} leading-snug font-bold tracking-tight font-serif">${cleanTitle}</h2>`,
                     `<div class="${pageSize === 'a5' ? 'w-14 h-0.5 mt-2' : 'w-16 h-1 mt-2.5'} mx-auto rounded-full theme-accent-rule"></div>`,
                     `</div>`,
                     directImgUrl
-                        ? `<figure class="chapter-hero-figure ${pageSize === 'a5' ? 'my-2' : 'my-4'} text-left shrink-0 w-full"><div style="height:${pageSize === 'a5' ? 360 : 480}px"></div><figcaption class="mt-1.5 text-[10.5px] italic text-left">ภาพประกอบ ${formatChapterLabel(chap.chapterNo)}: ${cleanTitle}</figcaption></figure>`
+                        ? `<figure class="chapter-hero-figure ${pageSize === 'a5' ? 'my-2' : 'my-4'} text-left shrink-0 w-full"><div style="height:${pageSize === 'a5' ? 360 : 480}px"></div><figcaption class="mt-1.5 text-[10.5px] italic text-left">ภาพประกอบ ${formatChapterLabel(chap.chapterNo, chap.title)}: ${cleanTitle}</figcaption></figure>`
                         : '',
                 ].join('');
                 heroEl.innerHTML = heroHtml;
@@ -2056,7 +2060,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                             className={`group flex items-baseline justify-between gap-2 text-slate-700 hover:text-blue-600 transition-colors ${pageSize === 'a5' ? 'py-[3px]' : 'py-1'} border-b border-dotted border-slate-200 cursor-pointer`}
                                         >
                                             <span className={`font-bold ${pageSize === 'a5' ? 'text-[11px] min-w-[46px]' : 'text-sm min-w-[68px]'} shrink-0 text-blue-800 group-hover:text-blue-600 whitespace-nowrap`}>
-                                                {formatChapterLabel(item.chapterNo)}:
+                                                {formatChapterLabel(item.chapterNo, item.title)}:
                                             </span>
                                             <span className={`${pageSize === 'a5' ? 'text-[11px]' : 'text-sm'} font-medium text-slate-800 group-hover:text-blue-600 flex-1 leading-snug`}>
                                                 {item.title}
@@ -2115,7 +2119,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                     <div className={`chapter-hero-header ${pageSize === 'a5' ? 'mb-2' : 'mb-4'} text-center shrink-0 relative group`}>
                                         <div className="relative flex items-center justify-center mb-1">
                                             <span className={`inline-block ${pageSize === 'a5' ? 'px-3 py-0.5 text-[11px]' : 'px-3.5 py-0.5 text-xs'} bg-blue-50 text-blue-700 font-bold rounded-full uppercase tracking-wider border border-blue-100`}>
-                                                {formatChapterLabel(page.chapterNo)}
+                                                {formatChapterLabel(page.chapterNo, page.fullHeader)}
                                             </span>
                                             <button
                                                 onClick={() => handleOpenQuickEdit(page.chapterId)}
@@ -2146,7 +2150,7 @@ export default function BookViewer({ chapters, projectTitle, project, projectId 
                                             />
                                         </div>
                                         <figcaption className="mt-1.5 text-[10.5px] text-slate-500 italic text-left">
-                                            ภาพประกอบ {formatChapterLabel(page.chapterNo)}: {page.chapterTitle}
+                                            ภาพประกอบ {formatChapterLabel(page.chapterNo, page.fullHeader)}: {page.chapterTitle}
                                         </figcaption>
                                     </figure>
                                 )}
