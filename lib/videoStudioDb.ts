@@ -45,6 +45,71 @@ function getSeedState(): VideoStudioState {
     updatedAt: now,
   }
 
+  const cashflowPipelineProject: VideoProject = {
+    id: 'vid-cashflow-1-vs-5-pipes',
+    title: '1 ท่อรายได้ (งานประจำ) vs 5 ท่อรายได้ AI Workforce — สไตล์ Cashflow Pipes 15 วิ',
+    preset: 'cashflow-pipeline-pipes',
+    aspectRatio: '9:16',
+    resolution: '1080p',
+    preferredEngine: 'cloud-gemini-omni',
+    conceptTh:
+      'คลิปสั้น 9:16 สไตล์ 2.5D Dark Industrial Cashflow Simulation (แบบ Reel 68K ไลก์): ผนังอิฐมืดพร้อมไฟสปอตไลต์ส่องลงมาที่ถังโลหะ 2 ฝั่ง ฝั่งซ้าย "1 INCOME" มีท่อเดียว (JOB) ฝั่งขวา "5 AI INCOMES" มี 5 ท่อ (JOB, EBOOK, WORKSHOP, AI APP, CONTENT) มีเหรียญทองและธนบัตรไหลลงถังพร้อมตัวเลข LED สีเขียววิ่งขึ้น จากนั้นกรรไกรสีแดง "LAYOFF / BOSS" โผล่มาตัดท่อ JOB ทั้งสองฝั่งจนเกิดประกายไฟ ฝั่งซ้ายหยุดสนิท แต่ฝั่งขวาท่อ AI อีก 4 ท่อยังไหลไม่หยุดจนถังล้น',
+    shots: [
+      {
+        id: 'shot-pipes-1',
+        index: 1,
+        title: 'Single-Take 15s: 1 INCOME vs 5 AI INCOMES (Cashflow Pipeline Simulation)',
+        beatLabel: '0–15s Setup → Red Scissors Disruption → 4 Pipes Still Pouring',
+        durationSec: 15,
+        cameraStyle: '2.5D dark industrial infographic motion graphics, warm spotlight, zoom-in payoff',
+        topLabels: {
+          left: '1 INCOME',
+          right: '5 AI INCOMES',
+        },
+        promptEn:
+          'Vertical 9:16 2.5D dark industrial cashflow simulation motion graphics against a textured dark brown brick wall with dramatic warm overhead cone spotlights. Top bold white uppercase headers with red digits: left says "1 INCOME", right says "5 AI INCOMES". Left side has one metallic steel pipe labeled with a crisp white pill tag "JOB" pouring gold coins and green cash bills into a metal bucket with a glowing green digital LED counter ticking up. Right side has five parallel metallic steel pipes labeled "JOB", "EBOOK", "WORKSHOP", "AI APP", and "CONTENT" pouring coins and bills rapidly into a larger glowing LED bucket. At 6 seconds, giant bright red scissors labeled "BOSS" appear and snip the "JOB" pipe on BOTH sides with a bright orange spark flash. Left side completely stops flowing as the stickman drops his hands. Camera smoothly zooms onto the right side: the "JOB" pill tag gets struck through in red, while the remaining four AI income pipes keep pouring gold coins and green bills nonstop as the green LED bucket counter climbs rapidly past ฿250,000+. Ultra-crisp metallic textures, glowing LED digits, coin clink and scissor-snip Foley SFX.',
+        negativePrompt:
+          'blurry, bright flat white background, realistic human face, messy illegible text, watermark, shaky camera',
+        audioCue:
+          'Motivational tense rhythmic beat + metallic coin clinks, crisp cash flutter, dramatic scissor-snip spark SFX',
+        status: 'idle',
+        updatedAt: now,
+      },
+    ],
+    createdAt: now,
+    updatedAt: now,
+  }
+
+  const parallelPathsProject: VideoProject = {
+    id: 'vid-parallel-paths-comic',
+    title: 'รอโอกาส vs สร้างระบบ AI Workforce — สไตล์ Parallel Paths Comic 15 วิ',
+    preset: 'parallel-paths-comic',
+    aspectRatio: '9:16',
+    resolution: '1080p',
+    preferredEngine: 'cloud-gemini-omni',
+    conceptTh:
+      'คลิปสั้น 9:16 สไตล์ 2D Hand-Drawn Indie Cartoon แบ่งจอ บน-ล่าง (แบบ Reel 11K ไลก์): 4 วินาทีแรกทั้งจอบนและจอล่างเหมือนกันเป๊ะคือตัวการ์ตูนนั่งอยู่เชิงผาแล้วกินแอปเปิล 1 ลูกอย่างสบายใจ จากนั้นจอบนยังคงนั่งรอแอปเปิลลูกต่อไปจนพระอาทิตย์ตกดินอย่างโดดเดี่ยว ส่วนจอล่างลุกขึ้นปีนหน้าผา (สื่อถึงการยอมเหนื่อยวางระบบ AI) แล้วขึ้นไปยืนบนยอดเขาที่มองเห็นสวนแอปเปิลกว้างสุดลูกหูลูกตา ไม่มีข้อความรกในภาพ',
+    shots: [
+      {
+        id: 'shot-comic-1',
+        index: 1,
+        title: 'Single-Take 15s: Waiting vs Climbing (Top/Bottom 2D Indie Comic Parable)',
+        beatLabel: '0–4s Identical Start → 4–10s Divergence → 10–15s Emotional Payoff',
+        durationSec: 15,
+        cameraStyle: '2D hand-drawn indie cartoon, stacked top/bottom horizontal comic panels in 9:16 dark letterbox',
+        promptEn:
+          'Vertical 9:16 dark-letterboxed frame containing two stacked horizontal 2D hand-drawn indie cartoon comic panels (top panel and bottom panel separated by a thin black bar), warm earthy muted ochre and sage-green watercolor palette with crisp dark ink outlines, zero text inside the video. Expressive minimalist cartoon stickman character with a large round warm-peach head and animated eyes/eyebrows. From 0 to 4 seconds, BOTH top and bottom panels are visually identical: the cartoon character sits peacefully at the base of a tall rocky cliff eating a single bright red apple. From 4 to 10 seconds, the panels diverge: in the top panel, the character stays seated lazily waiting for another apple to fall; in the bottom panel, the character stands up determinedly and climbs step-by-step up the steep rocky cliff. From 10 to 15 seconds, the top panel shifts to a lonely dim orange sunset with the waiting character slumped empty-handed by the barren rock; the bottom panel reveals a sweeping golden-hour summit view where the climber stands triumphantly overlooking an endless lush green orchard overflowing with thousands of bright red apples. Soft emotional indie piano melody.',
+        negativePrompt:
+          '3D CGI, photorealistic, text, subtitles, watermark, neon colors, violent motion, cluttered frame',
+        audioCue: 'Gentle emotional indie piano + soft breeze and warm triumphant chord swell at sunset',
+        status: 'idle',
+        updatedAt: now,
+      },
+    ],
+    createdAt: now,
+    updatedAt: now,
+  }
+
   const metaphorProject: VideoProject = {
     id: 'vid-metaphor-2026-2027',
     title: '2026 แบกทุกอย่างเอง vs 2027 มี AI Workforce (Visual Metaphor 9:16)',
@@ -138,7 +203,13 @@ function getSeedState(): VideoStudioState {
   }
 
   return {
-    projects: [stickmanDualityProject, metaphorProject, brandStoryProject],
+    projects: [
+      stickmanDualityProject,
+      cashflowPipelineProject,
+      parallelPathsProject,
+      metaphorProject,
+      brandStoryProject,
+    ],
     colabConfig: {
       workerToken: 'opc-colab-' + crypto.randomBytes(8).toString('hex'),
       driveFolderName: 'OnePersonCEO_VideoStudio',
@@ -161,9 +232,19 @@ export async function readVideoStudioState(): Promise<VideoStudioState> {
     const seed = getSeedState()
     const projects =
       Array.isArray(parsed.projects) && parsed.projects.length > 0 ? parsed.projects : seed.projects
-    // Idempotent seed migration: ensure OnePersonCEO Stickman Duality template exists
-    if (!projects.some((p) => p.id === 'vid-onepersonceo-stickman-duality')) {
-      projects.unshift(seed.projects[0])
+    // Idempotent seed migration: ensure all flagship viral templates exist
+    let mutated = false
+    for (const seedProj of [
+      seed.projects[2], // parallel-paths
+      seed.projects[1], // cashflow-pipeline
+      seed.projects[0], // stickman-duality
+    ]) {
+      if (seedProj && !projects.some((p) => p.id === seedProj.id)) {
+        projects.unshift(seedProj)
+        mutated = true
+      }
+    }
+    if (mutated) {
       const upgraded: VideoStudioState = {
         projects,
         colabConfig: parsed.colabConfig ? { ...seed.colabConfig, ...parsed.colabConfig } : seed.colabConfig,

@@ -41,10 +41,22 @@ const PRESET_OPTIONS: {
     badge: 'FLAGSHIP',
   },
   {
+    id: 'cashflow-pipeline-pipes',
+    label: 'Cashflow Pipeline Simulation (สไตล์ Reel 68K ไลก์)',
+    desc: '2.5D ท่อรายได้ 1 ท่อ vs 5 ท่อ + เหรียญไหลลงถัง LED + กรรไกรแดงตัดท่อ 15 วิ',
+    badge: '68K VIRAL',
+  },
+  {
+    id: 'parallel-paths-comic',
+    label: 'Parallel Paths Comic Parable (สไตล์ Reel บน-ล่าง)',
+    desc: '2D การ์ตูนวาดมือแบ่งบน-ล่าง เริ่มเหมือนกัน 4 วิ แล้วแยกทางสู่ผลลัพธ์ต่างขั้ว 15 วิ',
+    badge: 'PARABLE',
+  },
+  {
     id: 'visual-metaphor-split',
     label: 'Visual Metaphor Split-Screen (สไตล์ Reel ไม้ขีดไฟ)',
     desc: '9:16 Macro 3D CGI แบ่งครึ่งซ้าย-ขวา ช็อตเดียวต่อเนื่อง 14 วิ ป้ายข้อความมินิมอล',
-    badge: 'VIRAL',
+    badge: '3D MACRO',
   },
   {
     id: 'brand-story-9x16',

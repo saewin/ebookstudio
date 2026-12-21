@@ -2,6 +2,8 @@ export type RenderEngine = 'cloud-gemini-omni' | 'colab-l4-comfyui'
 
 export type VideoPreset =
   | 'onepersonceo-stickman-duality'
+  | 'cashflow-pipeline-pipes'
+  | 'parallel-paths-comic'
   | 'visual-metaphor-split'
   | 'brand-story-9x16'
   | 'product-cinematic-9x16'
