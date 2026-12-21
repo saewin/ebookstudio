@@ -1,5 +1,5 @@
 import path from 'path'
-import { readFile, writeFile, mkdir } from 'fs/promises'
+import { readFile, writeFile, mkdir, copyFile } from 'fs/promises'
 import { existsSync } from 'fs'
 import { sanitizeBookContent } from './sanitize'
 import type { Chapter, ChapterIndexItem, Project } from './localDb'
@@ -7,20 +7,24 @@ import { chatToCashChapters } from './books/chatToCash'
 
 export const CHAT_TO_CASH_BOOK_ID = '2026c2c4-b00k-4a20-9000-000000000004'
 export const CHAT_TO_CASH_MIGRATION_V1_KEY = 'chat_to_cash_book_seed_v1'
+export const CHAT_TO_CASH_MIGRATION_V2_KEY = 'chat_to_cash_book_title_cover_v2'
+
+export const CHAT_TO_CASH_COVER_FILENAME = 'chat-to-cash-cover-bg.jpg'
+export const CHAT_TO_CASH_COVER_URL = `/api/uploads/${CHAT_TO_CASH_COVER_FILENAME}`
 
 export const CHAT_TO_CASH_PROJECT_TEMPLATE: Omit<
   Project,
   'createdAt' | 'updatedAt' | 'lastEditedTime'
 > = {
   id: CHAT_TO_CASH_BOOK_ID,
-  title: 'ปิดการขาย & ปลุกลูกค้าเก่าในแชทด้วย AI',
+  title: 'ปิดการขาย & ปลุกลูกค้าเก่าในแชทด้วย AI: เปลี่ยนแชทให้เป็นเงินสดและลูกค้าตลอดชีพ แบบอัตโนมัติ',
   status: 'Reviewing',
   theme:
     'เปลี่ยนแชทให้เป็นเงินสดและลูกค้าตลอดชีพ แบบอัตโนมัติ — คู่มือ 12 บท + คำนำ + ภาคผนวก ครอบคลุมตัวเลขจริงต่อหัว, Neuro Closing, Dark vs Ethical Marketing, RFM / eRFM / RSV, Hot-Warm-Cold, แปลง 7 จังหวะ Call Center สู่ Messenger, คลังสคริปต์ไร้ลิงก์, กฎกันบล็อก 2026, 3 โหมด (Study / Hybrid 2 นาที / Full AI), Self-Improving AI Loop, Vibe Coding บน Google Antigravity และคู่มือต่อ API Key 13 ภาพ',
   audience:
     'ผู้ประกอบการคนเดียว เจ้าของร้านออนไลน์ ผู้ให้บริการความรู้ ที่ปรึกษา และ SME ที่มีแชทค้างหรือยิงแอดเข้าแชทได้แล้วแต่อยากปิดการขายและปลุกลูกค้าเก่ากลับมาซื้อซ้ำอย่างปลอดภัย',
   tone: 'Pragmatic Founder How-To — ภาษาคนธรรมดา อ่านสนุก ตรงประเด็น เหมือนพี่ชายที่ทำธุรกิจและคอลเซ็นเตอร์มา 25 ปีมานั่งสอนทีละขั้น (เสวิญ · OnePersonCEO)',
-  coverImageUrl: '/api/uploads/chat-to-cash-cover-bg.jpg',
+  coverImageUrl: CHAT_TO_CASH_COVER_URL,
   backCoverUrl: null,
   extraInfo: {
     subtitle: 'เปลี่ยนแชทให้เป็นเงินสดและลูกค้าตลอดชีพ แบบอัตโนมัติ',
@@ -80,10 +84,20 @@ export async function runChatToCashBookSeedMigration(
     migrationState = {}
   }
 
-  if (migrationState[CHAT_TO_CASH_MIGRATION_V1_KEY]) {
+  const uploadsDir = path.dirname(dbDir)
+  const coverSrc = path.join(process.cwd(), 'public', 'images', CHAT_TO_CASH_COVER_FILENAME)
+  const coverDest = path.join(uploadsDir, CHAT_TO_CASH_COVER_FILENAME)
+  if (!existsSync(uploadsDir)) {
+    await mkdir(uploadsDir, { recursive: true })
+  }
+  if (existsSync(coverSrc) && !existsSync(coverDest)) {
+    await copyFile(coverSrc, coverDest)
+  }
+
+  if (migrationState[CHAT_TO_CASH_MIGRATION_V2_KEY]) {
     return {
       applied: false,
-      reason: 'already_applied_v1',
+      reason: 'already_applied_v2',
       projectId: CHAT_TO_CASH_BOOK_ID,
       createdChapterCount: 0,
       upgradedChapterCount: 0,
@@ -93,6 +107,7 @@ export async function runChatToCashBookSeedMigration(
   const now = new Date().toISOString()
   const projects = await readJsonArraySafe<Project>(projectsFile)
   const existingProjIdx = projects.findIndex((p) => p.id === CHAT_TO_CASH_BOOK_ID)
+  const v1Done = Boolean(migrationState[CHAT_TO_CASH_MIGRATION_V1_KEY])
 
   if (existingProjIdx < 0) {
     const newProject: Project = {
@@ -108,9 +123,13 @@ export async function runChatToCashBookSeedMigration(
     )
   } else {
     const existing = projects[existingProjIdx]
+    const needsTitleUpgrade =
+      !existing.title ||
+      existing.title === 'ปิดการขาย & ปลุกลูกค้าเก่าในแชทด้วย AI'
     projects[existingProjIdx] = {
       ...existing,
-      title: existing.title || CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+      title: needsTitleUpgrade ? CHAT_TO_CASH_PROJECT_TEMPLATE.title : existing.title,
+      coverImageUrl: existing.coverImageUrl || CHAT_TO_CASH_COVER_URL,
       theme: CHAT_TO_CASH_PROJECT_TEMPLATE.theme,
       audience: CHAT_TO_CASH_PROJECT_TEMPLATE.audience,
       tone: CHAT_TO_CASH_PROJECT_TEMPLATE.tone,
@@ -118,6 +137,24 @@ export async function runChatToCashBookSeedMigration(
       lastEditedTime: now,
     }
     await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8')
+  }
+
+  // If v1 already seeded chapters, lock v2 title/cover upgrade without overwriting user chapter edits.
+  if (v1Done) {
+    migrationState[CHAT_TO_CASH_MIGRATION_V2_KEY] = {
+      appliedAt: now,
+      projectId: CHAT_TO_CASH_BOOK_ID,
+      title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+      coverImageUrl: CHAT_TO_CASH_COVER_URL,
+    }
+    await writeFile(migrationsFile, JSON.stringify(migrationState, null, 2), 'utf-8')
+    return {
+      applied: true,
+      reason: 'upgraded_title_cover_v2',
+      projectId: CHAT_TO_CASH_BOOK_ID,
+      createdChapterCount: 0,
+      upgradedChapterCount: 0,
+    }
   }
 
   const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile)
@@ -192,6 +229,12 @@ export async function runChatToCashBookSeedMigration(
     chapterCount: chatToCashChapters.length,
     createdChapterCount,
     upgradedChapterCount,
+  }
+  migrationState[CHAT_TO_CASH_MIGRATION_V2_KEY] = {
+    appliedAt: now,
+    projectId: CHAT_TO_CASH_BOOK_ID,
+    title: CHAT_TO_CASH_PROJECT_TEMPLATE.title,
+    coverImageUrl: CHAT_TO_CASH_COVER_URL,
   }
   await writeFile(
     migrationsFile,
