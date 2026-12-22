@@ -69,6 +69,10 @@ import {
     SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY,
     runSaewin2082BookSeedMigration,
 } from './saewin2082BookSeed';
+import {
+    ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY,
+    runOnePersonTrends2027BookSeedMigration,
+} from './onePersonTrends2027BookSeed';
 
 export interface Project {
     id: string;
@@ -158,6 +162,8 @@ let vibeCodingContentMigrationPromise: Promise<void> | null = null;
 let vibeCodingContentDoneInMemory = false;
 let saewin2082MigrationPromise: Promise<void> | null = null;
 let saewin2082DoneInMemory = false;
+let onePersonTrends2027MigrationPromise: Promise<void> | null = null;
+let onePersonTrends2027DoneInMemory = false;
 
 async function ensureDirs(): Promise<void> {
     if (!existsSync(DB_DIR)) {
@@ -223,6 +229,9 @@ export async function getProjects(): Promise<Project[]> {
     }
     if (!saewin2082DoneInMemory) {
         await ensureSaewin2082BookSeed();
+    }
+    if (!onePersonTrends2027DoneInMemory) {
+        await ensureOnePersonTrends2027BookSeed();
     }
     try {
         if (!existsSync(PROJECTS_FILE)) return [];
@@ -969,6 +978,29 @@ async function ensureSaewin2082BookSeed(): Promise<void> {
     await saewin2082MigrationPromise;
 }
 
+async function ensureOnePersonTrends2027BookSeed(): Promise<void> {
+    if (onePersonTrends2027DoneInMemory) return;
+    if (!onePersonTrends2027MigrationPromise) {
+        onePersonTrends2027MigrationPromise = (async () => {
+            try {
+                await runOnePersonTrends2027BookSeedMigration(DB_DIR);
+                if (existsSync(MIGRATIONS_FILE)) {
+                    const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
+                    const parsed = JSON.parse(raw || '{}');
+                    if (parsed && parsed[ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY]) {
+                        onePersonTrends2027DoneInMemory = true;
+                    }
+                }
+            } catch (err) {
+                console.error('[One-Person Trends 2027 Book Seed Migration] Error:', err);
+            } finally {
+                onePersonTrends2027MigrationPromise = null;
+            }
+        })();
+    }
+    await onePersonTrends2027MigrationPromise;
+}
+
 export async function getChapters(projectId?: string): Promise<Chapter[]> {
     await ensureDirs();
     if (!ceoOs2026MigrationDoneInMemory) {
@@ -1015,6 +1047,9 @@ export async function getChapters(projectId?: string): Promise<Chapter[]> {
     }
     if (!saewin2082DoneInMemory) {
         await ensureSaewin2082BookSeed();
+    }
+    if (!onePersonTrends2027DoneInMemory) {
+        await ensureOnePersonTrends2027BookSeed();
     }
     const index = await getChaptersIndex();
     const filteredIndex = projectId ? index.filter(i => i.projectId === projectId) : index;
@@ -1075,6 +1110,9 @@ export async function getChapter(chapterId: string): Promise<Chapter | null> {
     }
     if (!saewin2082DoneInMemory) {
         await ensureSaewin2082BookSeed();
+    }
+    if (!onePersonTrends2027DoneInMemory) {
+        await ensureOnePersonTrends2027BookSeed();
     }
     const filePath = path.join(CHAPTERS_DIR, `${chapterId}.json`);
     try {
