@@ -70,7 +70,7 @@ import {
     runSaewin2082BookSeedMigration,
 } from './saewin2082BookSeed';
 import {
-    ONE_PERSON_TRENDS_2027_MIGRATION_V9_KEY,
+    ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY,
     runOnePersonTrends2027BookSeedMigration,
 } from './onePersonTrends2027BookSeed';
 
@@ -987,7 +987,7 @@ async function ensureOnePersonTrends2027BookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[ONE_PERSON_TRENDS_2027_MIGRATION_V9_KEY]) {
+                    if (parsed && parsed[ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY]) {
                         onePersonTrends2027DoneInMemory = true;
                     }
                 }
