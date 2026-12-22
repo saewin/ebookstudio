@@ -9,6 +9,7 @@ import type { SeedBookChapterData } from './books/profitEngine/types';
 
 export const ONE_PERSON_TRENDS_2027_BOOK_ID = '2027op16-b00k-4t27-9000-000000002027';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY = 'one_person_trends_2027_book_seed_v1';
+export const ONE_PERSON_TRENDS_2027_MIGRATION_V2_KEY = 'one_person_trends_2027_book_seed_v2_lead_magnet_pro';
 
 export const ONE_PERSON_TRENDS_2027_COVER_URL = '/api/uploads/one-person-trends-2027-cover-hero.jpg';
 
@@ -27,19 +28,20 @@ export const ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE: Omit<
     title: '10 เทรนด์ธุรกิจปี 2027 สำหรับ One-Person Company: คัมภีร์เปลี่ยนจาก “คนแบกงาน” สู่ “เจ้าของระบบทำกำไร”',
     status: 'Reviewing',
     theme:
-        'คัมภีร์วิเคราะห์ 10 เทรนด์ธุรกิจคนเดียวปี 2027 จากงานวิจัยระดับโลกและบริบทกฎหมาย-ภาษีไทย ผ่าปัญหาวิกฤตที่ Solopreneur กำลังเผชิญ พร้อมทางออกเชิงระบบด้วย Agentic AI, กฎ Monday-Test, Vibe Coding, Productized Service, Fractional Executive, GEO/AEO, Paid Micro-Community, Micro-M&A, ระบบรับเงินข้ามประเทศหลัง Lemon Squeezy ปิดตัว และเกราะกฎหมาย-ภาษี-สุขภาพไทย',
+        'ฉบับแจกฟรีระดับผู้บริหาร (Free Executive Report 2027) โดย เสวิญ (Saewin · OnePersonCEO) — วิเคราะห์ 10 เทรนด์ธุรกิจคนเดียวปี 2027 จากงานวิจัยระดับโลกและบริบทกฎหมาย-ภาษีไทย ผ่าปัญหาวิกฤตที่ Solopreneur กำลังเจอ พร้อมทางออกเชิงระบบด้วย Agentic AI, กฎ Monday-Test, Vibe Coding, Productized Service, Fractional Executive, GEO/AEO, Paid Micro-Community, Micro-M&A, ระบบรับเงินข้ามประเทศ และเกราะกฎหมาย-ภาษีไทย เชื่อมโยงต่อยอดสู่คลัง E-book ไตรภาค บทความเจาะลึก และช่องทางทักสอบถามโดยตรง',
     audience:
         'ผู้ประกอบการคนเดียว (One-Person Company / Solopreneur), ฟรีแลนซ์มืออาชีพ, ผู้บริหารอาวุโสที่กำลังเปิดบริษัทที่ปรึกษาคนเดียว และเจ้าของธุรกิจดิจิทัลไทยที่ต้องการสร้างอัตรากำไรสุทธิสูงโดยไม่เพิ่มพนักงาน',
-    tone: 'Executive Storytelling & Research-Backed Pragmatic — เปิดด้วยฉากจริงและปัญหาวิกฤต ตรึงด้วยสถิติวิจัยระดับโลกและตัวเลขบาทจริง สรุป Before → After ทุกเทรนด์ พร้อมภาพประกอบครบ 4 องก์',
+    tone: 'Executive Editorial & Research-Backed Lead Magnet — เล่าเรื่องเปิดฉากจริง ตรึงด้วยสถิติวิจัยระดับโลกและตัวเลขบาทจริง จัดรูปเล่มระดับหนังสือพิมพ์จำหน่าย (Executive Callouts, ตารางเปรียบเทียบคมชัด, QR Code & ลิงก์ต่อยอดที่กลมกลืนไม่ยัดเยียด)',
     coverImageUrl: ONE_PERSON_TRENDS_2027_COVER_URL,
     backCoverUrl: null,
     extraInfo: {
-        roleOfBook: 'Flagship 2027 Strategic Playbook for One-Person Company (OnePersonCEO)',
+        roleOfBook: 'Flagship Free Lead-Magnet E-book & Executive Report 2027 (OnePersonCEO)',
         coreMessage:
             'ความได้เปรียบในปี 2027 ไม่ได้อยู่ที่ใครปั่นงานด้วย AI ได้เยอะสุด แต่คือใครวางระบบ Agentic AI อย่างคุมความเสี่ยงได้ ตั้งราคาตามมูลค่า ชนะใจมนุษย์ท่ามกลางทะเล AI Slop และสร้างบริษัทคนเดียวให้เป็นสินทรัพย์ที่ขายได้จริง',
         antiGoals:
-            'ไม่ใช่บทความพยากรณ์เทรนด์ลอยๆ ที่ไม่มีตัวเลขรองรับ และไม่ขายฝัน Passive Income เกินจริง แต่เป็นพิมพ์เขียวภาคปฏิบัติที่มีข้อมูลวิจัยและบริบทกฎหมาย-ภาษีไทยครบถ้วน',
+            'ไม่ใช่บทความพยากรณ์เทรนด์ลอยๆ ที่ไม่มีตัวเลขรองรับ และไม่ยัดเยียดขายของแบบฮาร์ดเซลล์ แต่เป็นคัมภีร์แจกฟรีคุณภาพสูงที่เชื่อมผู้อ่านเข้าสู่คลัง E-book และบทความบน onepersonceo.com อย่างเป็นธรรมชาติ',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
+        edition: 'Free Executive Edition 2027',
     },
 };
 
@@ -53,6 +55,11 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
         keyTerminology:
             'One-Person Company (ธุรกิจคนเดียวที่รันด้วยระบบ), Solopreneur, Operating System (ระบบปฏิบัติการธุรกิจ), High-Margin Lean Business',
         content: `
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #0f172a; padding: 16px 20px; border-radius: 10px; margin: 0 0 22px 0;">
+  <p style="margin: 0 0 6px 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; color: #0f766e; text-transform: uppercase;">ONEPERSONCEO FREE EXECUTIVE REPORT · 2027 EDITION</p>
+  <p style="margin: 0; font-size: 0.94rem; color: #334155;">หนังสือเล่มนี้จัดทำขึ้นเป็น <strong>ฉบับแจกฟรีเพื่อผู้ประกอบการคนเดียวในประเทศไทย</strong> โดย <strong>เสวิญ (Saewin)</strong> แห่ง <a href="https://onepersonceo.com" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">onepersonceo.com</a> สามารถส่งต่อให้เพื่อนเจ้าของธุรกิจได้ฟรี และหากมีคำถามหรือต้องการเจาะลึกหัวข้อใดเป็นพิเศษ สามารถกดลิงก์อ่านต่อหรือทักสอบถามได้ตลอดทั้งเล่มครับ</p>
+</div>
+
 <p>คืนวันสิ้นปี 2026 เจ้าของธุรกิจคนเดียวคนหนึ่งนั่งจ้องตารางสรุปงบการเงินบนหน้าจอโน้ตบุ๊กด้วยความรู้สึกแปลกประหลาด</p>
 
 <p>ตลอดสิบสองเดือนที่ผ่านมา เขาทำตามคำแนะนำทุกอย่างในโลกออนไลน์ สมัครเครื่องมือ AI ครบทุกค่ายจนค่าสมาชิกรายเดือนพุ่งแตะหมื่นบาท ผลิตคอนเทนต์ได้มากกว่าปีก่อนสามเท่า แถมเขียนสคริปต์และสร้างหน้าเว็บเองได้ไวขึ้นกว่าเดิมครึ่งหนึ่ง</p>
@@ -65,11 +72,21 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p>ความได้เปรียบในปี 2027 ไม่ได้อยู่ที่ใครปั่นงานได้เยอะสุดหรือเร่งยอดขายได้ไวสุด แต่อยู่ที่ใครสามารถแก้ปัญหาคอขวด 4 เรื่องใหญ่ให้ขาดได้ก่อน ได้แก่ <strong>การคุมต้นทุนและความปลอดภัยของ AI</strong>, <strong>การหลุดจากกับดักค่าแรงรายชั่วโมง</strong>, <strong>การสร้างปราการความเชื่อใจแบบมนุษย์ท่ามกลางคอนเทนต์ AI ล้นตลาด</strong>, และ <strong>การวางโครงสร้างสินทรัพย์ การรับเงินข้ามประเทศ กฎหมาย และภาษีไทยให้รัดกุม</strong></p>
 
-<p>หนังสือเล่มนี้จะพาคุณไล่ผ่าทีละเทรนด์ครบทั้ง 10 จุดสำคัญ แบ่งออกเป็น 4 องก์ใหญ่ โดยทุกหัวข้อจะกางให้เห็นชัดๆ ทั้ง <strong>ปัญหาวิกฤตที่ One-Person CEO กำลังเจ็บอยู่ตอนนี้</strong>, <strong>กลไกที่เทรนด์ใหม่ปี 2027 เข้ามาช่วยปลดล็อก</strong> พร้อมตัวเลขวิจัยที่ตรวจสอบได้ และ <strong>ภาพก่อน–หลัง (Before → After)</strong> ที่คุณเอาไปวางแผนบริษัทคนเดียวของคุณได้ทันทีครับ</p>
+<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 20px; margin: 18px 0;">
+  <p style="margin: 0 0 10px 0; font-weight: 700; color: #0f172a;">แผนที่ทั้งเล่ม: 4 องก์ · 10 เทรนด์ชี้ชะตา One-Person Company ปี 2027</p>
+  <ul style="margin: 0; padding-left: 20px; line-height: 1.75;">
+    <li><strong>องก์ที่ 1 — ระบบปฏิบัติการและผลิตภัณฑ์:</strong> Agentic AI Workforce + กฎ Monday-Test และ Vibe Coding / Micro-SaaS อย่างปลอดภัย</li>
+    <li><strong>องก์ที่ 2 — โมเดลราคาและกำไรสุทธิ:</strong> จุดจบค่าแรงรายชั่วโมง สู่ Productized Service, Fractional Executive และพลังของบริการ 1:1</li>
+    <li><strong>องก์ที่ 3 — การตลาดยุค Zero-Click:</strong> ชนะเกมค้นหาด้วย GEO/AEO และสร้างปราการความเป็นมนุษย์ด้วย Paid Micro-Community</li>
+    <li><strong>องก์ที่ 4 — สินทรัพย์ การเงิน และกฎหมายไทย:</strong> Micro-M&amp;A ขายกิจการได้จริง, ทางเลือก MoR หลัง Lemon Squeezy ปิดตัว และเกราะภาษี-สุขภาพไทย</li>
+  </ul>
+</div>
+
+<p>ทุกหัวข้อในเล่มนี้จะกางให้เห็นชัดๆ ทั้ง <strong>ปัญหาวิกฤตที่ One-Person CEO กำลังเจ็บอยู่ตอนนี้</strong>, <strong>กลไกที่เทรนด์ใหม่ปี 2027 เข้ามาช่วยปลดล็อก</strong> พร้อมตัวเลขวิจัยที่ตรวจสอบได้ และ <strong>ภาพก่อน–หลัง (Before → After)</strong> ที่คุณเอาไปวางแผนบริษัทคนเดียวของคุณได้ทันทีครับ</p>
 
 <figure style="margin: 24px 0; text-align: center;">
   <img src="/api/uploads/one-person-trends-2027-cover-hero.jpg" alt="โฉมหน้าของ One-Person CEO ปี 2027 ที่ใช้ระบบ AI Workforce แทนการแบกทุกงานด้วยตัวเอง" style="width: 100%; max-width: 780px; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);" />
-  <figcaption style="margin-top: 10px; font-size: 0.9rem; color: #64748b;">ภาพประกอบที่ 1: โฉมหน้าของ One-Person CEO ปี 2027 ที่ใช้ระบบ AI Workforce แทนการแบกทุกงานด้วยตัวเอง</figcaption>
+  <figcaption style="margin-top: 10px; font-size: 0.88rem; color: #64748b;">ภาพประกอบที่ 1: โฉมหน้าของ One-Person CEO ปี 2027 ที่ใช้ระบบ AI Workforce แทนการแบกทุกงานด้วยตัวเอง</figcaption>
 </figure>
 `,
     },
@@ -96,9 +113,13 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p><strong>เทรนด์ปี 2027 แก้ปัญหานี้อย่างไร:</strong> ทางรอดของ One-Person CEO ไม่ใช่การสร้างกองทัพบอท 10 ตัวในวันเดียว แต่คือการใช้หลัก <strong>“Monday-Test”</strong> — เลือกงานประจำที่มีกติกาชัดที่สุดมาแค่ <strong>1–2 กระบวนการก่อน</strong> (เช่น คัดกรองอีเมล ทำบัญชีรับ-จ่ายหลังบ้าน หรือสรุปประวัติลูกค้าก่อนโทรคุย) เชื่อมต่อผ่าน MCP ตั้งเพดานงบ Token ต่อวัน และวางมนุษย์ไว้ที่ด่านอนุมัติขั้นสุดท้าย (<strong>Human-in-the-Loop</strong>) เพื่อเก็บผลลัพธ์จริงตั้งแต่วันจันทร์โดยไม่เสี่ยงระบบพัง</p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> นั่งก๊อปปี้วางงานซ้ำวันละ 3–4 ชั่วโมง หรือปล่อย Multi-Agent วิ่งมั่วจนค่า API บานปลายและข้อมูลรั่ว</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> AI Agent 1–2 ตัวรันงานหลังบ้านที่เชื่อมตรงผ่าน MCP อย่างแม่นยำ คุมงบระบบอยู่หมัดในหลักพันบาทต่อเดือน และเจ้าของคุมเฉพาะจุดตัดสินใจสำคัญ</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> นั่งก๊อปปี้วางงานซ้ำวันละ 3–4 ชั่วโมง หรือปล่อย Multi-Agent วิ่งมั่วจนค่า API บานปลายและข้อมูลรั่ว</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> AI Agent 1–2 ตัวรันงานหลังบ้านที่เชื่อมตรงผ่าน MCP อย่างแม่นยำ คุมงบระบบอยู่หมัดในหลักพันบาทต่อเดือน และเจ้าของคุมเฉพาะจุดตัดสินใจสำคัญ</p>
+</div>
+
+<div style="background: #f0fdfa; border: 1px solid #99f6e4; padding: 12px 16px; border-radius: 8px; margin: 14px 0 22px 0; font-size: 0.92rem;">
+  <p style="margin: 0;"><strong>ต่อยอดจากคลัง OnePersonCEO:</strong> หากต้องการโครงสร้างการวาง <em>Context Engineering</em> แบบจับมือทำพร้อมแม่แบบ “สมอง CEO 4 แฟ้ม” สามารถดูรายละเอียดใน <strong>E-book เล่ม 3: ฉันนี่แหละประธานบริษัท ยุค AI</strong> ได้ที่ <a href="https://onepersonceo.com/go/b3-kit" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">onepersonceo.com/go/b3-kit</a> หรืออ่านบทความเทียบตัวเลขจริง <a href="https://onepersonceo.com/articles/virtual-assistant-vs-ai-agent-cost-solopreneur-mxx6ubbs" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">จ้างผู้ช่วยเสมือน (VA) vs ใช้ AI Agent แบบไหนคุ้มกว่า?</a> บนเว็บไซต์หลักครับ</p>
 </div>
 
 <h2>ยุคทองของ Vibe Coding และ Micro-SaaS แต่ต้องปิด “หนี้ความปลอดภัย” ก่อนเปิดขาย</h2>
@@ -113,14 +134,14 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p><strong>เทรนด์ปี 2027 แก้ปัญหานี้อย่างไร:</strong> One-Person CEO ที่ฉลาดจะใช้ Vibe Coding ในจุดที่มันเก่งที่สุด คือ <strong>สร้างต้นแบบทดสอบตลาด (MVP) ให้เสร็จใน 1–2 สัปดาห์</strong> เพื่อพิสูจน์ว่าลูกค้ายอมจ่ายเงินจริง จากนั้นแบ่งงบส่วนหนึ่งจ้างวิศวกรหรือผู้เชี่ยวชาญมา <strong>ตรวจทานสถาปัตยกรรมและอุดช่องโหว่ความปลอดภัย (Security Audit)</strong> ก่อนเปิดรับลูกค้าจำนวนมาก เพราะทักษะที่ทำเงินแพงที่สุดในปี 2027 คือความสามารถในการ “จับจุดที่เกือบถูกแต่ยังไม่สมบูรณ์”</p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> รอเงินทุนหลักแสนเพื่อจ้างทำแอป 6 เดือน หรือปล่อยแอป Vibe Coding ที่เต็มไปด้วยช่องโหว่ขึ้นขายจนข้อมูลรั่ว</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> ใช้ Vibe Coding ปั้น Micro-SaaS ทดสอบตลาดด้วยงบ ~2,700 บ./เดือน แล้วผ่านด่านตรวจความปลอดภัยก่อนขยายฐานสมาชิกอย่างมั่นใจ</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> รอเงินทุนหลักแสนเพื่อจ้างทำแอป 6 เดือน หรือปล่อยแอป Vibe Coding ที่เต็มไปด้วยช่องโหว่ขึ้นขายจนข้อมูลรั่ว</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> ใช้ Vibe Coding ปั้น Micro-SaaS ทดสอบตลาดด้วยงบ ~2,700 บ./เดือน แล้วผ่านด่านตรวจความปลอดภัยก่อนขยายฐานสมาชิกอย่างมั่นใจ</p>
 </div>
 
 <figure style="margin: 24px 0; text-align: center;">
   <img src="/api/uploads/one-person-trends-2027-fig2-agentic-ai.jpg" alt="โครงสร้าง Agentic AI เชื่อมผ่าน MCP และเกราะป้องกัน Human-in-the-Loop ที่กันบั๊กและข้อมูลรั่วไหล" style="width: 100%; max-width: 780px; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);" />
-  <figcaption style="margin-top: 10px; font-size: 0.9rem; color: #64748b;">ภาพประกอบที่ 2: โครงสร้าง Agentic AI เชื่อมผ่าน MCP และเกราะป้องกัน Human-in-the-Loop ที่กันบั๊กและข้อมูลรั่วไหล</figcaption>
+  <figcaption style="margin-top: 10px; font-size: 0.88rem; color: #64748b;">ภาพประกอบที่ 2: โครงสร้าง Agentic AI เชื่อมผ่าน MCP และเกราะป้องกัน Human-in-the-Loop ที่กันบั๊กและข้อมูลรั่วไหล</figcaption>
 </figure>
 
 <p>เมื่อหลังบ้านและผลิตภัณฑ์ของคุณทำงานเร็วขึ้นด้วย AI อย่างปลอดภัยแล้ว คำถามที่เจ็บแสบที่สุดจะตามมาทันที: <em>“ถ้างานที่เคยทำ 10 ชั่วโมงเสร็จใน 2 ชั่วโมง เราจะตั้งราคาอย่างไรไม่ให้รายได้หดลง 5 เท่า?”</em> คำตอบอยู่ในองก์ที่ 2 ครับ</p>
@@ -150,9 +171,9 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
   <li><strong>งานที่ปรึกษาเชิงลึก:</strong> คิดราคาตาม <strong>มูลค่าทางธุรกิจ (Value-Based Pricing)</strong> และสื่อสารให้ลูกค้าเห็นชัดว่าเงินที่เขาจ่ายไม่ได้ซื้อ “ชั่วโมงกดปุ่ม AI” แต่ซื้อ <strong>วิจารณญาณและประสบการณ์ของมนุษย์</strong> ที่ช่วยป้องกันความผิดพลาดหลักล้านให้เขา</li>
 </ol>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> ขายแรงรายชั่วโมง โดนลูกค้ากดราคาขอส่วนลด AI และโดนแก้ซ้ำจนกำไรหด</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> ขายแพ็กเกจ Productized Service 3 ระดับที่มีขอบเขตชัด + งานที่ปรึกษาตามมูลค่า ทำให้มูลค่าต่อดีลเพิ่มขึ้น 25–40% โดยใช้เวลาทำงานน้อยลง</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> ขายแรงรายชั่วโมง โดนลูกค้ากดราคาขอส่วนลด AI และโดนแก้ซ้ำจนกำไรหด</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> ขายแพ็กเกจ Productized Service 3 ระดับที่มีขอบเขตชัด + งานที่ปรึกษาตามมูลค่า ทำให้มูลค่าต่อดีลเพิ่มขึ้น 25–40% โดยใช้เวลาทำงานน้อยลง</p>
 </div>
 
 <h2>เศรษฐกิจ Fractional Executive และคลื่นมืออาชีพวัยเก๋าเปิดบริษัทคนเดียว</h2>
@@ -167,9 +188,9 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p>ในไทยเอง <strong>Fastwork</strong> เปิดเผยในเดือนกรกฎาคม 2026 ว่าการจ้างงานจากลูกค้าองค์กรไทยเติบโตถึง <strong>20%</strong> ภายในครึ่งปี และเปิดตัว <code>fastwork for business</code> เพื่อปลดล็อกปัญหาเอกสารจัดซื้อและภาษี สอดคล้องกับตัวเลข JobBKK ที่งานเชี่ยวชาญเฉพาะทางโตสวนกระแส เช่น <strong>งานขาย B2B เชิงเทคนิค (+405% ถึง +561%)</strong>, <strong>พัฒนาธุรกิจและกลยุทธ์ (+38% ถึง +87%)</strong> และ <strong>Customer Experience (CX) Specialist</strong> องค์กรไทยยุค “Growth with Less” พร้อมจ่ายให้ One-Person Company ที่เข้าไปสร้างผลลัพธ์จริงด้วยต้นทุนคงที่ที่ต่ำกว่าการจ้างผู้บริหารประจำ</p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> แข่งสมัครงานประจำในตลาดที่หดตัว หรือรับจ้างงานปฏิบัติการระดับล่างที่โดน AI แย่งงาน</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> ยกระดับประสบการณ์เป็น Fractional Executive / ที่ปรึกษากลยุทธ์ B2B ที่องค์กรพร้อมจ่ายสูงเพื่อแลกกับผลลัพธ์โดยไม่ต้องแบกเงินเดือนประจำ</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> แข่งสมัครงานประจำในตลาดที่หดตัว หรือรับจ้างงานปฏิบัติการระดับล่างที่โดน AI แย่งงาน</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> ยกระดับประสบการณ์เป็น Fractional Executive / ที่ปรึกษากลยุทธ์ B2B ที่องค์กรพร้อมจ่ายสูงเพื่อแลกกับผลลัพธ์โดยไม่ต้องแบกเงินเดือนประจำ</p>
 </div>
 
 <h2>ยุค “กำไรสุทธิชนะยอดขาย” และความจริงที่ว่าบริการ 1:1 ยังทำเงินหลักเหนือ Passive Income</h2>
@@ -180,9 +201,13 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p><strong>เทรนด์ปี 2027 แก้ปัญหานี้อย่างไร:</strong> หยุดวัดความสำเร็จจากยอดขายรวม (Vanity Revenue) แล้วหันมาสร้าง <strong>โครงสร้างธุรกิจอัตรากำไรสุทธิสูง (High-Margin Lean Business)</strong> ใช้บริการ 1:1 หรือ Done-for-you เป็นเครื่องยนต์สร้างกระแสเงินสดหลัก หลีกเลี่ยงสัญญาเช่าออฟฟิศระยะยาว (ใช้ Virtual Office หรือจองห้องประชุมหรูเฉพาะวันปิดดีลสำคัญ) และค่อยๆ แตกท่อรายได้เสริมอย่างเป็นระบบ ข้อมูลจากแพลตฟอร์มครีเอเตอร์ <strong>Behind The Scenes</strong> ชี้ว่ากลุ่มรายได้เกิน <strong>100,000 ดอลลาร์/ปี (~3.5 ล้านบาท/ปี)</strong> มีแหล่งรายได้เฉลี่ย <strong>7.2 ช่องทาง</strong> เทียบกับเพียง <strong>2.3 ช่องทาง</strong> ในกลุ่มรายได้ต่ำกว่า 15,000 ดอลลาร์</p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> วิ่งไล่ยอดขายรวมแต่ไม่เหลือเงินสด หรือทิ้งงานบริการที่ทำเงินจริงไปนั่งหวัง Passive Income ลอยๆ</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> ยึดบริการ 1:1 / Done-for-you เป็นฐานกระแสเงินสดหลัก คุมต้นทุนคงที่ให้ต่ำสุด แล้วขยายเป็นหลายท่อรายได้จากฐานความรู้เดียวกัน</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> วิ่งไล่ยอดขายรวมแต่ไม่เหลือเงินสด หรือทิ้งงานบริการที่ทำเงินจริงไปนั่งหวัง Passive Income ลอยๆ</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> ยึดบริการ 1:1 / Done-for-you เป็นฐานกระแสเงินสดหลัก คุมต้นทุนคงที่ให้ต่ำสุด แล้วขยายเป็นหลายท่อรายได้จากฐานความรู้เดียวกัน</p>
+</div>
+
+<div style="background: #f0fdfa; border: 1px solid #99f6e4; padding: 12px 16px; border-radius: 8px; margin: 14px 0 22px 0; font-size: 0.92rem;">
+  <p style="margin: 0;"><strong>อ่านเจาะลึกเพิ่มเติมในชุด E-book ไตรภาคของเสวิญ:</strong> เรื่องการออกแบบธุรกิจคนเดียวแบบตัวเบาและแบ่งกลุ่มลูกค้า RFM อยู่ใน <strong>เล่ม 1: Minimalist Selfpreneur</strong> (<a href="https://onepersonceo.com/go/b1-kit" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">รับ Action Kit &amp; สอบถามเพิ่มเติม</a>) และเรื่องสูตรผ่ากำไรสุทธิต่อชิ้น / POAS / MVPr อยู่ใน <strong>เล่ม 2: AI Marketing for One Person</strong> (<a href="https://onepersonceo.com/go/b2-kit" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">ดูรายละเอียดเล่ม 2</a>) ครับ</p>
 </div>
 
 <p>เมื่อโมเดลรายได้และกำไรสุทธิพร้อมแล้ว โจทย์ต่อไปคือจะหาลูกค้าคุณภาพเข้ามาอย่างไรในโลกที่คนเลิกคลิกลิงก์ Google และเอือมระอากับคอนเทนต์ AI ล้นฟีด — เราจะไปผ่ากติกาการตลาดใหม่กันในองก์ที่ 3 ครับ</p>
@@ -211,9 +236,13 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p>กลไกการชนะในเกมนี้พลิกจาก SEO เดิมชัดเจน: การวิเคราะห์ 75,000 แบรนด์โดย <strong>Ahrefs</strong> พบว่า <strong>“การถูกพูดถึงชื่อแบรนด์บนเว็บไซต์อื่น (Brand Mentions)”</strong> มีความสัมพันธ์กับการติด AI Overview สูงถึง <strong>0.664</strong> (สูงกว่า Backlinks ที่ 0.218 ถึงสามเท่า!) ข้อมูลของ <strong>AirOps</strong> ยืนยันว่า <strong>85%</strong> ของการอ้างอิงแบรนด์ในคำตอบ AI มาจากเว็บภายนอกที่แบรนด์ไม่ได้เป็นเจ้าของ และงานวิจัยของ <strong>Aggarwal และคณะ (ACM SIGKDD 2024)</strong> พิสูจน์ว่าการใส่ <strong>สถิติที่ตรวจสอบได้ คำอ้างอิงจากผู้เชี่ยวชาญ และข้อมูลปฐมภูมิ</strong> ช่วยเพิ่มโอกาสถูก AI หยิบไปอ้างอิงได้สูงสุดถึง <strong>40%</strong></p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> นั่งปั่นคีย์เวิร์ดรอคนคลิกจาก Google แต่โดนกล่อง AI Overview บังจนยอดวิวตกฮวบ</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> สร้างบทความ Answer-First ที่มีข้อมูลจริงและสถิติตรวจสอบได้ พร้อมกระจายการพูดถึงแบรนด์บนเว็บภายนอก (Brand Mentions) เพื่อให้ AI ยกชื่อเราขึ้นเป็นตัวเลือกอันดับ 1 ใน Shortlist ของลูกค้า</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> นั่งปั่นคีย์เวิร์ดรอคนคลิกจาก Google แต่โดนกล่อง AI Overview บังจนยอดวิวตกฮวบ</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> สร้างบทความ Answer-First ที่มีข้อมูลจริงและสถิติตรวจสอบได้ พร้อมกระจายการพูดถึงแบรนด์บนเว็บภายนอก (Brand Mentions) เพื่อให้ AI ยกชื่อเราขึ้นเป็นตัวเลือกอันดับ 1 ใน Shortlist ของลูกค้า</p>
+</div>
+
+<div style="background: #f0fdfa; border: 1px solid #99f6e4; padding: 12px 16px; border-radius: 8px; margin: 14px 0 22px 0; font-size: 0.92rem;">
+  <p style="margin: 0;"><strong>ข้อมูลเพิ่มเติมบนเว็บไซต์:</strong> อ่านบทวิเคราะห์เจาะลึก <a href="https://onepersonceo.com/articles/digital-marketing-trends-2027-one-person-ceo-pla-mxy5mjak" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">Digital Marketing 2027 ฉบับ One-Person CEO: 7 กติกาการตลาดตัวเบาที่ใช้ 1 คน + AI ชนะทีมใหญ่</a> เพื่อดูวิธีลงมือทำ GEO/AEO และระบบคอนเทนต์แบบครบขั้นตอนครับ</p>
 </div>
 
 <h2>กระแสตีกลับ “AI Slop” ดันมูลค่าความเป็นมนุษย์และ Paid Micro-Community</h2>
@@ -224,14 +253,14 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p><strong>เทรนด์ปี 2027 แก้ปัญหานี้อย่างไร:</strong> สร้าง <strong>Owned Audience</strong> (ฐานลูกค้าที่เราเป็นเจ้าของข้อมูลเอง เช่น อีเมล/LINE OA) และ <strong>Paid Micro-Community</strong> (คอมมูนิตี้ขนาดเล็กแบบเก็บค่าสมาชิก) ไม่ต้องมีผู้ติดตามเป็นล้านครับ! ผลสำรวจของแพลตฟอร์ม <strong>Heartbeat</strong> พบว่า <strong>34%</strong> ของคอมมูนิตี้ที่ทำรายได้ตั้งแต่ 10,000 ดอลลาร์/ปีขึ้นไป มีสมาชิกเพียง <strong>100 คนหรือน้อยกว่า</strong> (ค่ามัธยฐาน 157 คน) และ <strong>66%</strong> บริหารคนเดียวโดยใช้ AI ช่วยงานหลังบ้าน ที่สำคัญคือสมาชิกถึง <strong>66%</strong> ยอมจ่ายเพื่อ <strong>“ปฏิสัมพันธ์กับมนุษย์”</strong> (ไลฟ์สด คุยกับผู้ก่อตั้ง เพื่อนร่วมทาง) มีเพียง <strong>9%</strong> ที่จ่ายเพื่อเนื้อหาอย่างเดียว โดยคอมมูนิตี้ที่เน้นความสัมพันธ์มีอัตราการรักษาสมาชิกสูงถึง <strong>85–92%</strong> (เทียบกับ 60–70% ในกลุ่มขายเนื้อหาล้วน) ควบคู่กับการจัดนัดเจอตัวจริงแบบออฟไลน์ (O2O)</p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> วิ่งไล่ยอดวิวโซเชียลที่อัลกอริทึมเปลี่ยนทุกเดือน และโดนกลืนไปกับทะเล AI Slop</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> มีคอมมูนิตี้ขนาดเล็ก 100–200 คนที่เชื่อใจคุณในฐานะมนุษย์ตัวจริง รักษาสมาชิกได้ 85–92% และสร้างรายได้สม่ำเสมอโดยไม่ง้ออัลกอริทึม</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> วิ่งไล่ยอดวิวโซเชียลที่อัลกอริทึมเปลี่ยนทุกเดือน และโดนกลืนไปกับทะเล AI Slop</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> มีคอมมูนิตี้ขนาดเล็ก 100–200 คนที่เชื่อใจคุณในฐานะมนุษย์ตัวจริง รักษาสมาชิกได้ 85–92% และสร้างรายได้สม่ำเสมอโดยไม่ง้ออัลกอริทึม</p>
 </div>
 
 <figure style="margin: 24px 0; text-align: center;">
   <img src="/api/uploads/one-person-trends-2027-fig3-community-moat.jpg" alt="ทะเลคอนเทนต์ AI Slop สีเทาด้านล่าง vs เกาะคอมมูนิตี้มนุษย์ตัวจริงที่เปล่งแสงแห่งความไว้ใจด้านบน" style="width: 100%; max-width: 780px; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);" />
-  <figcaption style="margin-top: 10px; font-size: 0.9rem; color: #64748b;">ภาพประกอบที่ 3: ทะเลคอนเทนต์ AI Slop สีเทาด้านล่าง vs เกาะคอมมูนิตี้มนุษย์ตัวจริงที่เปล่งแสงแห่งความไว้ใจด้านบน</figcaption>
+  <figcaption style="margin-top: 10px; font-size: 0.88rem; color: #64748b;">ภาพประกอบที่ 3: ทะเลคอนเทนต์ AI Slop สีเทาด้านล่าง vs เกาะคอมมูนิตี้มนุษย์ตัวจริงที่เปล่งแสงแห่งความไว้ใจด้านบน</figcaption>
 </figure>
 
 <p>เมื่อระบบผลิตเงินและฐานลูกค้าของคุณแข็งแกร่งแล้ว ด่านสุดท้ายที่จะแยก “ฟรีแลนซ์รายได้ดี” ออกจาก “เจ้าของสินทรัพย์ที่ขายกิจการได้และปลอดภัย 100% ในไทย” อยู่ในองก์ที่ 4 ครับ</p>
@@ -258,9 +287,9 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p>หัวใจสำคัญคือการ <strong>“บริหารบริษัทคนเดียวราวกับพร้อมขายได้พรุ่งนี้”</strong> ลดการพึ่งพาตัวเจ้าของ (<strong>Low Founder Dependency</strong>) แยกงบการเงินให้สะอาด และเขียนคู่มือขั้นตอนการทำงาน (<strong>SOP</strong>) ไว้ให้ครบ ซึ่งที่ปรึกษาซื้อขายกิจการระบุว่าแค่จัดงบและ SOP ล่วงหน้า 3–6 เดือนก็ช่วย <strong>ดันราคาขายเพิ่มขึ้นได้ถึง 20–30%</strong></p>
 
-<div style="background: #f8fafc; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
-  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน:</strong> ธุรกิจผูกติดกับตัวเจ้าของ 100% หยุดทำเมื่อไหร่มูลค่ากลายเป็นศูนย์</p>
-  <p style="margin: 0;"><strong>หลังเปลี่ยน:</strong> วางระบบ SOP คลังข้อมูล และบัญชีสะอาด จนธุรกิจคนเดียวกลายเป็นสินทรัพย์ที่มีมูลค่าขายต่อได้ 2.4–3.9 เท่าของกำไรรายปี</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e; padding: 14px 18px; border-radius: 8px; margin: 16px 0;">
+  <p style="margin: 0 0 8px 0;"><strong>ก่อนเปลี่ยน (Before):</strong> ธุรกิจผูกติดกับตัวเจ้าของ 100% หยุดทำเมื่อไหร่มูลค่ากลายเป็นศูนย์</p>
+  <p style="margin: 0;"><strong>หลังเปลี่ยน (After):</strong> วางระบบ SOP คลังข้อมูล และบัญชีสะอาด จนธุรกิจคนเดียวกลายเป็นสินทรัพย์ที่มีมูลค่าขายต่อได้ 2.4–3.9 เท่าของกำไรรายปี</p>
 </div>
 
 <h2>จุดเปลี่ยนระบบรับเงินข้ามประเทศ: การปิดตัวของ Lemon Squeezy, ทางเลือก MoR และ Stablecoin B2B</h2>
@@ -271,7 +300,7 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p><strong>เทรนด์ปี 2027 แก้ปัญหานี้อย่างไร:</strong> ผู้ประกอบการไทยที่ขายต่างประเทศต้องเลือก MoR ทางเลือกที่โอนเงินเข้าไทยได้ หรือวางโครงสร้างนิติบุคคลให้เหมาะ พร้อมติดตามช่องทาง <strong>Stablecoin B2B</strong> ที่เติบโตแรงมาก (รายงาน <strong>Allium</strong> ระบุยอดชำระเงินจริงด้วย USDT/USDC พุ่งแตะ <strong>4.82 แสนล้านดอลลาร์</strong> ใน ม.ค.–ก.ย. 2026 เติบโต +45% YoY โดย B2B ครองสัดส่วน 58–64%) รวมถึงโปรโตคอล <strong>x402</strong> สำหรับการชำระเงินอัตโนมัติระหว่าง AI Agent ที่ยอดธุรกรรมพุ่งเป็นสองเท่าสู่ <strong>68.3 ล้านครั้ง</strong> ในไตรมาส 3 ปี 2026 ซึ่งเปิดประตูสู่โมเดล <strong>Headless SaaS</strong> (ขาย API ให้ AI Agent ตัวอื่นมาเรียกใช้และจ่ายเงินเอง)</p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem;">
+<table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
       <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ช่องทาง / แพลตฟอร์ม</th>
@@ -320,7 +349,7 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <p><strong>เทรนด์ปี 2027 แก้ปัญหานี้อย่างไร:</strong> ปี 2027 คือปีที่ความโปร่งใสด้านกฎหมายและภาษีในไทยสมบูรณ์แบบ 100% การวางเกราะป้องกันทั้ง 4 ด้านให้ถูกตั้งแต่วันนี้คือสิ่งที่แยก “บริษัทคนเดียวมืออาชีพ” ออกจากคนที่เสี่ยงโดนภาษีย้อนหลังครับ:</p>
 
-<table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem;">
+<table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
       <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">มิติความเสี่ยงในไทย</th>
@@ -354,18 +383,18 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <figure style="margin: 24px 0; text-align: center;">
   <img src="/api/uploads/one-person-trends-2027-fig4-sellable-shield.jpg" alt="บริษัทคนเดียวในฐานะสินทรัพย์ที่ขายกิจการได้ พร้อมสะพานรับเงินข้ามประเทศและเกราะป้องกันด้านกฎหมาย-สุขภาพ" style="width: 100%; max-width: 780px; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);" />
-  <figcaption style="margin-top: 10px; font-size: 0.9rem; color: #64748b;">ภาพประกอบที่ 4: บริษัทคนเดียวในฐานะสินทรัพย์ที่ขายกิจการได้ พร้อมสะพานรับเงินข้ามประเทศและเกราะป้องกันด้านกฎหมาย-สุขภาพ</figcaption>
+  <figcaption style="margin-top: 10px; font-size: 0.88rem; color: #64748b;">ภาพประกอบที่ 4: บริษัทคนเดียวในฐานะสินทรัพย์ที่ขายกิจการได้ พร้อมสะพานรับเงินข้ามประเทศและเกราะป้องกันด้านกฎหมาย-สุขภาพ</figcaption>
 </figure>
 `,
     },
     {
         id: '2027op16-ch05-4t27-9000-000000000005',
         chapterNo: 5,
-        title: 'บทสรุปและคำถามที่พบบ่อย: พิมพ์เขียว 4 ขาของ One-Person Company ที่ชนะขาดในปี 2027',
+        title: 'บทสรุป แผนลงมือทำ 30 วัน และคลังต่อยอด OnePersonCEO',
         keyTakeaways:
             'One-Person Company ที่ชนะขาดปี 2027 ยืนบน 4 เสาหลัก: (1) Agentic AI + MCP + Vibe Coding คุมความเสี่ยงได้ (2) Productized Service + Fractional Expertise (3) GEO/AEO + Paid Micro-Community และ (4) ระบบรับเงิน กฎหมาย ภาษี สุขภาพที่พร้อมต่อยอดเป็นสินทรัพย์ขายได้',
         keyTerminology:
-            '4-Pillar One-Person Operating System, Action Roadmap 2027',
+            '4-Pillar One-Person Operating System, 30-Day Quick-Win Roadmap, OnePersonCEO Trilogy',
         content: `
 <p>หากย้อนกลับไปมองเจ้าของธุรกิจในฉากเปิดเรื่องที่นั่งกุมขมับอยู่หน้าตารางบัญชีคืนวันสิ้นปี 2026 สิ่งที่เขาขาดไม่ได้เป็นเพราะเขาไม่เก่ง AI หรือทำงานไม่หนักพอ แต่เป็นเพราะเขายังใช้ <strong>ระบบปฏิบัติการธุรกิจแบบเก่า</strong> ในยุคที่กติกาโลกเปลี่ยนไปแล้วทั้งกระดาน</p>
 
@@ -380,6 +409,17 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
   <li><strong>วางระบบรับเงินข้ามประเทศ กฎหมาย ภาษีไทย และสวัสดิการสุขภาพ</strong> ให้สะอาดและแข็งแรงพอที่จะรับมือทุกความผันผวน และพร้อมต่อยอดเป็นสินทรัพย์ที่ขายกิจการได้ในอนาคต</li>
 </ol>
 
+<h2>แผนลงมือทำ 30 วันแรก (30-Day Quick-Win Checklist)</h2>
+
+<div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 20px; margin: 16px 0;">
+  <ul style="margin: 0; padding-left: 20px; line-height: 1.8;">
+    <li><strong>สัปดาห์ที่ 1 (รื้อราคาและบัญชี):</strong> เปลี่ยนบริการอย่างน้อย 1 ตัวจากรายชั่วโมงเป็น <strong>Productized Service 3 ระดับ</strong> แยกบัญชีรับ-จ่ายธุรกิจ และบวกเบี้ยประกันสุขภาพเข้าเป็นต้นทุนคงที่</li>
+    <li><strong>สัปดาห์ที่ 2 (วาง AI Agent ด้วยกฎ Monday-Test):</strong> เลือกงานประจำที่กติกาชัดที่สุด 1–2 งาน วางคลังความจำธุรกิจ (Context Vault) ตั้งงบ Token และมีด่านตรวจสอบโดยมนุษย์</li>
+    <li><strong>สัปดาห์ที่ 3 (เปิดเกม GEO/AEO และฐานข้อมูลลูกค้า):</strong> เขียนบทความ Answer-First ที่มีข้อมูลจริงอย่างน้อย 2 ชิ้น พร้อมตั้งระบบเก็บรายชื่อ Owned Audience (LINE OA / Email)</li>
+    <li><strong>สัปดาห์ที่ 4 (วางระบบ SOP และช่องทางรับเงิน):</strong> จดขั้นตอนงานหลักเป็น SOP ให้พร้อมส่งต่อ และตรวจแผนย้าย MoR หากขายลูกค้าต่างประเทศ</li>
+  </ul>
+</div>
+
 <h2>คำถามที่พบบ่อย (FAQ)</h2>
 
 <h3>ถ้าเป็น Solopreneur ในไทยที่เพิ่งเริ่มต้นปี 2027 ควรเริ่มจากเทรนด์ไหนก่อน?</h3>
@@ -390,12 +430,48 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 
 <h3>รายได้จากลูกค้าต่างประเทศที่ไม่โอนเงินเข้าไทย ต้องเสียภาษีในไทยไหม?</h3>
 <p>หากคุณนั่งทำงานอยู่ในประเทศไทยและรับเงินจากลูกค้าต่างชาติ ถือเป็น <strong>เงินได้แหล่งในไทยตามมาตรา 41</strong> ซึ่งต้องนำมาคำนวณเสียภาษีในไทยเต็มจำนวนแม้จะยังไม่โอนเงินกลับเข้ามา และหากเป็นเงินได้แหล่งต่างประเทศแท้ที่นำกลับเข้ามาในไทยก็ต้องเสียภาษีในปีที่นำเข้าครับ ควรเก็บหลักฐานสัญญาและเอกสารหัก ณ ที่จ่ายต่างประเทศให้ครบอย่างน้อย 5 ปีครับ</p>
+
+<h2>คลัง E-book ไตรภาค บทความเจาะลึก และช่องทางสอบถามเสวิญ</h2>
+
+<p>หนังสือฉบับแจกฟรีเล่มนี้คือ “ภาพแผนที่มุมสูง” ของปี 2027 หากคุณต้องการลงมือสร้างระบบจริงทีละขั้น หรืออยากทักมาสอบถามว่าธุรกิจของคุณควรเริ่มจากเล่มไหนและวางระบบ AI อย่างไร สามารถเลือกต่อยอดได้จากคลังความรู้หลักของ OnePersonCEO ด้านล่างครับ:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem;">
+  <thead>
+    <tr style="background: #0f172a; color: #ffffff;">
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">คลังความรู้ / ช่องทางต่อยอด</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">เหมาะสำหรับโจทย์ไหน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ลิงก์เข้าดู / ทักสอบถาม</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>E-book ไตรภาค OnePersonCEO</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ครบทั้งเล่ม 1 (Minimalist Selfpreneur), เล่ม 2 (AI Marketing &amp; POAS) และเล่ม 3 (ฉันนี่แหละประธานบริษัท ยุค AI)</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><a href="https://onepersonceo.com/go/ebooks" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">ดู E-book ทั้งหมด →</a></td>
+    </tr>
+    <tr style="background: #f8fafc;">
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>คลังบทความ &amp; เคสทั่วโลก</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">อ่านบทความเจาะลึก AI Agent, GEO/AEO, การตลาด 2027 และกรณีศึกษาธุรกิจคนเดียวทั่วโลกอัปเดตทุกวัน</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><a href="https://onepersonceo.com/go/articles" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">อ่านบทความฟรี →</a></td>
+    </tr>
+    <tr>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>ทักสอบถาม / ปรึกษาวางระบบ</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">สอบถามเลือก E-book ให้เหมาะกับธุรกิจ หรือนัดคุยออกแบบระบบ AI Workforce / OnePerson App</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><a href="https://onepersonceo.com/go/consult" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">ทักสอบถามโดยตรง →</a></td>
+    </tr>
+  </tbody>
+</table>
 `,
     },
 ];
 
 const CHAPTER_CTA_PRESET_MAP: Record<number, string[]> = {
-    5: ['ceo2', 'ebooks'],
+    0: ['free-kit'],
+    1: ['b3-antigravity'],
+    2: ['ebooks'],
+    3: ['articles'],
+    4: ['cases'],
+    5: ['ceo2', 'consult'],
 };
 
 async function buildPresetCtaHtml(presetId: string): Promise<string> {
@@ -477,9 +553,9 @@ export interface OnePersonTrends2027SeedResult {
 }
 
 /**
- * Idempotent one-time migration to seed E-book #16:
- * "10 เทรนด์ธุรกิจปี 2027 สำหรับ One-Person Company"
- * without overwriting custom user edits or existing projects.
+ * Idempotent one-time migration (v1 -> v2) to seed & upgrade E-book #16:
+ * "10 เทรนด์ธุรกิจปี 2027 สำหรับ One-Person Company" (Free Executive Lead-Magnet Edition)
+ * without touching any other books.
  */
 export async function runOnePersonTrends2027BookSeedMigration(
     dbDir: string
@@ -505,10 +581,10 @@ export async function runOnePersonTrends2027BookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY]) {
+    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V2_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v1',
+            reason: 'already_applied_v2',
             projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -529,10 +605,16 @@ export async function runOnePersonTrends2027BookSeedMigration(
             updatedAt: now,
         };
         await writeFile(projectsFile, JSON.stringify([newProject, ...projects], null, 2), 'utf-8');
-    } else if (!projects[existingProjIdx].coverImageUrl) {
+    } else {
         projects[existingProjIdx] = {
             ...projects[existingProjIdx],
-            coverImageUrl: ONE_PERSON_TRENDS_2027_COVER_URL,
+            theme: ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE.theme,
+            tone: ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE.tone,
+            coverImageUrl: projects[existingProjIdx].coverImageUrl || ONE_PERSON_TRENDS_2027_COVER_URL,
+            extraInfo: {
+                ...(projects[existingProjIdx].extraInfo || {}),
+                ...ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE.extraInfo,
+            },
             updatedAt: now,
         };
         await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
@@ -565,6 +647,23 @@ export async function runOnePersonTrends2027BookSeedMigration(
 
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
+        } else {
+            // Upgrade v1 -> v2 (idempotent one-time upgrade guarded by V2 migration key)
+            try {
+                const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
+                const upgraded: Chapter = {
+                    ...existing,
+                    title: seedChap.title,
+                    content: cleanedContent,
+                    hasContent: Boolean(cleanedContent.trim()),
+                    keyTakeaways: cleanedTakeaways,
+                    keyTerminology: cleanedTerminology,
+                    updatedAt: now,
+                };
+                await writeFile(chapterFilePath, JSON.stringify(upgraded, null, 2), 'utf-8');
+            } catch {
+                // Keep untouched if unreadable
+            }
         }
 
         const idxEntry = index.find((item) => item.id === seedChap.id);
@@ -587,7 +686,15 @@ export async function runOnePersonTrends2027BookSeedMigration(
 
     await writeFile(chaptersIndexFile, JSON.stringify(index, null, 2), 'utf-8');
 
-    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY] = {
+    if (!migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY]) {
+        migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V1_KEY] = {
+            appliedAt: now,
+            projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
+            createdChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V2_KEY] = {
         appliedAt: now,
         projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
         createdChapterCount,
