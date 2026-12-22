@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import DiagramStudioWorkbench from '@/app/diagram-studio/DiagramStudioWorkbench'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import { useEffect, useState, useRef, Suspense } from 'react'
 import QRCode from 'qrcode'
 import { ONEPERSON_FUNNEL_PRESETS, buildExecutiveCtaHtml } from '@/lib/onepersonCeoLinks'
@@ -101,6 +101,7 @@ function ChatCodeBlock({
 }
 
 function WritingContent() {
+    const router = useRouter()
     const searchParams = useSearchParams()
     const chapterId = searchParams.get('id')
 
@@ -125,7 +126,23 @@ function WritingContent() {
     const [editorMode, setEditorMode] = useState<'edit' | 'preview'>('edit')
     const [isFullScreen, setIsFullScreen] = useState(false)
     const [cursorPos, setCursorPos] = useState<number | null>(null)
+    const [siblingChapters, setSiblingChapters] = useState<Array<{ id: string; chapterNo: number; title: string }>>([])
     const textareaRef = useRef<HTMLTextAreaElement>(null)
+    const previewScrollRef = useRef<HTMLDivElement>(null)
+
+    const currentChapterIndex = siblingChapters.findIndex((c) => c.id === chapterId)
+    const prevChapter = currentChapterIndex > 0 ? siblingChapters[currentChapterIndex - 1] : null
+    const nextChapter =
+        currentChapterIndex >= 0 && currentChapterIndex < siblingChapters.length - 1
+            ? siblingChapters[currentChapterIndex + 1]
+            : null
+
+    function handleNavigateChapter(targetId: string) {
+        if (!targetId || targetId === chapterId) return
+        router.push(`/writing?id=${encodeURIComponent(targetId)}`)
+        if (previewScrollRef.current) previewScrollRef.current.scrollTop = 0
+        if (textareaRef.current) textareaRef.current.scrollTop = 0
+    }
 
     function openImageModal() {
         if (textareaRef.current) {
@@ -505,7 +522,37 @@ function WritingContent() {
 
     useEffect(() => {
         loadChapter()
+        if (previewScrollRef.current) previewScrollRef.current.scrollTop = 0
+        if (textareaRef.current) textareaRef.current.scrollTop = 0
     }, [chapterId])
+
+    useEffect(() => {
+        if (!data?.projectId) {
+            setSiblingChapters([])
+            return
+        }
+        let cancelled = false
+        fetch(`/api/chapters?projectId=${encodeURIComponent(data.projectId)}`)
+            .then((res) => (res.ok ? res.json() : []))
+            .then((list) => {
+                if (cancelled || !Array.isArray(list)) return
+                const sorted = [...list]
+                    .filter((c) => c && typeof c.id === 'string')
+                    .sort((a, b) => Number(a.chapterNo) - Number(b.chapterNo))
+                    .map((c) => ({
+                        id: String(c.id),
+                        chapterNo: Number(c.chapterNo),
+                        title: String(c.title || ''),
+                    }))
+                setSiblingChapters(sorted)
+            })
+            .catch(() => {
+                if (!cancelled) setSiblingChapters([])
+            })
+        return () => {
+            cancelled = true
+        }
+    }, [data?.projectId])
 
     useEffect(() => {
         if (!isFullScreen) return
@@ -836,8 +883,45 @@ function WritingContent() {
                                 )}
                             </button>
 
+                            {siblingChapters.length > 1 && (
+                                <div className="inline-flex items-center gap-1 ml-1 pl-2 border-l border-slate-200">
+                                    <button
+                                        type="button"
+                                        onClick={() => prevChapter && handleNavigateChapter(prevChapter.id)}
+                                        disabled={!prevChapter}
+                                        title={prevChapter ? `บทก่อนหน้า: ${prevChapter.title}` : 'อยู่บทแรกแล้ว'}
+                                        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-700 hover:border-blue-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+                                    >
+                                        <ArrowLeft size={14} />
+                                        <span className="hidden sm:inline">ก่อนหน้า</span>
+                                    </button>
+                                    <select
+                                        value={chapterId || ''}
+                                        onChange={(e) => handleNavigateChapter(e.target.value)}
+                                        aria-label="เลือกบท"
+                                        className="max-w-[200px] sm:max-w-[260px] truncate text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 cursor-pointer shadow-xs"
+                                    >
+                                        {siblingChapters.map((c) => (
+                                            <option key={c.id} value={c.id}>
+                                                {c.chapterNo === 0 ? `บทนำ: ${c.title}` : `บทที่ ${c.chapterNo}: ${c.title}`}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    <button
+                                        type="button"
+                                        onClick={() => nextChapter && handleNavigateChapter(nextChapter.id)}
+                                        disabled={!nextChapter}
+                                        title={nextChapter ? `บทถัดไป: ${nextChapter.title}` : 'อยู่บทสุดท้ายแล้ว'}
+                                        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-700 hover:border-blue-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+                                    >
+                                        <span className="hidden sm:inline">ถัดไป</span>
+                                        <ArrowRight size={14} />
+                                    </button>
+                                </div>
+                            )}
+
                             {isFullScreen && (
-                                <div className="hidden md:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200">
+                                <div className="hidden xl:flex items-center gap-2 ml-2 pl-3 border-l border-slate-200">
                                     <span className="text-[11px] font-bold px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full uppercase">
                                         Chapter {data?.chapterNo}
                                     </span>
@@ -910,12 +994,63 @@ function WritingContent() {
                             placeholder="เริ่มเขียนเนื้อหาที่นี่ หรือกดปุ่ม 'เขียนเต็มบท (Veteran Framework)' ด้านบน... (สามารถกด Cmd+V เพื่อวางรูปภาพได้ทันที)"
                         />
                     ) : (
-                        <div className={`w-full flex-1 overflow-y-auto prose prose-slate max-w-none text-slate-800 font-serif leading-relaxed ${
-                            isFullScreen ? 'p-8 md:py-12 md:px-20 lg:px-32 xl:px-48 prose-lg' : 'h-full p-8 md:p-12'
-                        }`}>
+                        <div
+                            ref={previewScrollRef}
+                            className={`w-full flex-1 overflow-y-auto prose prose-slate max-w-none text-slate-800 font-serif leading-relaxed ${
+                                isFullScreen ? 'p-8 md:py-12 md:px-20 lg:px-32 xl:px-48 prose-lg' : 'h-full p-8 md:p-12'
+                            }`}
+                        >
                             <ReactMarkdown rehypePlugins={[rehypeRaw]} urlTransform={allowSafeMarkdownUrl}>
                                 {sanitizeBookContent(data?.content || '').replace(/src=(["'])\/uploads\//gi, 'src=$1/api/uploads/')}
                             </ReactMarkdown>
+
+                            {siblingChapters.length > 1 && (
+                                <div className="not-prose mt-12 pt-6 border-t border-slate-200 flex items-center justify-between gap-4">
+                                    {prevChapter ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleNavigateChapter(prevChapter.id)}
+                                            className="flex-1 max-w-sm text-left px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/70 hover:border-blue-300 transition-colors cursor-pointer group"
+                                        >
+                                            <div className="text-[11px] font-semibold text-slate-500 group-hover:text-blue-700 flex items-center gap-1 mb-1">
+                                                <ArrowLeft size={13} />
+                                                <span>บทก่อนหน้า</span>
+                                            </div>
+                                            <div className="text-sm font-medium text-slate-800 truncate">
+                                                {prevChapter.chapterNo === 0
+                                                    ? `บทนำ: ${prevChapter.title}`
+                                                    : `บทที่ ${prevChapter.chapterNo}: ${prevChapter.title}`}
+                                            </div>
+                                        </button>
+                                    ) : (
+                                        <div className="flex-1 max-w-sm text-left px-4 py-3 rounded-xl border border-dashed border-slate-200 text-slate-400 text-xs">
+                                            อยู่ที่บทแรกของเล่มแล้ว
+                                        </div>
+                                    )}
+
+                                    {nextChapter ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleNavigateChapter(nextChapter.id)}
+                                            className="flex-1 max-w-sm text-right px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/70 hover:border-blue-300 transition-colors cursor-pointer group"
+                                        >
+                                            <div className="text-[11px] font-semibold text-slate-500 group-hover:text-blue-700 flex items-center justify-end gap-1 mb-1">
+                                                <span>บทถัดไป</span>
+                                                <ArrowRight size={13} />
+                                            </div>
+                                            <div className="text-sm font-medium text-slate-800 truncate">
+                                                {nextChapter.chapterNo === 0
+                                                    ? `บทนำ: ${nextChapter.title}`
+                                                    : `บทที่ ${nextChapter.chapterNo}: ${nextChapter.title}`}
+                                            </div>
+                                        </button>
+                                    ) : (
+                                        <div className="flex-1 max-w-sm text-right px-4 py-3 rounded-xl border border-dashed border-slate-200 text-slate-400 text-xs">
+                                            อยู่ที่บทสุดท้ายของเล่มแล้ว
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
