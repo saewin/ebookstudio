@@ -58,10 +58,10 @@ export const ONE_PERSON_TRENDS_2027_CH5: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ชุดความรู้ / ช่องทางต่อยอด</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ถ้าคุณกำลังติดคอขวดนี้...</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">สิ่งที่คุณจะได้ลงมือทำทันที</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ลิงก์เข้าดู / รับสิทธิ์</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ชุดความรู้ / ช่องทางต่อยอด</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ถ้าคุณกำลังติดคอขวดนี้...</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">สิ่งที่คุณจะได้ลงมือทำทันที</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ลิงก์เข้าดู / รับสิทธิ์</th>
     </tr>
   </thead>
   <tbody>

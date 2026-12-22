@@ -39,10 +39,10 @@ export const ONE_PERSON_TRENDS_2027_CH1: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ทางเลือกการรันงานหลังบ้าน (66 ชม./เดือน)</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ต้นทุนเงินสดจริง / เดือน (เฉลี่ยต่อวัน)</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">เวลาที่เจ้าของต้องลงแรงเอง</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ผลลัพธ์ทางการเงินต่อปี</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ทางเลือกการรันงานหลังบ้าน (66 ชม./เดือน)</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ต้นทุนเงินสดจริง / เดือน (เฉลี่ยต่อวัน)</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">เวลาที่เจ้าของต้องลงแรงเอง</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ผลลัพธ์ทางการเงินต่อปี</th>
     </tr>
   </thead>
   <tbody>

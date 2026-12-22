@@ -46,9 +46,9 @@ export const ONE_PERSON_TRENDS_2027_CH0: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">รายการเปรียบเทียบ (ยอดขาย 180,000 บ./เดือน เท่ากัน)</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">โหมด “คนแบกงาน” (แบบเดิม)</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">โหมด “เจ้าของระบบ” (ปี 2027)</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">รายการเปรียบเทียบ (ยอดขาย 180,000 บ./เดือน เท่ากัน)</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">โหมด “คนแบกงาน” (แบบเดิม)</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">โหมด “เจ้าของระบบ” (ปี 2027)</th>
     </tr>
   </thead>
   <tbody>

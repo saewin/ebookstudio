@@ -644,3 +644,11 @@ body {
   background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
   background-size: 20px 20px;
 }
+
+/* Ensure dark table headers keep crisp white text inside Tailwind .prose */
+.prose thead tr[style*="#0f172a"] th,
+.prose thead tr[style*="#1e293b"] th,
+.prose thead tr[style*="color: #fff"] th,
+.prose thead tr[style*="color:#fff"] th {
+  color: #ffffff !important;
+}

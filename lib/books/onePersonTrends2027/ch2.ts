@@ -37,11 +37,11 @@ export const ONE_PERSON_TRENDS_2027_CH2: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ระดับแพ็กเกจ</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ราคาขาย / เดือน</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ขอบเขตส่งมอบ &amp; เกราะกัน Scope Creep</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ต้นทุนผันแปร / ราย</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">กำไรขั้นต้น / ราย</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ระดับแพ็กเกจ</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ราคาขาย / เดือน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ขอบเขตส่งมอบ &amp; เกราะกัน Scope Creep</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ต้นทุนผันแปร / ราย</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">กำไรขั้นต้น / ราย</th>
     </tr>
   </thead>
   <tbody>
@@ -133,10 +133,10 @@ export const ONE_PERSON_TRENDS_2027_CH2: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ท่อรายได้จากฐานความรู้เดียวกัน</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">เป้าหมายหน้างาน (ต่อเดือน / ต่อวัน)</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ราคาต่อหน่วย</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">รายได้รวม / เดือน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ท่อรายได้จากฐานความรู้เดียวกัน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">เป้าหมายหน้างาน (ต่อเดือน / ต่อวัน)</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ราคาต่อหน่วย</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">รายได้รวม / เดือน</th>
     </tr>
   </thead>
   <tbody>

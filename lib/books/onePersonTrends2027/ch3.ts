@@ -73,10 +73,10 @@ export const ONE_PERSON_TRENDS_2027_CH3: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">รายการต้นทุนและกำไร</th>
-      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1;">บาท / สมาชิก 1 คน</th>
-      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1;">รวม 100 คน / เดือน</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">หมายเหตุหน้างาน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">รายการต้นทุนและกำไร</th>
+      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">บาท / สมาชิก 1 คน</th>
+      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">รวม 100 คน / เดือน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">หมายเหตุหน้างาน</th>
     </tr>
   </thead>
   <tbody>

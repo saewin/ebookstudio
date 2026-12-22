@@ -63,10 +63,10 @@ export const ONE_PERSON_TRENDS_2027_CH4: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ช่องทาง / แพลตฟอร์ม</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">อัตราค่าธรรมเนียมหลัก</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">จุดเด่นสำคัญในปี 2027</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">ข้อควรระวังสำหรับผู้ประกอบการไทย</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ช่องทาง / แพลตฟอร์ม</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">อัตราค่าธรรมเนียมหลัก</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">จุดเด่นสำคัญในปี 2027</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">ข้อควรระวังสำหรับผู้ประกอบการไทย</th>
     </tr>
   </thead>
   <tbody>
@@ -114,9 +114,9 @@ export const ONE_PERSON_TRENDS_2027_CH4: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">มิติความเสี่ยงในไทย</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">สถานะปัจจุบันเข้าสู่ปี 2027</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">แนวทางรับมือของ One-Person Company ไทย</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">มิติความเสี่ยงในไทย</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">สถานะปัจจุบันเข้าสู่ปี 2027</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">แนวทางรับมือของ One-Person Company ไทย</th>
     </tr>
   </thead>
   <tbody>
@@ -156,10 +156,10 @@ export const ONE_PERSON_TRENDS_2027_CH4: SeedBookChapterData = {
 <table style="width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem;">
   <thead>
     <tr style="background: #0f172a; color: #ffffff;">
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">โครงสร้างเงินใน 1 ดีล</th>
-      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1;">บาท / 1 ดีล</th>
-      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1;">รวม 6 ดีล / เดือน</th>
-      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1;">บทบาทต่อความมั่นคง</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">โครงสร้างเงินใน 1 ดีล</th>
+      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">บาท / 1 ดีล</th>
+      <th style="padding: 10px 12px; text-align: right; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">รวม 6 ดีล / เดือน</th>
+      <th style="padding: 10px 12px; text-align: left; border: 1px solid #cbd5e1; color: #ffffff; background: #0f172a;">บทบาทต่อความมั่นคง</th>
     </tr>
   </thead>
   <tbody>
