@@ -51,6 +51,58 @@ const DEFAULT_STICKMAN: StickmanConfig = {
   punchline2: 'แต่วัดจากระบบ AI ที่คุณสร้าง',
 }
 
+const STICKMAN_EPISODES: { label: string; config: StickmanConfig }[] = [
+  {
+    label: 'EP.1 ต้นทุน/เดือน (฿120,000 vs ฿3,500)',
+    config: DEFAULT_STICKMAN,
+  },
+  {
+    label: 'EP.2 แอดมิน vs AI 24 ชม. (฿18,000 vs ฿2,500)',
+    config: {
+      leftHeader: 'OLD CEO',
+      rightHeader: 'ONE-PERSON CEO',
+      currency: '฿',
+      leftTarget: 18000,
+      rightTarget: 2500,
+      unitSuffix: '/ด.',
+      leftTags: ['แอดมินลาออก', 'แชทค้างตอน 5 ทุ่ม', 'ตอบไม่ทันลูกค้าหนี', 'จ่ายเงินเดือนเต็ม'],
+      rightBadges: ['ตอบใน 10 วิ', '24 ชม.', 'ไม่ลาป่วย', 'ปิดยอดไว'],
+      punchline1: 'ยอดขายหายไม่ใช่เพราะแอดไม่ปัง',
+      punchline2: 'แต่เพราะคุณยังใช้แรงคนตอบแชท 24 ชม.',
+    },
+  },
+  {
+    label: 'EP.3 ชั่วโมงทำงาน/วัน (12 ชม. vs 4 ชม.)',
+    config: {
+      leftHeader: 'OLD CEO',
+      rightHeader: 'ONE-PERSON CEO',
+      currency: '',
+      leftTarget: 12,
+      rightTarget: 4,
+      unitSuffix: ' ชม./วัน',
+      leftTags: ['แก้ปัญหาจุกจิก', 'ตามงานลูกน้อง', 'ทำเองทุกอย่าง', 'ไม่มีเวลาให้บ้าน'],
+      rightBadges: ['AI รัน 80%', 'คนคุม 20%', 'โฟกัสกลยุทธ์', 'มีชีวิตจริง'],
+      punchline1: 'ทำงานหนักวันละ 12 ชั่วโมงไม่ใช่ความภูมิใจ',
+      punchline2: 'ถ้าธุรกิจหยุดหมุนทันทีที่คุณพัก',
+    },
+  },
+  {
+    label: 'EP.4 งบทำคอนเทนต์/SEO (฿45,000 vs ฿2,500)',
+    config: {
+      leftHeader: 'OLD CEO',
+      rightHeader: 'ONE-PERSON CEO',
+      currency: '฿',
+      leftTarget: 45000,
+      rightTarget: 2500,
+      unitSuffix: '/ด.',
+      leftTags: ['จ้างทีม 3 คน', 'ลงได้ 4 โพสต์/ด.', 'คิดหัวข้อไม่ออก', 'เพจร้าง'],
+      rightBadges: ['1 ไอเดีย=10 สื่อ', '2 ชม./สัปดาห์', 'ติด Google', 'โตอัตโนมัติ'],
+      punchline1: 'คนทำคอนเทนต์ชนะไม่ใช่คนที่มีทีมใหญ่สุด',
+      punchline2: 'แต่คือคนที่มีระบบ AI ผลิตสื่อสม่ำเสมอที่สุด',
+    },
+  },
+]
+
 const DEFAULT_PIPES: PipesConfig = {
   leftHeader: '1 INCOME',
   rightHeader: '5 AI INCOMES',
@@ -280,8 +332,8 @@ export default function Motion2DRenderer() {
 
       // Zoom-out reveal progress (5.5s -> 7.2s)
       const zoomOut = easeInOutCubic((t - 5.5) / 1.7)
-      const charScale = 1.25 - zoomOut * 0.42
-      const floorY = 910 + zoomOut * 85
+      const charScale = 1.2 - zoomOut * 0.42
+      const floorY = 980 + zoomOut * 85
 
       // Stage 2 Environments (fade in with zoomOut)
       if (zoomOut > 0.02) {
@@ -290,11 +342,11 @@ export default function Motion2DRenderer() {
 
         // Left cramped dark office cubicle
         ctx.fillStyle = '#475569'
-        drawRoundedRect(ctx, 48, floorY - 310, 260, 310, 12)
+        drawRoundedRect(ctx, 48, floorY - 280, 260, 280, 12)
         ctx.fill()
         ctx.fillStyle = '#1e293b'
-        ctx.fillRect(72, floorY - 270, 95, 75)
-        ctx.fillRect(188, floorY - 270, 95, 75)
+        ctx.fillRect(72, floorY - 245, 95, 70)
+        ctx.fillRect(188, floorY - 245, 95, 70)
         // Red bill stacks
         ctx.fillStyle = '#ef4444'
         for (let i = 0; i < 4; i++) {
@@ -305,7 +357,7 @@ export default function Motion2DRenderer() {
         ctx.fillStyle = '#ffffff'
         ctx.strokeStyle = '#0f172a'
         ctx.lineWidth = 4
-        drawRoundedRect(ctx, CANVAS_W / 2 + 46, floorY - 350, 268, 350, 14)
+        drawRoundedRect(ctx, CANVAS_W / 2 + 46, floorY - 310, 268, 310, 14)
         ctx.fill()
         ctx.stroke()
 
@@ -313,14 +365,14 @@ export default function Motion2DRenderer() {
         ctx.fillStyle = '#fde047'
         ctx.shadowColor = '#facc15'
         ctx.shadowBlur = 18
-        ctx.fillRect(CANVAS_W / 2 + 76, floorY - 305, 85, 85)
-        ctx.fillRect(CANVAS_W / 2 + 196, floorY - 305, 85, 85)
-        ctx.fillRect(CANVAS_W / 2 + 196, floorY - 175, 85, 95)
+        ctx.fillRect(CANVAS_W / 2 + 76, floorY - 270, 85, 75)
+        ctx.fillRect(CANVAS_W / 2 + 196, floorY - 270, 85, 75)
+        ctx.fillRect(CANVAS_W / 2 + 196, floorY - 155, 85, 85)
         ctx.shadowBlur = 0
 
         // Door
         ctx.fillStyle = '#10b981'
-        drawRoundedRect(ctx, CANVAS_W / 2 + 86, floorY - 140, 72, 140, 8)
+        drawRoundedRect(ctx, CANVAS_W / 2 + 86, floorY - 130, 72, 130, 8)
         ctx.fill()
         ctx.restore()
       }
@@ -377,8 +429,8 @@ export default function Motion2DRenderer() {
           playSfx('pop', dest)
         }
         const pop = easeOutBack((t - start) / 0.35)
-        const tx = CANVAS_W * 0.25 + (i % 2 === 0 ? -24 : 24)
-        const ty = 520 + i * 74
+        const tx = CANVAS_W * 0.25 + (i % 2 === 0 ? -18 : 18)
+        const ty = 490 + i * 62
         ctx.save()
         ctx.translate(tx, ty)
         ctx.scale(pop, pop)
@@ -815,6 +867,26 @@ export default function Motion2DRenderer() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Live Controls */}
         <div className="lg:col-span-7 space-y-4">
+          {template === 'stickman-duality' && (
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-semibold text-muted-foreground">
+                เลือกตอนไวรัล OLD CEO vs ONE-PERSON CEO (คลิกเดียวเปลี่ยนข้อความทั้งหมด):
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {STICKMAN_EPISODES.map((ep) => (
+                  <button
+                    key={ep.label}
+                    type="button"
+                    onClick={() => setStickman(ep.config)}
+                    className="px-2.5 py-1.5 rounded-lg border border-border bg-background hover:border-emerald-500 hover:bg-emerald-500/10 text-[11px] font-medium transition"
+                  >
+                    {ep.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {template === 'stickman-duality' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
