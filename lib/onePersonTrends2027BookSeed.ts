@@ -21,10 +21,14 @@ export const ONE_PERSON_TRENDS_2027_MIGRATION_V4_KEY = 'one_person_trends_2027_b
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY = 'one_person_trends_2027_book_seed_v5_trilogy_accuracy';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY = 'one_person_trends_2027_book_seed_v6_human_editorial';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY = 'one_person_trends_2027_book_seed_v7_powerful_v5_clean_links';
+export const ONE_PERSON_TRENDS_2027_MIGRATION_V8_KEY = 'one_person_trends_2027_book_seed_v8_crystal_clear_explainer';
 
-export const ONE_PERSON_TRENDS_2027_COVER_URL = '/api/uploads/one-person-trends-2027-cover-hero.jpg';
+export const ONE_PERSON_TRENDS_2027_COVER_URL = '/api/uploads/one-person-trends-2027-cover-front-meb.png';
+export const ONE_PERSON_TRENDS_2027_BACK_COVER_URL = '/api/uploads/one-person-trends-2027-cover-back-meb.png';
 
 const ASSET_COPY_MAP: Array<{ srcName: string; destName: string }> = [
+    { srcName: 'cover-front-2027-meb.png', destName: 'one-person-trends-2027-cover-front-meb.png' },
+    { srcName: 'cover-back-2027-meb.png', destName: 'one-person-trends-2027-cover-back-meb.png' },
     { srcName: 'cover-hero-2027.jpg', destName: 'one-person-trends-2027-cover-hero.jpg' },
     { srcName: 'fig2-agentic-ai-guardrails.jpg', destName: 'one-person-trends-2027-fig2-agentic-ai.jpg' },
     { srcName: 'fig3-human-community-moat.jpg', destName: 'one-person-trends-2027-fig3-community-moat.jpg' },
@@ -44,7 +48,7 @@ export const ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE: Omit<
         'ผู้ประกอบการคนเดียว (One-Person Company / Solopreneur), ฟรีแลนซ์มืออาชีพ, ผู้บริหารอาวุโสที่กำลังเปิดบริษัทที่ปรึกษาคนเดียว และเจ้าของธุรกิจดิจิทัลไทยที่ต้องการสร้างอัตรากำไรสุทธิสูงโดยไม่เพิ่มพนักงาน',
     tone: 'Executive Editorial & Research-Backed Lead Magnet — เล่าเรื่องเปิดฉากจริง ตรึงด้วยสถิติวิจัยระดับโลกและตัวเลขบาทจริง จัดรูปเล่มระดับหนังสือพิมพ์จำหน่าย (Executive Callouts, ตารางเปรียบเทียบคมชัด, QR Code & ลิงก์ต่อยอดที่กลมกลืนไม่ยัดเยียด)',
     coverImageUrl: ONE_PERSON_TRENDS_2027_COVER_URL,
-    backCoverUrl: null,
+    backCoverUrl: ONE_PERSON_TRENDS_2027_BACK_COVER_URL,
     extraInfo: {
         roleOfBook: 'Flagship Free Lead-Magnet E-book & Executive Report 2027 (OnePersonCEO)',
         coreMessage:
@@ -177,10 +181,10 @@ export async function runOnePersonTrends2027BookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY]) {
+    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V8_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v7',
+            reason: 'already_applied_v8',
             projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -206,7 +210,8 @@ export async function runOnePersonTrends2027BookSeedMigration(
             ...projects[existingProjIdx],
             theme: ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE.theme,
             tone: ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE.tone,
-            coverImageUrl: projects[existingProjIdx].coverImageUrl || ONE_PERSON_TRENDS_2027_COVER_URL,
+            coverImageUrl: ONE_PERSON_TRENDS_2027_COVER_URL,
+            backCoverUrl: ONE_PERSON_TRENDS_2027_BACK_COVER_URL,
             extraInfo: {
                 ...(projects[existingProjIdx].extraInfo || {}),
                 ...ONE_PERSON_TRENDS_2027_PROJECT_TEMPLATE.extraInfo,
@@ -214,6 +219,23 @@ export async function runOnePersonTrends2027BookSeedMigration(
             updatedAt: now,
         };
         await writeFile(projectsFile, JSON.stringify(projects, null, 2), 'utf-8');
+    }
+
+    // Sync project-covers.json if present so MEB front/back covers display immediately on Production
+    const coversFile = path.join(path.dirname(dbDir), 'project-covers.json');
+    try {
+        let coversMap: Record<string, { frontCoverUrl?: string | null; backCoverUrl?: string | null }> = {};
+        if (existsSync(coversFile)) {
+            coversMap = JSON.parse(await readFile(coversFile, 'utf-8')) || {};
+        }
+        coversMap[ONE_PERSON_TRENDS_2027_BOOK_ID] = {
+            ...(coversMap[ONE_PERSON_TRENDS_2027_BOOK_ID] || {}),
+            frontCoverUrl: ONE_PERSON_TRENDS_2027_COVER_URL,
+            backCoverUrl: ONE_PERSON_TRENDS_2027_BACK_COVER_URL,
+        };
+        await writeFile(coversFile, JSON.stringify(coversMap, null, 2), 'utf-8');
+    } catch {
+        // Non-fatal if project-covers.json is unavailable
     }
 
     const index = await readJsonArraySafe<ChapterIndexItem>(chaptersIndexFile);
@@ -244,7 +266,7 @@ export async function runOnePersonTrends2027BookSeedMigration(
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
         } else {
-            // Upgrade v1–v5 -> v6 (idempotent one-time upgrade guarded by V6 migration key)
+            // Upgrade v1–v7 -> v8 (idempotent one-time upgrade guarded by V8 migration key)
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 const upgraded: Chapter = {
@@ -330,7 +352,15 @@ export async function runOnePersonTrends2027BookSeedMigration(
             copiedAssetsCount,
         };
     }
-    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY] = {
+    if (!migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY]) {
+        migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY] = {
+            appliedAt: now,
+            projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
+            createdChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V8_KEY] = {
         appliedAt: now,
         projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
         createdChapterCount,
