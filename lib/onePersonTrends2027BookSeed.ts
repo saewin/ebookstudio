@@ -24,13 +24,14 @@ export const ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY = 'one_person_trends_2027_b
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V8_KEY = 'one_person_trends_2027_book_seed_v8_crystal_clear_explainer';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V9_KEY = 'one_person_trends_2027_book_seed_v9_back_cover_10_trends';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY = 'one_person_trends_2027_book_seed_v10_unified_4acts_10trends';
+export const ONE_PERSON_TRENDS_2027_MIGRATION_V11_KEY = 'one_person_trends_2027_book_seed_v11_trend7_plain_thai';
 
 export const ONE_PERSON_TRENDS_2027_COVER_URL = '/api/uploads/one-person-trends-2027-cover-front-meb.png';
-export const ONE_PERSON_TRENDS_2027_BACK_COVER_URL = '/api/uploads/one-person-trends-2027-cover-back-meb-v3.png';
+export const ONE_PERSON_TRENDS_2027_BACK_COVER_URL = '/api/uploads/one-person-trends-2027-cover-back-meb-v4.png';
 
 const ASSET_COPY_MAP: Array<{ srcName: string; destName: string }> = [
     { srcName: 'cover-front-2027-meb.png', destName: 'one-person-trends-2027-cover-front-meb.png' },
-    { srcName: 'cover-back-2027-meb.png', destName: 'one-person-trends-2027-cover-back-meb-v3.png' },
+    { srcName: 'cover-back-2027-meb.png', destName: 'one-person-trends-2027-cover-back-meb-v4.png' },
     { srcName: 'cover-hero-2027.jpg', destName: 'one-person-trends-2027-cover-hero.jpg' },
     { srcName: 'fig2-agentic-ai-guardrails.jpg', destName: 'one-person-trends-2027-fig2-agentic-ai.jpg' },
     { srcName: 'fig3-human-community-moat.jpg', destName: 'one-person-trends-2027-fig3-community-moat.jpg' },
@@ -183,10 +184,10 @@ export async function runOnePersonTrends2027BookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY]) {
+    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V11_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v10',
+            reason: 'already_applied_v11',
             projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -378,7 +379,15 @@ export async function runOnePersonTrends2027BookSeedMigration(
             copiedAssetsCount,
         };
     }
-    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY] = {
+    if (!migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY]) {
+        migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V10_KEY] = {
+            appliedAt: now,
+            projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
+            createdChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V11_KEY] = {
         appliedAt: now,
         projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
         createdChapterCount,
