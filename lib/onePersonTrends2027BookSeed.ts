@@ -19,6 +19,7 @@ export const ONE_PERSON_TRENDS_2027_MIGRATION_V2_KEY = 'one_person_trends_2027_b
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V3_KEY = 'one_person_trends_2027_book_seed_v3_bestseller_swarm';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V4_KEY = 'one_person_trends_2027_book_seed_v4_table_contrast_fix';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY = 'one_person_trends_2027_book_seed_v5_trilogy_accuracy';
+export const ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY = 'one_person_trends_2027_book_seed_v6_human_editorial';
 
 export const ONE_PERSON_TRENDS_2027_COVER_URL = '/api/uploads/one-person-trends-2027-cover-hero.jpg';
 
@@ -64,12 +65,8 @@ export const ONE_PERSON_TRENDS_2027_CHAPTERS: SeedBookChapterData[] = [
 ];
 
 const CHAPTER_CTA_PRESET_MAP: Record<number, string[]> = {
-    0: ['free-kit'],
-    1: ['b3-antigravity'],
-    2: ['ebooks'],
     3: ['articles'],
-    4: ['cases'],
-    5: ['ceo2', 'consult'],
+    5: ['ebooks', 'consult'],
 };
 
 async function buildPresetCtaHtml(presetId: string): Promise<string> {
@@ -151,7 +148,7 @@ export interface OnePersonTrends2027SeedResult {
 }
 
 /**
- * Idempotent one-time migration (v1–v4 -> v5) to seed & upgrade E-book #16:
+ * Idempotent one-time migration (v1–v5 -> v6) to seed & upgrade E-book #16:
  * "10 เทรนด์ธุรกิจปี 2027 สำหรับ One-Person Company" (Free Executive Lead-Magnet Edition)
  * without touching any other books.
  */
@@ -179,10 +176,10 @@ export async function runOnePersonTrends2027BookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY]) {
+    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v5',
+            reason: 'already_applied_v6',
             projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -246,7 +243,7 @@ export async function runOnePersonTrends2027BookSeedMigration(
             await writeFile(chapterFilePath, JSON.stringify(chapterRecord, null, 2), 'utf-8');
             createdChapterCount++;
         } else {
-            // Upgrade v1–v4 -> v5 (idempotent one-time upgrade guarded by V5 migration key)
+            // Upgrade v1–v5 -> v6 (idempotent one-time upgrade guarded by V6 migration key)
             try {
                 const existing: Chapter = JSON.parse(await readFile(chapterFilePath, 'utf-8'));
                 const upgraded: Chapter = {
@@ -316,7 +313,15 @@ export async function runOnePersonTrends2027BookSeedMigration(
             copiedAssetsCount,
         };
     }
-    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY] = {
+    if (!migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY]) {
+        migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY] = {
+            appliedAt: now,
+            projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
+            createdChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY] = {
         appliedAt: now,
         projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
         createdChapterCount,
