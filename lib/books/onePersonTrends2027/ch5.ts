@@ -66,21 +66,21 @@ export const ONE_PERSON_TRENDS_2027_CH5: SeedBookChapterData = {
   </thead>
   <tbody>
     <tr>
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>เล่ม 1: Minimalist Selfpreneur</strong></td>
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ยังไม่ชัดว่าจะเริ่มธุรกิจคนเดียวจากจุดไหน งานล้นมือ แบ่งกลุ่มลูกค้าไม่ถูก</td>
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ออกแบบโมเดลธุรกิจตัวเบา คัดเลือกกลุ่มลูกค้าทำเงินด้วยสูตร RFM และวางตารางชีวิตแบบไม่เบิร์นเอาต์</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>VOL. I — Minimalist Selfpreneur: สร้างธุรกิจที่เรียบง่ายแต่ทรงพลัง ด้วย Digital Marketing ในยุค AI</strong><br/><span style="font-size: 0.82rem; color: #64748b;">228 หน้า · PDF + EPUB · วางจำหน่ายแล้วบน MEB</span></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ยังไม่ชัดว่าจะเริ่มธุรกิจจัดการเดี่ยวจากจุดไหน งานล้นมือ แบ่งกลุ่มลูกค้าไม่ถูก</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ออกแบบธุรกิจจัดการเดี่ยวที่ไม่เป็นภาระแต่ทำรายได้สม่ำเสมอ แบ่งกลุ่มลูกค้าด้วยสูตร RFM และคืนเวลาใช้ชีวิตให้ดีขึ้น</td>
       <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><a href="https://onepersonceo.com/go/b1-kit" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">ดูเล่ม 1 &amp; Action Kit →</a></td>
     </tr>
     <tr style="background: #f8fafc;">
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>เล่ม 2: AI Marketing for One Person</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>VOL. II — AI Marketing for One Person: ทำการตลาดระดับทีมใหญ่ ด้วยตัวคนเดียวในยุค AI</strong><br/><span style="font-size: 0.82rem; color: #64748b;">180 หน้า · PDF + EPUB · วางจำหน่ายแล้วบน MEB</span></td>
       <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ยอดขายโตแต่ไม่เหลือกำไร ยิงโฆษณาไม่คุ้ม ไม่รู้เพดานค่าแอดและสูตรหาลูกค้าใหม่</td>
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ผ่าสมการกำไรต่อชิ้น คุมงบโฆษณาด้วยมาตรฐาน POAS และสร้างทีม Digital Marketing ด้วย AI</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">วางระบบคอนเทนต์ โฆษณา ตัวเลขกำไร (POAS) และสายพานการทำงาน ให้คนเดียวคุมเกมการตลาดได้เทียบเท่าทีมมืออาชีพ</td>
       <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><a href="https://onepersonceo.com/go/b2-kit" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">ดูเล่ม 2 &amp; Action Kit →</a></td>
     </tr>
     <tr>
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>เล่ม 3: ฉันนี่แหละประธานบริษัท ยุค AI</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>VOL. III — ฉันนี่แหละประธานบริษัท ยุค AI: พลิกเกมการตลาดด้วย AI Agent ปั้น “สมอง CEO” คุมระบบแทนเรา</strong><br/><span style="font-size: 0.82rem; color: #64748b;">222 หน้า · PDF · เล่มใหม่ · วางจำหน่ายแล้วบน MEB</span></td>
       <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">อยากสร้างระบบ Agentic AI + สมอง CEO 4 แฟ้ม + Context Engineering ให้รันงานจริง</td>
-      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">วางสถาปัตยกรรม Context Engineering, กฎ Monday-Test และเวิร์กโฟลว์ AI Workforce แบบจับมือทำ</td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">ปั้น “สมอง CEO” 4 แฟ้ม เชื่อม AI Agents + MCP + aRFM คุมระบบการทำงานและการตลาดแทนเราแบบจับมือทำ</td>
       <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><a href="https://onepersonceo.com/go/b3-kit" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 600;">ดูเล่ม 3 &amp; Action Kit →</a></td>
     </tr>
     <tr style="background: #f8fafc;">
