@@ -16,6 +16,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
+  // Allow Colab L4 Worker polling & upload (authenticated via workerToken inside route handler)
+  if (
+    pathname === '/api/video-studio/colab-worker' &&
+    request.nextUrl.searchParams.get('download') !== 'notebook'
+  ) {
+    return NextResponse.next()
+  }
+
   const config = getAuthConfig()
 
   // If credentials are not configured:
