@@ -20,6 +20,7 @@ export const ONE_PERSON_TRENDS_2027_MIGRATION_V3_KEY = 'one_person_trends_2027_b
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V4_KEY = 'one_person_trends_2027_book_seed_v4_table_contrast_fix';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V5_KEY = 'one_person_trends_2027_book_seed_v5_trilogy_accuracy';
 export const ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY = 'one_person_trends_2027_book_seed_v6_human_editorial';
+export const ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY = 'one_person_trends_2027_book_seed_v7_powerful_v5_clean_links';
 
 export const ONE_PERSON_TRENDS_2027_COVER_URL = '/api/uploads/one-person-trends-2027-cover-hero.jpg';
 
@@ -176,10 +177,10 @@ export async function runOnePersonTrends2027BookSeedMigration(
         migrationState = {};
     }
 
-    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY]) {
+    if (migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY]) {
         return {
             applied: false,
-            reason: 'already_applied_v6',
+            reason: 'already_applied_v7',
             projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
             createdChapterCount: 0,
             copiedAssetsCount: 0,
@@ -321,7 +322,15 @@ export async function runOnePersonTrends2027BookSeedMigration(
             copiedAssetsCount,
         };
     }
-    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY] = {
+    if (!migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY]) {
+        migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V6_KEY] = {
+            appliedAt: now,
+            projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
+            createdChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[ONE_PERSON_TRENDS_2027_MIGRATION_V7_KEY] = {
         appliedAt: now,
         projectId: ONE_PERSON_TRENDS_2027_BOOK_ID,
         createdChapterCount,
