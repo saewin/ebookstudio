@@ -21,6 +21,7 @@ export const SAEW_2082_MIGRATION_V6_FULL_2X_NOVEL_KEY = 'saewin_2084_v6_full_2x_
 export const SAEW_2082_MIGRATION_V7_MEB_FINAL_APPROVAL_KEY = 'saewin_2084_v7_meb_final_approval';
 export const SAEW_2082_MIGRATION_V8_NO_CAPTIONS_HUMAN_POLISH_KEY = 'saewin_2084_v8_no_captions_human_polish';
 export const SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY = 'saewin_2084_v9_pure_novel_meb';
+export const SAEW_2082_MIGRATION_V10_FREE_LEAD_MAGNET_KEY = 'saewin_2084_v10_free_lead_magnet';
 
 export const SAEW_2082_COVER_FRONT_FILE = 'saewin-2084-cover-front-v3.jpg';
 export const SAEW_2082_COVER_BACK_FILE = 'saewin-2084-cover-back-v2.png';
@@ -52,7 +53,7 @@ export const SAEW_2082_PROJECT_TEMPLATE: Omit<
     extraInfo: {
         roleOfBook: 'Companion Sci-Fi Novel (OnePersonCEO Universe)',
         authorPenName: 'เสวิญ (Saewin · OnePersonCEO)',
-        edition: 'MEB Pure Novel Edition v9 — Saewin 2084',
+        edition: 'Free Lead-Magnet Edition v10 — Saewin 2084 (onepersonceo.com)',
     },
 };
 
@@ -62,8 +63,12 @@ export const SAEW_2082_CHAPTERS: SeedBookChapterData[] = [
     ...SAEW_2082_PART3_CHAPTERS,
 ].sort((a, b) => a.chapterNo - b.chapterNo);
 
-// Fiction ebook: no promotional CTA/QR boxes (MEB rejects them).
-const CHAPTER_CTA_PRESET_MAP: Record<string, string[]> = {};
+// Free Lead-Magnet Edition: strategic links & QR codes back to onepersonceo.com, E-books, articles, and free kit.
+const CHAPTER_CTA_PRESET_MAP: Record<string, string[]> = {
+    'sw-ch2-vibe-unicorn': ['ebooks'],
+    'sw-ch4-white-frontier': ['articles'],
+    'sw-ch13-science-dossier': ['ebooks', 'articles', 'free-kit'],
+};
 
 async function buildPresetCtaHtml(presetId: string): Promise<string> {
     const preset = ONEPERSON_FUNNEL_PRESETS.find((p) => p.id === presetId);
@@ -173,11 +178,11 @@ export async function runSaewin2082BookSeedMigration(
         migrationState = {};
     }
 
-    const v9AlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY]);
-    if (v9AlreadyRan) {
+    const v10AlreadyRan = Boolean(migrationState[SAEW_2082_MIGRATION_V10_FREE_LEAD_MAGNET_KEY]);
+    if (v10AlreadyRan) {
         return {
             applied: false,
-            reason: 'already_applied_v9_pure_novel_meb',
+            reason: 'already_applied_v10_free_lead_magnet',
             projectId: SAEW_2082_BOOK_ID,
             createdChapterCount: 0,
             upgradedChapterCount: 0,
@@ -372,7 +377,16 @@ export async function runSaewin2082BookSeedMigration(
             copiedAssetsCount,
         };
     }
-    migrationState[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY] = {
+    if (!migrationState[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY]) {
+        migrationState[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY] = {
+            appliedAt: now,
+            projectId: SAEW_2082_BOOK_ID,
+            createdChapterCount,
+            upgradedChapterCount,
+            copiedAssetsCount,
+        };
+    }
+    migrationState[SAEW_2082_MIGRATION_V10_FREE_LEAD_MAGNET_KEY] = {
         appliedAt: now,
         projectId: SAEW_2082_BOOK_ID,
         createdChapterCount,

@@ -66,7 +66,7 @@ import {
     runVibeCodingContentBookSeedMigration,
 } from './vibeCodingContentBookSeed';
 import {
-    SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY,
+    SAEW_2082_MIGRATION_V10_FREE_LEAD_MAGNET_KEY,
     runSaewin2082BookSeedMigration,
 } from './saewin2082BookSeed';
 import {
@@ -964,7 +964,7 @@ async function ensureSaewin2082BookSeed(): Promise<void> {
                 if (existsSync(MIGRATIONS_FILE)) {
                     const raw = await readFile(MIGRATIONS_FILE, 'utf-8').catch(() => '{}');
                     const parsed = JSON.parse(raw || '{}');
-                    if (parsed && parsed[SAEW_2082_MIGRATION_V9_PURE_NOVEL_MEB_KEY]) {
+                    if (parsed && parsed[SAEW_2082_MIGRATION_V10_FREE_LEAD_MAGNET_KEY]) {
                         saewin2082DoneInMemory = true;
                     }
                 }
