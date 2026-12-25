@@ -1,0 +1,23 @@
+name: OnePersonCEO Radar 6h Scan
+
+on:
+  schedule:
+    # Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-radar-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Ebook Studio Radar Cron
+        env:
+          RADAR_CRON_URL: ${{ secrets.RADAR_CRON_URL }}
+          RADAR_CRON_TOKEN: ${{ secrets.RADAR_CRON_TOKEN }}
+        run: |
+          if [ -z "$RADAR_CRON_URL" ] || [ -z "$RADAR_CRON_TOKEN" ]; then
+            echo "RADAR_CRON_URL or RADAR_CRON_TOKEN secret is not set; skipping remote trigger."
+            exit 0
+          fi
+          curl -fsSL -X POST "$RADAR_CRON_URL" \
+            -H "Authorization: Bearer $RADAR_CRON_TOKEN"

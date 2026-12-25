@@ -24,6 +24,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
+  // Allow OnePersonCEO Radar scheduled cron trigger (authenticated via cronToken inside route handler)
+  if (pathname === '/api/radar/cron') {
+    return NextResponse.next()
+  }
+
   const config = getAuthConfig()
 
   // If credentials are not configured:

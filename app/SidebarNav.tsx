@@ -21,6 +21,7 @@ import {
   Calculator,
   Clapperboard,
   Gift,
+  Radio,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -28,6 +29,7 @@ const productionLinks: { href: string; icon: LucideIcon; label: string; badge?: 
   { href: '/', icon: LayoutDashboard, label: 'แดชบอร์ด' },
   { href: '/ceo-brain', icon: BookMarked, label: 'CeoBrain', badge: 'OS' },
   { href: '/brain-studio', icon: Brain, label: 'BrainStudio', badge: 'AI' },
+  { href: '/radar', icon: Radio, label: 'OnePersonCEO Radar', badge: '6 ชม.' },
   { href: '/briefing', icon: FileText, label: 'ห้องบรีฟงาน' },
   { href: '/structure', icon: ListOrdered, label: 'กระดานโครงสร้าง' },
   { href: '/writing', icon: PenTool, label: 'โต๊ะเขียนงาน' },
